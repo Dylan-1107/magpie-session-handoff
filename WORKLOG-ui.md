@@ -72,3 +72,9 @@
 - 按收尾要求重跑仓库现有 `npm test`，全部通过。输出：`verification/logs/final-tests-post-correction.txt`。
 - 五视图深浅色截图、页面交互记录及脱敏真实数据核验均已在本机 `verification/` 留档；本机截图/日志按 `.gitignore` 不推送，避免公开本机数据。
 - 已补齐根目录 `DELIVERY-ui.md`。R2 完工信待使用 `D:\muse\zcode-letters\notify.cmd` 发出后，在下条留档追加发送结果。
+
+## 2026-12-04 19:28 +08:00 — R2 完工信发送结果
+
+- 使用现成 `notify.cmd`，指定客户端 `codex-home` 和任务单原始中文标题发送；首次遇到 `UnicodeEncodeError`，按 `LETTER.md` 原样重试一次，仍为同一编码失败，无 HTTP 回执。
+- 未改动 `D:\muse\zcode-letters` 中的工具、凭据或配置，未切换其他发送路径。发信状态记为失败；详见 `DELIVERY-ui.md`。
+- 最终交付文档已补充发信失败原因，待随本留档提交并推送。

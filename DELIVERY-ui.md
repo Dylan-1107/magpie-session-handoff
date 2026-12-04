@@ -29,4 +29,4 @@
 
 - GitHub 分支：`feat/handoff-ui`；v0.3.0 标签指向 UI 实现提交 `5fba5d6`。
 - 工作分支已推送，主线未合并。
-- R2 完工信：待发送。
+- R2 完工信：发送失败。按 `D:\muse\zcode-letters\LETTER.md` 对现成工具原样重试一次仍失败；`notify.py` 在构造包含中文任务名的对象 URL 时触发 `UnicodeEncodeError`，没有 HTTP 200 回执。未修改发信工具，也未改用其他发送路径。
