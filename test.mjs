@@ -91,13 +91,17 @@ const reply = (tokens, toolCall = false) => ({
   assert.ok(!JSON.stringify(body).includes("session-pressure"), "original untouched");
   await onResponse(reply(120, true), c);
 
-  // step 3: tool step, same level -> no re-injection.
+  // step 3: tool step, same level -> re-injected with fresh numbers (the
+  // client resends a clean history, so the block must ride every request).
   hist.push(
     { role: "assistant", content: "", tool_calls: [{ id: "2" }] },
     { role: "tool", content: "r2" },
   );
   c = ctx(optsA, { session: S });
-  assert.equal(await onRequest(chatBody(hist), c), undefined, "same level tool step stays quiet");
+  const out3 = await onRequest(chatBody(hist), c);
+  assert.ok(out3, "same level tool step re-injects");
+  const users3 = out3.messages.filter((m) => m.role === "user");
+  assert.ok(textOf(users3.at(-1)).includes('steps="3"'), "fresh step count in the block");
   await onResponse(reply(130, true), c);
 
   // step 4: tool step, level rises to recommended -> inject into last user turn.

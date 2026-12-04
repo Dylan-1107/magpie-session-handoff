@@ -146,9 +146,13 @@ export async function onRequest(body, ctx = {}) {
     const a = assess(st, o);
     if (a.level === "low") return undefined;
     const r = rank(a.level);
-    // The block rides in the conversation history once injected, so only
-    // re-inject on a fresh user turn or when the level rose.
-    if (!opens && r <= (st.lastInjectedRank ?? 0)) return undefined;
+    // Inject on EVERY request once the level is at watch or above. The
+    // client owns the conversation history and resends its own clean
+    // copy each time, so a block appended to one request does not ride
+    // along in later ones — it must be re-appended (with fresh numbers)
+    // to every request, exactly like the original DSH plugin does. The
+    // contains-guard below still protects clients that do persist a
+    // gateway-modified history.
 
     let clone;
     try {
