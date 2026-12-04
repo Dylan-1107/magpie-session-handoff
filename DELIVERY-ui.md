@@ -2,7 +2,7 @@
 
 日期：2026-12-04（Asia/Shanghai）
 分支：`feat/handoff-ui-b`
-分支 HEAD：`078ea49`（主体 c177815，随后一个小修复）
+分支 HEAD：`3a4bdb0`（主体 c177815，随后修复与本文档提交）
 底子：主干 f93f163 的无 UI 版本（package.json 已标 0.2.0），未参考 `feat/handoff-ui` 的页面代码。
 
 ## 结论
@@ -155,4 +155,4 @@ node tools/bridge-harness.mjs 3493 4399  # 沙箱宿主模拟
 
 ## 合并状态
 
-还没合并。成果在 `feat/handoff-ui-b`，HEAD `078ea49`；是否合回主线由王姐拍板。
+还没合并。成果在 `feat/handoff-ui-b`，HEAD `3a4bdb0`；是否合回主线由王姐拍板。
