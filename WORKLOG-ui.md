@@ -31,3 +31,36 @@
 - 下一步提交工作分支并安装；不擅自合 master。
 
 - 2026-12-04 18:04:58 +08:00：首次 git commit 因仓库未配置作者身份失败，首次 push 只建立了旧基线分支；改用单次命令指定 codex-home 与 GitHub noreply 身份重提，不改全局 Git 配置。
+
+## 2026-12-04 18:08:01 +08:00 — GitHub 与本机安装
+
+- 工作分支已推送到 5fba5d6。普通 GitHub 安装源默认 master 仍是旧版；为遵守不合并主线，已用 github:Dylan-1107/magpie-session-handoff#feat/handoff-ui 安装到本机，版本实读 0.3.0。最终将钉 v0.3.0 tag。
+- Windows GUI 可执行文件必须等待进程退出才能确认 CLI 操作；已留可复用 scripts/magpie-command.ps1，隐藏运行并只留本插件输出。
+- 生产阈值已保持，补 language zh / 家里电脑 / R2 凭据路径。其余 9 个插件条目与 settings 的 SHA256 完全相同。证据：verification/logs/install-verified.json。
+- 本机 Magpie 浏览器菜单已出现会话交接，真实 sandbox 页面成功加载。初始截图：verification/magpie-overview-initial.png；实际网关当前任务会话已 62 次请求、3 次真实注入。
+- 一次未过滤的插件清单查询误返回其他插件敏感配置；未落盘、未提交，后续查询先过滤再输出。
+
+## 2026-12-04 18:29 +08:00 — 真实页面补验
+
+- 在本机 Magpie 内嵌页面打开实际会话详情，确认压力曲线、提醒记录、操作按钮和文档区域正常呈现；截图：`verification/private/installed-detail-light.png`。
+- 在 390×844 移动视口检查同一详情页，长标题与指标正常换行，页面纵向滚动，截图中未见横向溢出；证据：`verification/private/installed-detail-mobile-light.png`。
+- 两张生产页面截图含本机会话信息，保留在 `.gitignore` 排除的 `verification/private/`，不纳入提交。
+- Impeccable 静态 detector 对本次变更文件返回空 findings；结果不替代真实页面目视检查。
+- 含实时会话信息的 `verification/logs/live-data-initial.json` 保持本地且不纳入提交；最终核验只保存脱敏汇总。
+
+## 2026-12-04 18:33 +08:00 — 最终自动与真实数据核验
+
+- 项目现有命令 `npm test` 全通过：hooks、service（curl 接口、安全边界、采样）、summary 与 page static checks。完整输出：`verification/logs/final-tests.txt`。
+- 只读核对生产 state 与接口：4 行一致；当前施工会话已超过 60/80/92 请求档，events 与 samples 有记录；R2 `summaries/` 对象发布及读回成功。脱敏证据：`verification/logs/live-data-final.json`。
+- 核验器未调用模型；未读取或输出凭据内容。
+
+## 2026-12-04 18:42 +08:00 — 深浅主题证据复核
+
+- 已检查五视图截图矩阵：浅色为 `verification/private/installed-light/`，深色为 `verification/private/installed-dark/`；后者是在已安装服务页通过 `?theme=dark` 进入的真实深色视图。截图均留在本机忽略目录，含本机数据，不推送公开仓库。
+- 临时尝试从外层页面发送主题消息后，嵌套页截图仍显示浅色；这组截图不作为深色验收证据。已恢复外层页面原有 class 与浅色状态，没有改 Magpie 持久设置。深色验收以已检查的安装服务深色矩阵为准。
+- 已将 `verification/logs/live-data-initial.json` 加入 `.gitignore`，保留本地核验资料并防止误提交。
+
+## 2026-12-04 18:48 +08:00 — 收尾时复核真实数据
+
+- 再次只读比对 production state 与服务接口：4 行一致；施工会话 124 次请求，events 65 条、samples 84 个；R2 `summaries/` 发布与读回仍通过。最新脱敏证据覆盖 `verification/logs/live-data-final.json`。
+- 所有 `verification/logs/` 与本机截图均由 `.gitignore` 排除，交付文档会说明本地证据路径。

@@ -3,5 +3,7 @@ node_modules/
 state.json
 verification/tmp/
 verification/private/
-verification/logs/orca-cli-guide.md
+verification/logs/
+verification/magpie-*.png
+scripts/magpie-command.ps1
 .impeccable/
