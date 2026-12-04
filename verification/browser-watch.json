@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-04 22:53:57 +08:00",
+  "checks": [
+    "真实钩子59→61：正常升至留意、注入2次、总览4秒自动刷新与state对账、会话列表61次留意状态"
+  ],
+  "screenshots": [
+    "overview-watch-59.png",
+    "overview-watch-61.png",
+    "session-watch-61.png"
+  ],
+  "before": {
+    "stats": {
+      "active": 136,
+      "reminders": 95,
+      "handoffs": 75,
+      "total": 136
+    },
+    "distribution": {
+      "low": 55,
+      "watch": 29,
+      "recommended": 34,
+      "urgent": 18
+    },
+    "hook": {
+      "at": "2026-12-04 22:53:58 +08:00",
+      "steps": 59,
+      "turns": 1,
+      "level": "low",
+      "injectionsInRun": 0,
+      "mode": "直接执行项目真实钩子，不发模型请求"
+    }
+  },
+  "after": {
+    "stats": {
+      "active": 136,
+      "reminders": 97,
+      "handoffs": 75,
+      "total": 136
+    },
+    "distribution": {
+      "low": 54,
+      "watch": 30,
+      "recommended": 34,
+      "urgent": 18
+    },
+    "hook": {
+      "at": "2026-12-04 22:54:07 +08:00",
+      "steps": 61,
+      "turns": 1,
+      "level": "watch",
+      "injectionsInRun": 2,
+      "mode": "直接执行项目真实钩子，不发模型请求"
+    }
+  },
+  "ok": true
+}

@@ -9,7 +9,12 @@ if (!page) throw new Error('需要独立验收宿主页面 ID');
 const orca = process.env.ORCA_CLI_COMMAND || 'orca';
 const evidence = { at: new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Shanghai' }) + ' +08:00', checks: [] };
 function command(name, args = [], input) {
-  const raw = execFileSync(orca, [name, ...args, '--page', page, '--json'], { encoding: 'utf8', input, windowsHide: true, maxBuffer: 4 * 1024 * 1024, timeout: 35000 });
+  let raw;
+  try { raw = execFileSync(orca, [name, ...args, '--page', page, '--json'], { encoding: 'utf8', input, windowsHide: true, maxBuffer: 4 * 1024 * 1024, timeout: 35000 }); }
+  catch (error) {
+    try { raw = String(error.stdout); JSON.parse(raw); }
+    catch { throw new Error(`${name}: 浏览器命令未返回结果`); }
+  }
   const response = JSON.parse(raw);
   if (!response.ok) throw new Error(`${name}: ${response.error?.code}`);
   return response.result;
@@ -57,6 +62,8 @@ async function saveAndReconnect() {
 }
 try {
   assert.equal(evaluate('location.origin'), 'http://127.0.0.1:3498');
+  // 上次手动检查可能停留在已导航失效的 iframe；统一回到主文档读取嵌套快照。
+  command('exec', ['--command', 'frame main']);
   command('reload');
   await until(() => snapshot(), text => text.includes('tab "设置"'), '独立宿主');
   click('tab', '设置');
@@ -66,7 +73,12 @@ try {
   const mixed = snapshot().split('\n').find(line => line.includes('监测 demo-provider 的全部模型'));
   assert.ok(mixed.includes('mixed'), '供应商应为半选');
   capture('settings-model-mixed');
-  for (let i = 0; i < 3; i++) command('scroll', ['--direction', 'down', '--amount', '2000']);
+  // 页面滚动命令作用于主文档；将焦点放入 iframe 的最后一项再向下滚动。
+  for (const index of [29, 59]) {
+    command('focus', ['--element', ref('checkbox', `示例模型 ${index} 1,000,000 tokens`)]);
+    command('keypress', ['--key', 'PageDown']);
+    await until(() => snapshot(), text => text.includes(`checkbox "示例模型 ${index === 29 ? 59 : 64} 1,000,000 tokens"`), '模型目录下一批');
+  }
   await until(() => snapshot(), text => text.includes('checkbox "示例模型 64 1,000,000 tokens"'), '模型目录65项续拉');
   pass('65模型目录无限续拉，单选与供应商半选可用');
   toggleProvider(); toggleProvider();

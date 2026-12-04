@@ -1,0 +1,121 @@
+[
+  {
+    "id": "magpie-session-handoff@0.3.0",
+    "name": "magpie-session-handoff",
+    "version": "0.3.0",
+    "size": 47791,
+    "unpackedSize": 142036,
+    "shasum": "46c7537afc1c16883a987805cdf92041f3f2a683",
+    "integrity": "sha512-b+blqjAhNpmk7qU8vCYgxPk9WfYhsgaTksBvYV2sfsmu3QRF3QQC1bcS44nUFrfBIqc5OV6IdJw2NHwEx6ijXA==",
+    "filename": "magpie-session-handoff-0.3.0.tgz",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 1088,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 8314,
+        "mode": 420
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "size": 759,
+        "mode": 420
+      },
+      {
+        "path": "lib/catalog.mjs",
+        "size": 1480,
+        "mode": 420
+      },
+      {
+        "path": "lib/service.mjs",
+        "size": 9145,
+        "mode": 420
+      },
+      {
+        "path": "lib/storage.mjs",
+        "size": 6308,
+        "mode": 420
+      },
+      {
+        "path": "lib/summaries.mjs",
+        "size": 6277,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 1902,
+        "mode": 420
+      },
+      {
+        "path": "page/app.html",
+        "size": 1202,
+        "mode": 420
+      },
+      {
+        "path": "page/app.js",
+        "size": 43787,
+        "mode": 420
+      },
+      {
+        "path": "page/boot.js",
+        "size": 965,
+        "mode": 420
+      },
+      {
+        "path": "page/bridge.js",
+        "size": 14178,
+        "mode": 420
+      },
+      {
+        "path": "page/icon.svg",
+        "size": 219,
+        "mode": 420
+      },
+      {
+        "path": "page/index.html",
+        "size": 301,
+        "mode": 420
+      },
+      {
+        "path": "page/MAGPIE-LICENSE",
+        "size": 1063,
+        "mode": 420
+      },
+      {
+        "path": "page/start.js",
+        "size": 587,
+        "mode": 420
+      },
+      {
+        "path": "page/style.css",
+        "size": 19455,
+        "mode": 420
+      },
+      {
+        "path": "plugin.mjs",
+        "size": 282,
+        "mode": 420
+      },
+      {
+        "path": "pressure.mjs",
+        "size": 8911,
+        "mode": 420
+      },
+      {
+        "path": "session-handoff.hooks.mjs",
+        "size": 8468,
+        "mode": 420
+      },
+      {
+        "path": "turn.mjs",
+        "size": 7345,
+        "mode": 420
+      }
+    ],
+    "entryCount": 21,
+    "bundled": []
+  }
+]

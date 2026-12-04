@@ -1,0 +1,174 @@
+{
+  "at": "2026-12-04 23:00:57 +08:00",
+  "reviewer": "Codex",
+  "instance": "独立夹具3497与官方协议验收宿主3498",
+  "ok": true,
+  "findings": [
+    "五视图深浅10张均已逐张检查",
+    "设置底部2张与700/390窄屏10张均已逐张检查",
+    "详情徽标颜色与排序修复已复验",
+    "交互、跨档、设置截图逐张检查，无空白、重叠或横向溢出"
+  ],
+  "screenshots": [
+    {
+      "file": "overview-light.png",
+      "sha256": "5f8de5f798c28a5703e9edf399cb955734cdef34c99b95f0d2e42e8f94016640",
+      "bytes": 210169
+    },
+    {
+      "file": "sessions-light.png",
+      "sha256": "ad71b528a4b94cf54d40f4e8344a72fdea379316cff6b5d37e9be21183ec0651",
+      "bytes": 225017
+    },
+    {
+      "file": "summaries-light.png",
+      "sha256": "9a08c34bbf1a6422b095fbafe32d9caa7b427e891fec179ab2c1fc552e24c21a",
+      "bytes": 127186
+    },
+    {
+      "file": "documents-light.png",
+      "sha256": "103223a6661fa0ac1c13772227077100053cb827be5c5e4ed2707eb4744a8a94",
+      "bytes": 241853
+    },
+    {
+      "file": "settings-light.png",
+      "sha256": "1db00eeaa5fcfb69f00e6fb440f08650857773232845051f3c195193866e6eb8",
+      "bytes": 143419
+    },
+    {
+      "file": "settings-light-bottom.png",
+      "sha256": "4986aa3e6f12cd5e3291de6c53e148d4791c82d612be2f2e5479ccf1d3451560",
+      "bytes": 144659
+    },
+    {
+      "file": "overview-dark.png",
+      "sha256": "850917446d97dde3e80429e11903a8523daf84a2d27888436a4f81b3ada8681d",
+      "bytes": 224426
+    },
+    {
+      "file": "sessions-dark.png",
+      "sha256": "645e40ff4192da046aedc3e8b8762e065c6a05880b209a796edcb23471d28a41",
+      "bytes": 242155
+    },
+    {
+      "file": "summaries-dark.png",
+      "sha256": "164904ea03f73bbc4fd03c7e8d7efb4e36c3fba5a37f15da9e188a3882b30ca9",
+      "bytes": 133990
+    },
+    {
+      "file": "documents-dark.png",
+      "sha256": "d4f259f23749c5f7d051ce4df44471552b4478dfcb33d5f268b63d0b8ea1fc75",
+      "bytes": 267611
+    },
+    {
+      "file": "settings-dark.png",
+      "sha256": "adbb42ad176276012c5ea4e3dfa974186eafc15285ed3dbe2b6055e801a21e04",
+      "bytes": 148851
+    },
+    {
+      "file": "settings-dark-bottom.png",
+      "sha256": "a4c09b34d8dd883fb6fdb50e36665fb85b806d4bbed5eec875c859732e0753da",
+      "bytes": 150223
+    },
+    {
+      "file": "overview-narrow-700.png",
+      "sha256": "e13dd2d9c679b183adabb1cd9737265f938d438594662bad3d5010d282840872",
+      "bytes": 163263
+    },
+    {
+      "file": "sessions-narrow-700.png",
+      "sha256": "6cbc99c64e5276152b009cbe08e999ea28485238213402b2221cddce705c9aca",
+      "bytes": 203431
+    },
+    {
+      "file": "summaries-narrow-700.png",
+      "sha256": "a46ce3ec3df87f7b802acf7796fbdb0c4aac34a31b3a0c64f7435b012fdb9771",
+      "bytes": 145030
+    },
+    {
+      "file": "documents-narrow-700.png",
+      "sha256": "926bc0e1e5a1eaf6b6839c65961f18788f3ba614f06d33e13093b75ca0a09ae1",
+      "bytes": 208231
+    },
+    {
+      "file": "settings-narrow-700.png",
+      "sha256": "19a422d1bf1ec4662f7ae8ad74dbed518f7b168a04cd92db4fd974725ea34d33",
+      "bytes": 126798
+    },
+    {
+      "file": "overview-narrow-390.png",
+      "sha256": "ec8e912a83abdcfe6d6bdbb28cc7bb28d7e34cac57abfe02785907539353609e",
+      "bytes": 136690
+    },
+    {
+      "file": "sessions-narrow-390.png",
+      "sha256": "8c155d9abf07a6437d1151e2d75f1171bbeb3a1026b63ce5f20f1f134d15bcdf",
+      "bytes": 131790
+    },
+    {
+      "file": "summaries-narrow-390.png",
+      "sha256": "a973f66c7df23fda6fa5e3a374eaa29d0d72c26b1854cbe18da6133259905f6a",
+      "bytes": 122979
+    },
+    {
+      "file": "documents-narrow-390.png",
+      "sha256": "b933efe505d7f7ff86f015672980e89dd0a2432530b014d5f8ecdfa85170467b",
+      "bytes": 126362
+    },
+    {
+      "file": "settings-narrow-390.png",
+      "sha256": "b91e0506d7d8e2f98ff9f4f3f79d66e75cc069f167aa86c9ed8bd0844b0cd0df",
+      "bytes": 139761
+    },
+    {
+      "file": "sessions-loaded-136.png",
+      "sha256": "e2b01415139d670d2c476f4a533f28783aa08c20822ed7898e7379c21144a8b3",
+      "bytes": 224174
+    },
+    {
+      "file": "session-detail-chart.png",
+      "sha256": "bcaccdd974d771c317ec5194cfde1b8b6af922d6f5aea80c0e7891489240601b",
+      "bytes": 177939
+    },
+    {
+      "file": "document-fulltext.png",
+      "sha256": "a1b1aa67efc22ca8351e2c7bc6141db06905030f9298ec5dee67ff7ddf93edab",
+      "bytes": 111419
+    },
+    {
+      "file": "sessions-empty.png",
+      "sha256": "52cac9c3fa97891ebb97aaea9fe2a1695dde4eaa9778d5ed99dd1264f3fc7ad2",
+      "bytes": 63573
+    },
+    {
+      "file": "documents-loaded-75.png",
+      "sha256": "1421af1b1258e10af2ff6eafd08f5b8df089ac47ce0c5d31601d2245f8de984c",
+      "bytes": 255428
+    },
+    {
+      "file": "overview-watch-59.png",
+      "sha256": "3ecf7bdc417d80bd99f833eb4d6d65f573d044a2952161d056978ea378077ffe",
+      "bytes": 210422
+    },
+    {
+      "file": "overview-watch-61.png",
+      "sha256": "1903fdc240325d0fcc054fc6dac4db3ca0b041021bde45d8820dc6d82ea7345c",
+      "bytes": 210305
+    },
+    {
+      "file": "session-watch-61.png",
+      "sha256": "2dac83cdc4e7205a53fa247f6ac66be78860a8ee858a2027a06069d9ee478abb",
+      "bytes": 87147
+    },
+    {
+      "file": "settings-model-mixed.png",
+      "sha256": "33ee04a562a9ae8121009bd757491c7899008ece2163f7de5012ece3287c1c74",
+      "bytes": 138411
+    },
+    {
+      "file": "settings-saved-reconnected.png",
+      "sha256": "da06c914b49c9bfe91257b403bc86ad231142b1d28884bdaf8df0f8b36ce3cf2",
+      "bytes": 142063
+    }
+  ]
+}

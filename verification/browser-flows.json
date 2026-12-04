@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-04 19:44:54 +08:00",
+  "at": "2026-12-04 22:57:51 +08:00",
   "mode": "flows",
   "checks": [
     {
-      "label": "浏览器无限续拉135会话，刷新后135条无重复遗漏"
+      "label": "浏览器无限续拉136会话，刷新后无重复遗漏"
     },
     {
-      "label": "详情三条真实曲线24采样，续拉95提醒和75文档"
+      "label": "详情三条真实曲线24采样，续拉95条记录和75文档"
     },
     {
       "label": "文档全文末尾可读，返回会话详情可用"
@@ -22,7 +22,7 @@
     }
   ],
   "screenshots": [
-    "sessions-loaded-135.png",
+    "sessions-loaded-136.png",
     "session-detail-chart.png",
     "document-fulltext.png",
     "sessions-empty.png",

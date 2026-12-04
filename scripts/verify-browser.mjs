@@ -13,7 +13,10 @@ const output = join(root, 'verification'); mkdirSync(output, { recursive: true }
 const orca = process.env.ORCA_CLI_COMMAND || 'orca';
 const evidence = { at: new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Shanghai' }) + ' +08:00', mode, checks: [], screenshots: [] };
 function command(name, ...args) {
-  const response = JSON.parse(execFileSync(orca, [name, ...args, '--page', page, '--json'], { encoding: 'utf8', windowsHide: true, maxBuffer: 4 * 1024 * 1024, timeout: 35000 }));
+  let raw;
+  try { raw = execFileSync(orca, [name, ...args, '--page', page, '--json'], { encoding: 'utf8', windowsHide: true, maxBuffer: 4 * 1024 * 1024, timeout: 35000 }); }
+  catch (error) { raw = String(error.stdout || '{}'); }
+  const response = JSON.parse(raw);
   if (!response.ok) throw new Error(`${name}: ${response.error?.code || '浏览器命令失败'}`);
   return response.result;
 }
@@ -44,8 +47,9 @@ async function view(name) {
   click(`[data-view="${name}"]`); evaluate('window.scrollTo(0,0)');
   await until('location.hash', value => value === '#' + name, name + ' 路由');
   await until('!!document.querySelector("#content>*:not(.skeleton)")', Boolean, name);
-  await delay(200);
+  await delay(400);
 }
+const apiTotal = path => evaluate(`fetch('api/'+${JSON.stringify(path)},{headers:{Authorization:'Bearer '+window.__HANDOFF__.token}}).then(r=>r.json()).then(r=>r.total)`);
 async function loadAll(container, expected, scrollExpression) {
   for (let i = 0; i < 10; i++) {
     const count = evaluate(`Number(document.querySelector('${container}')?.dataset.loaded || 0)`);
@@ -86,23 +90,27 @@ try {
   } else {
     command('reload');
     await view('sessions');
-    await loadAll('#session-rows', 135);
+    const totalSessions = apiTotal('sessions');
+    await loadAll('#session-rows', totalSessions);
     const before = evaluate('Array.from(document.querySelectorAll(".session-row"),e=>e.dataset.key)');
-    assert.equal(new Set(before).size, 135);
+    assert.equal(new Set(before).size, totalSessions);
+    assert.equal(before[0], 'fixture-99', '实际最高压力会话必须排在首行');
     click('#refresh');
-    await until('document.querySelectorAll(".session-row").length', n => n === 135, '超过100条后刷新');
+    await until('document.querySelectorAll(".session-row").length', n => n === totalSessions, '超过100条后刷新');
     assert.deepEqual(evaluate('Array.from(document.querySelectorAll(".session-row"),e=>e.dataset.key)'), before);
-    capture('sessions-loaded-135'); pass('浏览器无限续拉135会话，刷新后135条无重复遗漏');
+    capture(`sessions-loaded-${totalSessions}`); pass(`浏览器无限续拉${totalSessions}会话，刷新后无重复遗漏`);
     command('fill', '--element', '#session-search', '--value', '验收会话 090');
     await until('document.querySelectorAll(".session-row").length', n => n === 1, '搜索');
     click('[data-session="fixture-89"]');
     await until('document.querySelector("#detail").open', Boolean, '详情');
     assert.equal(evaluate('document.querySelectorAll(".chart-line").length'), 3);
     assert.equal(evaluate('document.querySelector(".chart-line").getAttribute("points").split(" ").length'), 24);
+    assert.equal(evaluate('getComputedStyle(document.querySelector(".detail-stats .level-urgent")).color === getComputedStyle(document.querySelector(".session-row .level-urgent")).color'), true, '详情徽标与列表压力色一致');
     capture('session-detail-chart');
-    await loadAll('#events', 95);
+    const totalEvents = apiTotal('events?key=fixture-89');
+    await loadAll('#events', totalEvents);
     await loadAll('#detail-documents', 75);
-    pass('详情三条真实曲线24采样，续拉95提醒和75文档');
+    pass(`详情三条真实曲线24采样，续拉${totalEvents}条记录和75文档`);
     click('#detail-documents [data-document]');
     await until('document.querySelector(".document-text")?.textContent.includes("全文结束标记-")', Boolean, '文档全文');
     capture('document-fulltext');

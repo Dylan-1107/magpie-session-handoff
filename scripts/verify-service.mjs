@@ -39,6 +39,7 @@ try {
   pass('boot 静态资源、代理 CSP、静态白名单');
   const overview = (await get('/api/overview')).body, expected = snapshot(fixture.options);
   assert.deepEqual(overview.stats, expected.stats); assert.equal(overview.stats.active, 135); assert.equal(overview.stats.reminders, 95); assert.equal(overview.stats.handoffs, 75);
+  assert.equal(overview.highest[0].key, 'fixture-99', '99%上下文的夹具压力最高，超过紧急阈值后不能封顶并改按时间排列');
   let cursor = '', keys = [];
   do { const result = (await get('/api/sessions?cursor=' + cursor + '&limit=30')).body; keys.push(...result.items.map(s => s.key)); cursor = result.nextCursor; } while (cursor !== null);
   assert.equal(keys.length, 135); assert.equal(new Set(keys).size, 135);
