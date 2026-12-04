@@ -83,4 +83,8 @@
 - Impeccable 的 `--changed` 只覆盖本轮未提交修改，完整页面以本次截图和实际交互验收为准。
 - npm dry-run 检查使用现有调用方式，可能出现 Node `DEP0190` 提示；不影响验证结果或交付包。
 
-交付先落盘，分支推送及 R2 完工信的最终回执记入 `WORKLOG-ui.md` 与本机 `verification/` 日志。未合并主干。
+## 推送与完工信回执
+
+- 功能与交付提交 `53f242e827a40723b35bac7a73802d49e329b489` 已推送既有 GitHub origin 的 `feat/handoff-ui-a`，`git ls-remote` 核对一致；推送回执 `verification/push.log`。后续仅补录本节和工作留档。
+- R2 完工信：**发信失败**。署名 `codex-home`，按现成工具与原任务标题发送，并按 `LETTER.md` 原样重试一次；两次均在 HTTP 发送前抛出 `UnicodeEncodeError`。工具将中文任务标题中的汉字保留在对象 URL，Python 请求行按 ASCII 编码时报错。未收到 HTTP 成功回执，没有改工具或换发送路径；原始证据 `verification/letter.log`。
+- 最终状态见 `verification/delivery-status.json`。独立预览 3497/3498 保留供本机查看，3497 `/health` 已确认版本 0.3.0；共享 Magpie 未继续操作。未合并主干。

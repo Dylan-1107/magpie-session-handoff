@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-04 23:10:26 +08:00",
+  "client": "codex-home",
+  "branch": "feat/handoff-ui-a",
+  "version": "0.3.0",
+  "codeCommit": "53f242e827a40723b35bac7a73802d49e329b489",
+  "remoteVerified": true,
+  "implementation": "已完成并通过独立实例验收",
+  "merged": false,
+  "letter": {
+    "status": "发信失败",
+    "attempts": 2,
+    "sent": false,
+    "reason": "UnicodeEncodeError：任务标题汉字进入对象URL，在HTTP发送前ASCII编码失败",
+    "evidence": "letter.log"
+  },
+  "evidence": [
+    "browser-matrix.json",
+    "browser-flows.json",
+    "browser-options.json",
+    "browser-watch.json",
+    "visual-review.json",
+    "release.json",
+    "push.log"
+  ],
+  "remainingExternalVerification": [
+    "真实R2联网传输",
+    "共享Magpie最终装配由王姐排队"
+  ],
+  "preview": {
+    "servicePort": 3497,
+    "hostPort": 3498,
+    "healthVersion": "0.3.0",
+    "sharedMagpieModified": false
+  }
+}

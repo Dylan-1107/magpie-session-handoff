@@ -29,3 +29,5 @@
 - 2026-12-04 22:59:40 +08:00：最终独立浏览器复验通过。五视图深浅10张、设置底部2张、700/390各5张共22张已重拍并逐张亲看，未见空白、重叠或横向溢出，清单 verification/browser-matrix.json。flows通过136会话无重无漏续拉与刷新、首行最高压力、详情颜色、三曲线24采样、95记录与75文档续拉、全文/返回、全部行内动作、搜索空态、本机置顶与远程只读；交互截图逐张亲看，证据 verification/browser-flows.json。59→61真实钩子再次通过并重拍，证据 verification/browser-watch.json。npm test全过，Impeccable changed检测为[]/退出0，证据 verification/hooks.log、verification/design-detect.log。图片只留本机，不进入公开仓。
 
 - 2026-12-04 23:06:40 +08:00：DELIVERY-ui.md已落盘，逐项列明实现、官方合同/出处、自创缺口、测试/截图及未验范围。22个JS/ESM语法通过；32张已亲看证据的SHA256保存在 verification/visual-review.json。当前文件与历史WIP脱敏检查均通过，官方bridge历史字节一致，补.gitattributes避免Windows换行转换；证据 verification/history-check.json、release.json。实际npm安装包已生成：verification/magpie-session-handoff-0.3.0.tgz（21文件/47791字节），完整性见package-artifact.json。真实R2和共享Magpie最终装配未验，由王姐排队安装；不以旧共享截图代替。分支待本次最终提交推送，完工信尚未发送。
+
+- 2026-12-04 23:10:26 +08:00：功能与交付提交53f242e已推送origin/feat/handoff-ui-a，git ls-remote核对一致，证据verification/push.log。R2完工信署名codex-home，现成工具原命令发送并原样重试一次，两次均在HTTP发送前因中文任务标题进入URL导致UnicodeEncodeError，未获成功回执；按LETTER.md约定不改工具、不换通道，最终状态为发信失败，证据verification/letter.log。DELIVERY-ui.md与delivery-status.json已补录。独立3497/3498保留运行供查看，健康检查0.3.0；共享Magpie不操作，未合并。
