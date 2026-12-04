@@ -64,3 +64,11 @@
 
 - 再次只读比对 production state 与服务接口：4 行一致；施工会话 124 次请求，events 65 条、samples 84 个；R2 `summaries/` 发布与读回仍通过。最新脱敏证据覆盖 `verification/logs/live-data-final.json`。
 - 所有 `verification/logs/` 与本机截图均由 `.gitignore` 排除，交付文档会说明本地证据路径。
+
+## 2026-12-04 19:25 +08:00 — 并发纠偏与交付收尾
+
+- 王姐告知三条工作线共用本机 Magpie，另一条线后装测试版覆盖了本插件；此前页面访问出现的 401/502 不作为本插件安装问题处理。遵照纠偏，不再重装插件或重启网关，并免除本轮安装验收。
+- 交付状态原文：**安装验收被并发覆盖，由王姐后装**。此前安装截图及核验文件仅记录当时状态，不代表当前安装状态。
+- 按收尾要求重跑仓库现有 `npm test`，全部通过。输出：`verification/logs/final-tests-post-correction.txt`。
+- 五视图深浅色截图、页面交互记录及脱敏真实数据核验均已在本机 `verification/` 留档；本机截图/日志按 `.gitignore` 不推送，避免公开本机数据。
+- 已补齐根目录 `DELIVERY-ui.md`。R2 完工信待使用 `D:\muse\zcode-letters\notify.cmd` 发出后，在下条留档追加发送结果。
