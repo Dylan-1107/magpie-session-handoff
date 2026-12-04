@@ -156,3 +156,42 @@ node tools/bridge-harness.mjs 3493 4399  # 沙箱宿主模拟
 ## 合并状态
 
 还没合并。成果在 `feat/handoff-ui-b`（远程 HEAD 为准）；是否合回主线由王姐拍板。
+
+## 嫁接改造（2026-12-05 00:15，feat/handoff-ui-b）
+
+按 R2 单子，只动设置页，其余视图未改。参照 `handoff-ui-a`（Codex 版）的设置页排法，搬了两处。
+
+### ① 提醒阈值：3×3 下拉矩阵
+
+- 位置：设置页 `#setThresholds` 卡片；行 = 请求数 / 用户轮数 / 上下文占用，列 = 留意 / 建议交接 / 立即交接。
+- 每个格子是原生下拉（`select`，自定义箭头样式）；候选值与 `handoff-ui-a` 同源：请求数 5–300、用户轮数 5–150、上下文 10%–95%；已存但不在候选表里的值自动补进选项。
+- 校验：改动和保存时都检查「留意 < 建议交接 < 立即交接」；不递增时矩阵下方显示红字，保存被拦下。
+- 旧的三列步进器（`−` / `+`）已替换，未保留。
+
+### ② 汇总传输：成组表单，跟在监测范围下面
+
+- `#setTransfer` 卡片移到 `#setScope` 后面；Endpoint / 桶名 / Access Key / Secret Key 四个字段放进带边框的 `form-box`，两列成组、每个字段带标签。
+- 默认空、占位示例：`https://<account>.r2.cloudflarestorage.com`、`my-bucket`、`Access Key ID`、`输入 Secret Key`；Secret 已设置时占位改为「留空表示不修改」。
+- 自动发布改为独立的行（标签 + 分段控件）；测试连接 / 立刻发布保留。
+- 供应商点选器（真实目录、整家勾选 + 单个勾选）原样未动：HTML 结构、`renderProviders`、样式均未改。
+
+### 验证
+
+- `node test.mjs`：all tests passed；`node tools/smoke-service.mjs`：passed。
+- 夹具实例（`tools/fixture.mjs` + `tools/serve-fixture.mjs`，3493 端口；mock 网关 4390、mock S3 4391）实测：
+  - 9 个下拉全部渲染，值为 60/80/92、30/50/70、40%/60%/85%；把 Soft 改成 10 时红字出现、保存被拦、API 仍为 80；改回后保存 turnsWatch=35 → API 返回 35，再恢复 30。
+  - 语言切换（中文 ↔ English）矩阵表头与行名同步刷新。
+  - 空态：清空 Endpoint / 桶名 / Access Key 后输入框为空并显示占位示例（31 图）。
+  - 430px 宽矩阵四列不挤压；1264px 与 1000px、430px 均实际打开看过。
+- 截图（3493 夹具，1264×1000）：`verification/29-settings-graft-light.png`、`verification/30-settings-graft-dark.png`；默认空态 `31-settings-graft-empty-light.png`。
+- 其余四个视图切换后均正常渲染，浏览器控制台无报错。
+
+### 改动文件
+
+- `page/ui.html`：设置页四张卡片的顺序与结构（仅设置视图）。
+- `page/ui.js`：阈值矩阵渲染/校验、设置页文案定位改用 `#setScope` 等 id、Secret 占位文案。
+- `page/ui.css`：阈值矩阵、下拉、成组表单样式；删除旧步进器样式。
+- `verification/README.md`：补 29–31 说明。
+- 未改：服务端、钩子、其余视图的 HTML/CSS/JS。
+
+分支状态：仍在 `feat/handoff-ui-b`（远程 HEAD 为准），还没合并。

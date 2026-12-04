@@ -159,7 +159,7 @@
 
         <section class="view" id="view-settings" data-view="settings">
           <div class="wrap settings-wrap">
-            <section class="card set-card">
+            <section class="card set-card" id="setScope">
               <header class="set-head">
                 <div><h2>监测范围</h2><p>从本机网关的 /v1/models 目录点选。整家供应商或逐个模型。</p></div>
                 <button type="button" class="text" id="catalogReload">重新读取目录</button>
@@ -173,12 +173,39 @@
               <div class="set-note" id="catalogNote" hidden></div>
             </section>
 
-            <section class="card set-card">
-              <header class="set-head"><div><h2>阈值</h2><p>三档按顺序递进；任一指标到档即按该档处理。</p></div></header>
-              <div class="thresholds" id="thresholds"></div>
+            <section class="card set-card" id="setTransfer">
+              <header class="set-head"><div><h2>汇总传输</h2><p>三台机器通过同一个 S3 / R2 桶的 <code>summaries/</code> 前缀交换摘要。凭据只保存在本机插件设置里，页面不会回显密钥。</p></div></header>
+              <div class="form-box">
+                <div class="form-grid">
+                  <label class="form-row"><span>Endpoint</span><input id="sumEndpoint" type="url" spellcheck="false" placeholder="https://&lt;account&gt;.r2.cloudflarestorage.com" autocomplete="off" /></label>
+                  <label class="form-row"><span>桶名</span><input id="sumBucket" type="text" spellcheck="false" placeholder="my-bucket" autocomplete="off" /></label>
+                  <label class="form-row"><span>Access Key</span><input id="sumAccess" type="text" spellcheck="false" placeholder="Access Key ID" autocomplete="off" /></label>
+                  <label class="form-row"><span>Secret Key</span><input id="sumSecret" type="password" spellcheck="false" placeholder="输入 Secret Key" autocomplete="new-password" /></label>
+                </div>
+              </div>
+              <div class="pref-row">
+                <div class="who"><b>自动发布</b><span>按间隔把本机摘要写到 summaries/。</span></div>
+                <div class="seg small" id="publishSeg">
+                  <span class="thumb" aria-hidden="true"></span>
+                  <button type="button" data-min="0" class="on">手动</button>
+                  <button type="button" data-min="5">每 5 分钟</button>
+                  <button type="button" data-min="15">每 15 分钟</button>
+                </div>
+              </div>
+              <div class="set-actions">
+                <button type="button" class="btn" id="testSummary">测试连接</button>
+                <button type="button" class="btn" id="publishNow">立刻发布</button>
+                <span class="set-status" id="summaryStatus"></span>
+              </div>
             </section>
 
-            <section class="card set-card">
+            <section class="card set-card" id="setThresholds">
+              <header class="set-head"><div><h2>阈值</h2><p>三档按顺序递进；任一指标到档即按该档处理。</p></div></header>
+              <div class="th-table" id="thresholdTable"></div>
+              <div class="set-note err" id="thresholdNote" hidden></div>
+            </section>
+
+            <section class="card set-card" id="setGeneral">
               <header class="set-head"><div><h2>通用</h2><p>总开关与页面语言。</p></div></header>
               <div class="pref-row">
                 <div class="who"><b>总开关</b><span>关闭后不计数、不注入，页面仍可查看已有状态。</span></div>
@@ -191,29 +218,6 @@
                   <button type="button" data-lang="zh" class="on">中文</button>
                   <button type="button" data-lang="en">English</button>
                 </div>
-              </div>
-            </section>
-
-            <section class="card set-card">
-              <header class="set-head"><div><h2>汇总传输</h2><p>三台机器通过同一个 S3 / R2 桶的 <code>summaries/</code> 前缀交换摘要。凭据只保存在本机插件设置里，页面不会回显密钥。</p></div></header>
-              <div class="form-grid">
-                <label class="form-row"><span>Endpoint</span><input id="sumEndpoint" type="url" spellcheck="false" placeholder="https://&lt;account&gt;.r2.cloudflarestorage.com" autocomplete="off" /></label>
-                <label class="form-row"><span>桶名</span><input id="sumBucket" type="text" spellcheck="false" placeholder="my-bucket" autocomplete="off" /></label>
-                <label class="form-row"><span>Access Key</span><input id="sumAccess" type="text" spellcheck="false" placeholder="Access Key ID" autocomplete="off" /></label>
-                <label class="form-row"><span>Secret Key</span><input id="sumSecret" type="password" spellcheck="false" placeholder="留空表示不修改" autocomplete="new-password" /></label>
-                <label class="form-row"><span>自动发布</span>
-                  <div class="seg small" id="publishSeg">
-                    <span class="thumb" aria-hidden="true"></span>
-                    <button type="button" data-min="0" class="on">手动</button>
-                    <button type="button" data-min="5">每 5 分钟</button>
-                    <button type="button" data-min="15">每 15 分钟</button>
-                  </div>
-                </label>
-              </div>
-              <div class="set-actions">
-                <button type="button" class="btn" id="testSummary">测试连接</button>
-                <button type="button" class="btn" id="publishNow">立刻发布</button>
-                <span class="set-status" id="summaryStatus"></span>
               </div>
             </section>
 

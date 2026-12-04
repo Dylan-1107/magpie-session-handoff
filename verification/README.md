@@ -20,5 +20,9 @@
 | 23-realtime-overview-light / 24-realtime-sessions-light | 用真实钩子把一条会话刷到 96 次请求后的实时变化 |
 | 25-narrow-sessions-light / 26-phone-sessions-light | 760px / 430px 的会话列表 |
 | 27-bridge-sandbox-dark / 28-bridge-options-sandbox-dark | 沙箱 iframe 里的 Magpie 宿主模拟：bridge 主题、官方 options、CORS |
+| 29-settings-graft-light / 30-settings-graft-dark | 嫁接后设置页（当前）：监测范围 → 汇总传输成组表单 → 阈值 3×3 下拉矩阵 → 通用 |
+| 31-settings-graft-empty-light | 汇总传输默认空态：Endpoint / 桶名 / Access Key 为空，显示占位示例 |
+
+29–31 是 2026-12-05 嫁接改造后的截图。06–08、13、14、17、21 是嫁接前的 v0.3.0 截图（阈值步进器、汇总传输在页面底部），保留作当时版本的证据；供应商点选器两版一致。
 
 夹具机器名是 `fixture-pc`，工作目录显示为 `~/work/...`；没有真实主机名、本机路径或凭据。

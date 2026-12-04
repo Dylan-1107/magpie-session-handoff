@@ -102,6 +102,9 @@
       metricSteps: "请求数",
       metricTurns: "轮数",
       metricContext: "上下文比例",
+      thSteps: "请求数",
+      thTurns: "用户轮数",
+      thContext: "上下文占用",
       general: "通用",
       generalSub: "总开关与页面语言。",
       enabled: "总开关",
@@ -115,7 +118,9 @@
       access: "Access Key",
       secret: "Secret Key",
       secretKeep: "留空表示不修改",
+      secretPlaceholder: "输入 Secret Key",
       autoPublish: "自动发布",
+      autoPublishHint: "按间隔把本机摘要写到 summaries/。",
       manual: "手动",
       every5: "每 5 分钟",
       every15: "每 15 分钟",
@@ -126,7 +131,7 @@
       saving: "保存中…",
       unsaved: "改动尚未保存",
       saveFailed: "保存失败",
-      invalidThreshold: "阈值必须按「留意 ≤ 建议 ≤ 立即」递增",
+      invalidThreshold: "三档阈值必须依次递增：留意 < 建议交接 < 立即交接",
       toastForce: "已请求下一次按「立即交接」注入",
       toastMute: "已忽略这个会话，不再计数与注入",
       toastHandled: "已标记为接手，不再计数与注入",
@@ -259,6 +264,9 @@
       metricSteps: "Requests",
       metricTurns: "Turns",
       metricContext: "Context ratio",
+      thSteps: "Requests",
+      thTurns: "User turns",
+      thContext: "Context usage",
       general: "General",
       generalSub: "Master switch and page language.",
       enabled: "Master switch",
@@ -272,7 +280,9 @@
       access: "Access Key",
       secret: "Secret Key",
       secretKeep: "Leave blank to keep",
+      secretPlaceholder: "Enter Secret Key",
       autoPublish: "Auto publish",
+      autoPublishHint: "Write this computer's summary to summaries/ on a schedule.",
       manual: "Manual",
       every5: "Every 5 min",
       every15: "Every 15 min",
@@ -283,7 +293,7 @@
       saving: "Saving…",
       unsaved: "Unsaved changes",
       saveFailed: "Save failed",
-      invalidThreshold: "Thresholds must increase: Watch ≤ Handoff soon ≤ Handoff now",
+      invalidThreshold: "Thresholds must increase: Watch < Handoff soon < Handoff now",
       toastForce: "The next eligible request will carry an urgent reminder",
       toastMute: "Muted: no more counting or reminders",
       toastHandled: "Handled: no more counting or reminders",
@@ -451,26 +461,19 @@
       docEmpty.querySelector("span").textContent = t("pickDocHint");
     }
     // settings
-    const heads = $$("#view-settings .set-head");
-    if (heads[0]) {
-      heads[0].querySelector("h2").textContent = t("settingsModels");
-      heads[0].querySelector("p").textContent = t("settingsModelsSub");
-      heads[0].querySelector("button").textContent = t("reloadCatalog");
-    }
-    if (heads[1]) {
-      heads[1].querySelector("h2").textContent = t("settingsThresholds");
-      heads[1].querySelector("p").textContent = t("settingsThresholdsSub");
-    }
-    if (heads[2]) {
-      heads[2].querySelector("h2").textContent = t("general");
-      heads[2].querySelector("p").textContent = t("generalSub");
-    }
-    if (heads[3]) {
-      heads[3].querySelector("h2").textContent = t("transfer");
-      heads[3].querySelector("p").textContent = t("transferSub");
-    }
+    const head = (id, key, subKey) => {
+      const h = $(id + " .set-head");
+      if (!h) return;
+      h.querySelector("h2").textContent = t(key);
+      h.querySelector("p").textContent = t(subKey);
+    };
+    head("#setScope", "settingsModels", "settingsModelsSub");
+    $("#setScope .set-head button").textContent = t("reloadCatalog");
+    head("#setTransfer", "transfer", "transferSub");
+    head("#setThresholds", "settingsThresholds", "settingsThresholdsSub");
+    head("#setGeneral", "general", "generalSub");
     $("#catalogSearch").placeholder = t("filterCatalog");
-    const prefs = $$("#view-settings .pref-row");
+    const prefs = $$("#setGeneral .pref-row");
     if (prefs[0]) {
       prefs[0].querySelector("b").textContent = t("enabled");
       prefs[0].querySelector("span").textContent = t("enabledHint");
@@ -486,12 +489,16 @@
     if (sums[0]) sums[0].textContent = t("manual");
     if (sums[1]) sums[1].textContent = t("every5");
     if (sums[2]) sums[2].textContent = t("every15");
-    const formRows = $$("#view-settings .form-row > span");
+    const formRows = $$("#setTransfer .form-row > span");
     if (formRows[0]) formRows[0].textContent = t("endpoint");
     if (formRows[1]) formRows[1].textContent = t("bucket");
     if (formRows[2]) formRows[2].textContent = t("access");
     if (formRows[3]) formRows[3].textContent = t("secret");
-    if (formRows[4]) formRows[4].textContent = t("autoPublish");
+    const autoRow = $("#setTransfer .pref-row .who");
+    if (autoRow) {
+      autoRow.querySelector("b").textContent = t("autoPublish");
+      autoRow.querySelector("span").textContent = t("autoPublishHint");
+    }
     $("#sumSecret").placeholder = t("secretKeep");
     $("#testSummary").textContent = t("test");
     $("#publishNow").textContent = t("publishNow");
@@ -1850,53 +1857,77 @@
     renderProviders();
   }
 
-  function renderThresholds() {
-    const box = $("#thresholds");
-    box.replaceChildren();
-    const d = S.settings.draft;
-    if (!d) return;
-    const metrics = [
-      { key: "steps", name: t("metricSteps"), step: 5, min: 5, max: 1000, fmt: (v) => fmtN(v) },
-      { key: "turns", name: t("metricTurns"), step: 5, min: 5, max: 1000, fmt: (v) => fmtN(v) },
-      { key: "context", name: t("metricContext"), step: 0.05, min: 0.05, max: 1, fmt: (v) => `${Math.round(v * 100)}%` },
-    ];
-    for (const m of metrics) {
-      const card = el("div", "threshold");
-      card.append(el("div", "tname", m.name), el("div", "tsub", t("settingsThresholdsSub")));
-      const steps = el("div", "tsteps");
-      for (const lv of ["Watch", "Soft", "Urgent"]) {
-        const value = Number(d[m.key + lv]);
-        const row = el("div", "tstep");
-        row.append(el("span", "tlabel", t(lv.toLowerCase())));
-        const stepper = el("div", "stepper");
-        const minus = btn("", "−");
-        minus.setAttribute("aria-label", "−");
-        minus.addEventListener("click", () => stepThreshold(m, lv, -1));
-        const val = el("b", null, m.fmt(value));
-        const plus = btn("", "+");
-        plus.setAttribute("aria-label", "+");
-        plus.addEventListener("click", () => stepThreshold(m, lv, 1));
-        stepper.append(minus, val, plus);
-        row.append(stepper);
-        steps.append(row);
-      }
-      card.append(steps);
-      box.append(card);
-    }
+  // 阈值矩阵：三行指标 × 三档，下拉选值；顺序合法性在改动和保存时校验。
+  const THRESHOLD_LEVELS = ["Watch", "Soft", "Urgent"];
+  const THRESHOLD_CHOICES = {
+    steps: [5, 10, 15, 20, 30, 40, 50, 60, 65, 70, 75, 80, 85, 90, 92, 95, 100, 120, 150, 200, 300],
+    turns: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 90, 100, 150],
+    context: [0.1, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95],
+  };
+
+  function fmtThreshold(key, value) {
+    return key === "context" ? `${Math.round(value * 100)}%` : fmtN(value);
   }
 
-  function stepThreshold(metric, lv, dir) {
+  function renderThresholds() {
+    const box = $("#thresholdTable");
     const d = S.settings.draft;
-    const key = metric.key + lv;
-    let v = Number(d[key]) + metric.step * dir;
-    v = Math.min(metric.max, Math.max(metric.min, v));
-    v = Math.round(v / metric.step) * metric.step;
-    if (lv === "Watch") v = Math.min(v, Number(d[metric.key + "Soft"]));
-    else if (lv === "Soft") v = Math.min(Math.max(v, Number(d[metric.key + "Watch"])), Number(d[metric.key + "Urgent"]));
-    else v = Math.max(v, Number(d[metric.key + "Soft"]));
-    d[key] = Number(v.toFixed(4));
-    markDirty();
-    renderThresholds();
+    if (!box || !d) return;
+    const frag = document.createDocumentFragment();
+    const head = el("div", "th-row th-head");
+    head.append(el("span", "th-name", ""));
+    for (const lv of THRESHOLD_LEVELS) head.append(el("span", "th-col", t(lv.toLowerCase())));
+    frag.append(head);
+    for (const m of [
+      { key: "steps", name: t("thSteps") },
+      { key: "turns", name: t("thTurns") },
+      { key: "context", name: t("thContext") },
+    ]) {
+      const row = el("div", "th-row");
+      row.append(el("span", "th-name", m.name));
+      for (const lv of THRESHOLD_LEVELS) {
+        const field = m.key + lv;
+        const current = Number(d[field]);
+        const select = document.createElement("select");
+        select.className = "select";
+        select.setAttribute("aria-label", `${m.name} · ${t(lv.toLowerCase())}`);
+        const values = [...new Set([...THRESHOLD_CHOICES[m.key], current])].sort((a, b) => a - b);
+        for (const value of values) {
+          const option = document.createElement("option");
+          option.value = String(value);
+          option.textContent = fmtThreshold(m.key, value);
+          option.selected = value === current;
+          select.append(option);
+        }
+        select.addEventListener("change", () => {
+          d[field] = Number(select.value);
+          markDirty();
+          validateThresholds();
+        });
+        row.append(select);
+      }
+      frag.append(row);
+    }
+    box.replaceChildren(frag);
+    validateThresholds();
+  }
+
+  function thresholdsValid(d) {
+    return ["steps", "turns", "context"].every(
+      (key) =>
+        Number(d[key + "Watch"]) < Number(d[key + "Soft"]) &&
+        Number(d[key + "Soft"]) < Number(d[key + "Urgent"]),
+    );
+  }
+
+  function validateThresholds() {
+    const note = $("#thresholdNote");
+    const d = S.settings.draft;
+    if (!note || !d) return true;
+    const ok = thresholdsValid(d);
+    note.hidden = ok;
+    note.textContent = ok ? "" : t("invalidThreshold");
+    return ok;
   }
 
   function renderPrefs() {
@@ -1921,7 +1952,7 @@
     set("#sumBucket", d.summaryBucket);
     set("#sumAccess", d.summaryAccessKey);
     if (document.activeElement !== $("#sumSecret")) $("#sumSecret").value = "";
-    $("#sumSecret").placeholder = d.summarySecretKeySet ? t("secretKeep") : "Secret Access Key";
+    $("#sumSecret").placeholder = d.summarySecretKeySet ? t("secretKeep") : t("secretPlaceholder");
     $("#summaryStatus").textContent = "";
   }
 
@@ -1941,6 +1972,11 @@
   async function saveSettings(quiet = false) {
     const d = S.settings.draft;
     if (!d) return false;
+    if (!thresholdsValid(d)) {
+      validateThresholds();
+      toast(t("invalidThreshold"), true);
+      return false;
+    }
     S.settings.busy = true;
     renderSaveBar();
     try {
