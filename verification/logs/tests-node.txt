@@ -1,0 +1,10 @@
+
+> magpie-session-handoff@0.3.0 test
+> node test.mjs && node service-test.mjs && node page-test.mjs
+
+all hook tests passed（原有用例 + overrides/commands/events/title/agent/四协议）
+service: 逐接口 curl、设置/commands、文档边界、Bearer/Host/Origin/CSP、7 天采样保留：通过
+service: 文件符号链接越界已验证
+summary: SigV4 请求形状、summaries 前缀隔离、凭据缺失降级：通过
+all service tests passed
+all page static checks passed（清单、五视图、资源齐全、无外部资源）

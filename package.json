@@ -8,12 +8,26 @@
     "session-handoff.hooks.mjs",
     "turn.mjs",
     "pressure.mjs",
+    "storage.mjs",
+    "service.mjs",
+    "summary.mjs",
+    "page/",
+    "THIRD_PARTY_NOTICES.md",
+    "integration.md",
     "README.md",
     "LICENSE"
   ],
   "license": "MIT",
   "magpie": {
     "hooks": "./session-handoff.hooks.mjs",
+    "page": {
+      "title": "Session Handoff",
+      "titles": { "zh": "会话交接" },
+      "file": "page/index.html",
+      "icon": "page/icon.svg",
+      "service": { "port": 3491, "option": "servicePort" }
+    },
+    "permissions": [],
     "options": {
       "contextSoft": 0.6,
       "contextUrgent": 0.85,
@@ -35,6 +49,9 @@
         "gpt-6.1-astra"
       ],
       "statePath": "",
+      "servicePort": 3491,
+      "machineName": "",
+      "summaryCredPath": "",
       "stepsSoft": 80,
       "stepsUrgent": 92,
       "stepsWatch": 60,
@@ -44,9 +61,10 @@
     }
   },
   "name": "magpie-session-handoff",
+  "main": "service.mjs",
   "scripts": {
-    "test": "node test.mjs"
+    "test": "node test.mjs && node service-test.mjs && node page-test.mjs"
   },
   "type": "module",
-  "version": "0.2.0"
+  "version": "0.3.0"
 }

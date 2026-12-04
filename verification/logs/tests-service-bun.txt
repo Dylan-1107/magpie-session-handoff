@@ -1,0 +1,4 @@
+service: 逐接口 curl、设置/commands、文档边界、Bearer/Host/Origin/CSP、7 天采样保留：通过
+service: 文件符号链接越界已验证
+summary: SigV4 请求形状、summaries 前缀隔离、凭据缺失降级：通过
+all service tests passed

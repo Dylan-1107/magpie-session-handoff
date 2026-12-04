@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+const root = fileURLToPath(new URL("./", import.meta.url));
+const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+assert.equal(pkg.version, "0.3.0"); assert.equal(pkg.main, "service.mjs");
+assert.deepEqual(pkg.magpie.page.service, { port: 3491, option: "servicePort" });
+assert.equal(pkg.magpie.page.title, "Session Handoff"); assert.equal(pkg.magpie.page.titles.zh, "会话交接");
+assert.equal(pkg.magpie.page.file, "page/index.html"); assert.equal(pkg.magpie.page.icon, "page/icon.svg");
+for (const file of ["index.html", "boot.js", "app.html", "app.js", "bridge.js", "style.css", "icon.svg"]) assert.ok(existsSync(join(root, "page", file)), file);
+for (const file of ["page/", "service.mjs", "storage.mjs", "summary.mjs"]) assert.ok(pkg.files.includes(file), file);
+const boot = readFileSync(join(root, pkg.magpie.page.file), "utf8");
+assert.ok(boot.includes('_magpie/bridge.js'));
+const html = readFileSync(join(root, "page", "app.html"), "utf8");
+for (const view of ["overview", "sessions", "summary", "documents", "settings"]) assert.ok(html.includes(`data-view="${view}"`));
+for (const file of ["app.html", "index.html", "app.js", "style.css"]) assert.ok(!/(?:src|href)=["']https?:\/\//.test(readFileSync(join(root, "page", file), "utf8")), `${file} 无外部资源`);
+console.log("all page static checks passed（清单、五视图、资源齐全、无外部资源）");

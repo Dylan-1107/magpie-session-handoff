@@ -14,7 +14,7 @@
 
 1. **数数**：插件的 `onRequest` / `onResponse` 钩子按对话追踪三个指标——用户轮数（turns）、请求数（steps，含工具往返）、上下文占用（最近一次回复报告的输入 token ÷ 当前模型窗口）。
 2. **分档**：每个指标各有 watch / soft / urgent 三档阈值，对话等级取三者最差：`low → watch → recommended → urgent`。上下文阈值是**比例**（默认 0.40 / 0.60 / 0.85），按当前模型自己的窗口算，50 万窗口和 100 万窗口的模型各按各的尺寸被提醒，换模型自动跟着换。
-3. **递话**：等级不为 low 时，在"新用户轮次"或"等级上升"时，把 `<session-pressure>` 块追加到当前用户轮的末尾（按 chat / responses / anthropic / gemini 四种协议各自的形状）。块已在历史里时不重复塞，避免刷屏和无谓的缓存失效。
+3. **递话**：等级不为 low 时，每次计数请求都把最新的 `<session-pressure>` 块追加到当前用户轮末尾（按 chat / responses / anthropic / gemini 四种协议各自的形状）。客户端通常重发自己的原始历史，因此提醒需重新追加；历史中已经有块时不重复塞。
    - `watch`：一句状态提示；
    - `recommended`：提示规划收尾，别再开新的大块工作；
    - `urgent`：明确指令——在下一个能落盘的检查点收尾、提交 WIP、按固定六节（目标 / 已完成 / 剩余 / 关键上下文 / 已定的决策 / 下一步）把交接文档写进 `<cwd>/.magpie/handoffs/`，然后宣布文档路径并停下。
@@ -47,10 +47,18 @@ magpie plugin add Dylan-1107/magpie-session-handoff
 ## 测试
 
 ```bash
-node test.mjs   # 或 bun test.mjs
+npm test
 ```
 
 合成对话覆盖：名单外模型与无工具请求零影响、steps/context 两条升级路径、四种协议中的 chat 与 responses 形状、原请求体不被改动、垃圾输入不抛错、状态落盘。
+
+## v0.3.0 页面
+
+在 Magpie 插件菜单打开 **会话交接**。总览查看今日提醒、交接和会话压力；会话支持详情曲线、提醒记录、文档及立即提醒/忽略/接手；汇总查看其他机器的只读摘要；文档集中阅读本机交接；设置保存后立即生效。
+
+页面跟随 Magpie 深浅主题，纯原生文件、没有构建链。默认服务端口 `3491`，可用插件选项 `servicePort` 修改。`machineName` 默认系统机器名；设置 `summaryCredPath` 后，每 60 秒将精简摘要发布到 R2 的 `summaries/`，远程超过 5 分钟标为过期；不配凭据时仅显示本机。
+
+配置、命令、事件与采样均在本插件工作目录；API 鉴权、文件路径保护、返回结构与独立服务用法见 [integration.md](integration.md)。`npm test` 还覆盖真实子进程 curl 接口、目录/符号链接越界、Host/Origin/令牌与页面静态检查。
 
 ## 致谢
 

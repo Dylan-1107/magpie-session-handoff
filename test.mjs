@@ -1,11 +1,14 @@
 // Self-test: synthetic conversations through the hooks, no gateway needed.
 // Run: node test.mjs
 import assert from "node:assert";
-import { mkdtempSync, readFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const dir = mkdtempSync(join(tmpdir(), "msh-test-"));
+const root = fileURLToPath(new URL("./verification/tmp/", import.meta.url));
+mkdirSync(root, { recursive: true });
+const dir = mkdtempSync(join(root, "hooks-"));
+process.env.MAGPIE_HANDOFF_WORKDIR = dir;
 const statePath = join(dir, "state.json");
 const debugLog = join(dir, "debug.log");
 
@@ -184,4 +187,61 @@ const reply = (tokens, toolCall = false) => ({
   assert.ok(a && a.steps >= 4, `conversation A counted steps, got ${a?.steps}`);
 }
 
-console.log("all tests passed");
+// 新增行为沿用同一批合成会话，不向真实网关或模型发请求。
+{
+  const rows = () => JSON.parse(readFileSync(statePath, "utf8"));
+  const a = rows().find((s) => s.key.includes("sess-a"));
+  assert.equal(a.title, "start the job");
+  assert.equal(a.agent, "codex");
+  const events = readFileSync(join(dir, "events.jsonl"), "utf8").trim().split("\n").map(JSON.parse);
+  assert.ok(events.some((e) => e.key === a.key && e.level === "watch" && e.kind === "inject"));
+  assert.ok(events.every((e) => typeof e.ts === "number" && typeof e.ratio === "number"));
+
+  const commandPath = join(dir, "commands.json");
+  const request = chatBody([{ role: "user", content: "start the job" }]);
+  const before = a.steps;
+  writeFileSync(commandPath, JSON.stringify({ [a.key]: { action: "mute", updatedAt: 1 } }));
+  assert.equal(await onRequest(request, ctx(optsA, { session: "sess-a" })), undefined);
+  assert.equal(rows().find((s) => s.key === a.key).steps, before, "mute 不计数");
+  assert.equal(rows().find((s) => s.key === a.key).status, "muted");
+  writeFileSync(commandPath, JSON.stringify({ [a.key]: { action: "handled", updatedAt: 2 } }));
+  await onRequest(request, ctx(optsA, { session: "sess-a" }));
+  assert.equal(rows().find((s) => s.key === a.key).status, "handled");
+
+  const quiet = { ...optsA, stepsWatch: 999, stepsSoft: 999, stepsUrgent: 999 };
+  writeFileSync(commandPath, JSON.stringify({ [a.key]: { action: "force", updatedAt: 3 } }));
+  assert.equal(await onRequest({ messages: request.messages }, ctx(quiet, { session: "sess-a" })), undefined, "无工具不消费 force");
+  assert.ok(!JSON.parse(readFileSync(commandPath, "utf8"))[a.key].consumedAt);
+  const forced = await onRequest(request, ctx(quiet, { session: "sess-a" }));
+  assert.ok(JSON.stringify(forced).includes('level=\\"urgent\\"'), "force 无条件 urgent");
+  assert.ok(JSON.parse(readFileSync(commandPath, "utf8"))[a.key].consumedAt, "force 留下消费时间");
+  assert.equal(await onRequest(request, ctx(quiet, { session: "sess-a" })), undefined, "force 只消费一次");
+
+  const overridePath = join(dir, "overrides.json");
+  writeFileSync(overridePath, JSON.stringify({ stepsWatch: 1, stepsSoft: 500, stepsUrgent: 999 }));
+  assert.ok(await onRequest(request, ctx(quiet, { session: "sess-a" })), "文件覆盖 ctx.options");
+  writeFileSync(overridePath, JSON.stringify({ enabled: false }));
+  const current = rows().find((s) => s.key === a.key).steps;
+  assert.equal(await onRequest(request, ctx(quiet, { session: "sess-a" })), undefined);
+  assert.equal(rows().find((s) => s.key === a.key).steps, current, "总开关立即生效");
+  writeFileSync(overridePath, "broken");
+  await onRequest(request, ctx(quiet, { session: "sess-a" }));
+  assert.equal(rows().find((s) => s.key === a.key).steps, current + 1, "坏 overrides 回退 ctx 配置");
+
+  const thread = ctx(quiet, { protocol: "responses", session: "title-thread" });
+  await onRequest({ tools: TOOLS, client_metadata: { thread_id: "thread-id" }, input: [{ role: "user", content: "# AGENTS.md instructions\n系统内容" }, { role: "user", content: [{ type: "input_text", text: "真实标题".repeat(40) }] }] }, thread);
+  const titled = rows().find((s) => s.key.includes("title-thread"));
+  assert.equal([...titled.title].length, 80);
+  assert.ok(titled.title.startsWith("真实标题"), "标题不使用 thread id 或指令块");
+
+  // 补齐四协议保护，模型名单外不产生行。
+  for (const protocol of ["anthropic", "gemini"]) {
+    const c = ctx({ ...quiet, stepsWatch: 1 }, { protocol, session: `proto-${protocol}` });
+    const b = protocol === "gemini" ? { tools: [{ functionDeclarations: [{ name: "shell" }] }], contents: [{ role: "user", parts: [{ text: "协议验收" }] }] } : { system: "agent", tools: [{ name: "shell" }], messages: [{ role: "user", content: "协议验收" }] };
+    const output = await onRequest(b, c);
+    assert.ok(JSON.stringify(output).includes("session-pressure"));
+    assert.ok(!JSON.stringify(b).includes("session-pressure"));
+  }
+}
+
+console.log("all hook tests passed（原有用例 + overrides/commands/events/title/agent/四协议）");

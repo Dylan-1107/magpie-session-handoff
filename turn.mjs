@@ -110,6 +110,24 @@ export function firstWords(body, protocol) {
   }
 }
 
+// 标题使用首条真实用户文字；thread id 只用于会话键，不冒充标题。
+export function firstUserText(body, protocol) {
+  if (!isObj(body)) return "";
+  if (protocol === "responses" && typeof body.input === "string") return body.input;
+  const list = protocol === "responses" ? body.input : protocol === "gemini" ? body.contents : body.messages;
+  if (!Array.isArray(list)) return "";
+  for (const item of list) {
+    if (!isObj(item) || (item.type != null && item.type !== "message")) continue;
+    if (item.role !== "user" && !(protocol === "gemini" && item.role == null)) continue;
+    const content = protocol === "gemini" ? item.parts : item.content;
+    if (codexContext(content)) continue;
+    const value = texts(content).join("\n");
+    if (value.includes(CODEX_SUMMARY)) continue;
+    if (value.trim()) return value;
+  }
+  return "";
+}
+
 // lastUserTurn: the newest user message, with an append(text) that adds a
 // text part in the protocol's own shape. Returns null when there is no
 // user turn to append to. Mutates the body it is given.

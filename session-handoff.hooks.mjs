@@ -20,12 +20,12 @@
 // change at all.
 
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync, appendFileSync } from "node:fs";
-import { homedir } from "node:os";
+import { mkdirSync, readFileSync, appendFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-import { hasTools, opensTurn, firstWords, lastUserTurn, inputTokens } from "./turn.mjs";
-import { resolveOptions, modelWatched, bareModel, assess, pressureBlock, rank } from "./pressure.mjs";
+import { hasTools, opensTurn, firstWords, firstUserText, lastUserTurn, inputTokens } from "./turn.mjs";
+import { modelWatched, bareModel, assess, pressureBlock, rank } from "./pressure.mjs";
+import { atomicJSON, commands, effectiveOptions, stateFile, updateCommands, workDir } from "./storage.mjs";
 
 const isObj = (v) => v !== null && typeof v === "object";
 const sha = (s) => createHash("sha1").update(s).digest("hex").slice(0, 12);
@@ -36,8 +36,7 @@ let loaded = false;
 let dirty = false;
 
 function statePath(o) {
-  if (o.statePath) return o.statePath;
-  return join(homedir(), ".config", "magpie", "plugin-work", "session-handoff", "state.json");
+  return stateFile(o);
 }
 
 function ensureLoaded(o) {
@@ -71,7 +70,7 @@ function flush(o) {
       .slice(0, 500);
     const path = statePath(o);
     mkdirSync(dirname(path), { recursive: true });
-    writeFileSync(path, JSON.stringify(rows));
+    atomicJSON(path, rows);
   } catch {
     // A lost state file only loses counts, never a request.
   }
@@ -93,9 +92,10 @@ function detectProtocol(body) {
 }
 
 export async function onRequest(body, ctx = {}) {
+  let o;
   try {
     if (!isObj(body)) return undefined;
-    const o = resolveOptions(ctx.options);
+    o = effectiveOptions(ctx.options);
     if (!o.enabled) return undefined;
     const protocol = ctx.protocol ?? detectProtocol(body);
     const model = bareModel(ctx.model ?? body.model ?? "");
@@ -119,7 +119,12 @@ export async function onRequest(body, ctx = {}) {
       key = baseLatest.get(base) ?? `${base}#`;
     }
 
+    const command = commands(o)[key];
     let st = store.get(key);
+    if (command?.action === "mute" || command?.action === "handled") {
+      if (st) { st.status = command.action === "handled" ? "handled" : "muted"; dirty = true; }
+      return undefined;
+    }
     if (!st) {
       st = {
         key,
@@ -129,12 +134,20 @@ export async function onRequest(body, ctx = {}) {
         lastInputTokens: 0,
         model,
         cwd: ctx.cwd ?? "",
+        title: "",
+        agent: ctx.agent ?? "",
+        status: "active",
         lastInjectedRank: 0,
         createdAt: Date.now(),
         updatedAt: Date.now(),
       };
       store.set(key, st);
     }
+    const title = firstUserText(body, protocol).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    if (!st.title && title) st.title = [...title].slice(0, 80).join("");
+    if (ctx.agent) st.agent = ctx.agent;
+    if (ctx.cwd) st.cwd = ctx.cwd;
+    st.status = "active";
     st.steps += 1;
     const opens = opensTurn(body, protocol);
     if (opens) st.turns += 1;
@@ -143,7 +156,11 @@ export async function onRequest(body, ctx = {}) {
     dirty = true;
     if (ctx.state) ctx.state.sessionHandoff = { key };
 
+    const force = command?.action === "force" && !command.consumedAt;
     const a = assess(st, o);
+    if (force) a.level = "urgent";
+    st.level = a.level;
+    st.ratio = a.ratio;
     if (a.level === "low") return undefined;
     const r = rank(a.level);
     // Inject on EVERY request once the level is at watch or above. The
@@ -168,10 +185,26 @@ export async function onRequest(body, ctx = {}) {
     }
     turn.append("\n\n" + pressureBlock(st, a, o));
     st.lastInjectedRank = r;
+    try {
+      mkdirSync(workDir(o), { recursive: true });
+      appendFileSync(join(workDir(o), "events.jsonl"), JSON.stringify({
+        ts: Date.now(), key, level: a.level, steps: st.steps, turns: st.turns, ratio: a.ratio, kind: "inject",
+      }) + "\n", { mode: 0o600 });
+    } catch {}
+    if (force) {
+      try {
+        updateCommands(o, (all) => {
+          if (all[key]?.action === "force" && all[key].updatedAt === command.updatedAt)
+            all[key] = { ...all[key], consumedAt: Date.now() };
+        });
+      } catch {}
+    }
     debug(o, { key, model: st.model, level: a.level, steps: st.steps, turns: st.turns, ratio: a.ratio });
     return clone;
   } catch {
     return undefined;
+  } finally {
+    if (o) flush(o);
   }
 }
 
@@ -186,7 +219,11 @@ export async function onResponse(reply, ctx = {}) {
     if (tokens > 0) st.lastInputTokens = tokens;
     st.updatedAt = Date.now();
     dirty = true;
-    flush(resolveOptions(ctx.options));
+    const o = effectiveOptions(ctx.options);
+    const a = assess(st, o);
+    st.ratio = a.ratio;
+    st.level = a.level;
+    flush(o);
   } catch {
     // Observation only; never disturb the reply.
   }

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>会话交接</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; padding: 36px; font: 14px/1.6 system-ui,sans-serif; background: var(--magpie-bg,Canvas); color: var(--magpie-fg,CanvasText); }
+    p { color: var(--magpie-muted,GrayText); }
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+  <p id="status" role="status">正在连接会话交接…</p>
+  <a id="retry" href="" hidden>重新连接</a>
+  <script src="_magpie/bridge.js"></script>
+  <script src="boot.js"></script>
+</body>
+</html>

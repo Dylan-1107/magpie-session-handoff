@@ -39,6 +39,9 @@ export const DEFAULTS = {
   language: "zh",
   statePath: "",
   debugLog: "",
+  servicePort: 3491,
+  machineName: "",
+  summaryCredPath: "",
 };
 
 const finite = (v, d) => (Number.isFinite(Number(v)) ? Number(v) : d);
@@ -65,6 +68,9 @@ export function resolveOptions(raw = {}) {
   if (typeof raw.language === "string" && raw.language.trim()) o.language = raw.language.trim();
   if (typeof raw.statePath === "string") o.statePath = raw.statePath;
   if (typeof raw.debugLog === "string") o.debugLog = raw.debugLog;
+  if (Number.isInteger(raw.servicePort) && raw.servicePort >= 0 && raw.servicePort <= 65535) o.servicePort = raw.servicePort;
+  for (const k of ["machineName", "summaryCredPath"])
+    if (typeof raw[k] === "string") o[k] = raw[k].trim();
   return o;
 }
 
