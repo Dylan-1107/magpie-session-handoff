@@ -1,6 +1,6 @@
 {
   "name": "magpie-session-handoff",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Pressure-aware session handoff for the Magpie gateway: counts turns, steps and context per conversation, appends a <session-pressure> block so the model writes a handoff document before the session cap hits, and draws the five views of 会话交接 in Magpie.",
   "type": "module",
   "main": "main.mjs",
