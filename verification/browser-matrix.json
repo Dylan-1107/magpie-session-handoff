@@ -1,0 +1,91 @@
+{
+  "at": "2026-12-04 19:31:11 +08:00",
+  "mode": "matrix",
+  "checks": [
+    {
+      "label": "light / overview 已渲染且无横向溢出"
+    },
+    {
+      "label": "light / sessions 已渲染且无横向溢出"
+    },
+    {
+      "label": "light / summaries 已渲染且无横向溢出"
+    },
+    {
+      "label": "light / documents 已渲染且无横向溢出"
+    },
+    {
+      "label": "light / settings 已渲染且无横向溢出"
+    },
+    {
+      "label": "dark / overview 已渲染且无横向溢出"
+    },
+    {
+      "label": "dark / sessions 已渲染且无横向溢出"
+    },
+    {
+      "label": "dark / summaries 已渲染且无横向溢出"
+    },
+    {
+      "label": "dark / documents 已渲染且无横向溢出"
+    },
+    {
+      "label": "dark / settings 已渲染且无横向溢出"
+    },
+    {
+      "label": "700px / overview 无横向溢出"
+    },
+    {
+      "label": "700px / sessions 无横向溢出"
+    },
+    {
+      "label": "700px / summaries 无横向溢出"
+    },
+    {
+      "label": "700px / documents 无横向溢出"
+    },
+    {
+      "label": "700px / settings 无横向溢出"
+    },
+    {
+      "label": "390px / overview 无横向溢出"
+    },
+    {
+      "label": "390px / sessions 无横向溢出"
+    },
+    {
+      "label": "390px / summaries 无横向溢出"
+    },
+    {
+      "label": "390px / documents 无横向溢出"
+    },
+    {
+      "label": "390px / settings 无横向溢出"
+    }
+  ],
+  "screenshots": [
+    "overview-light.png",
+    "sessions-light.png",
+    "summaries-light.png",
+    "documents-light.png",
+    "settings-light.png",
+    "settings-light-bottom.png",
+    "overview-dark.png",
+    "sessions-dark.png",
+    "summaries-dark.png",
+    "documents-dark.png",
+    "settings-dark.png",
+    "settings-dark-bottom.png",
+    "overview-narrow-700.png",
+    "sessions-narrow-700.png",
+    "summaries-narrow-700.png",
+    "documents-narrow-700.png",
+    "settings-narrow-700.png",
+    "overview-narrow-390.png",
+    "sessions-narrow-390.png",
+    "summaries-narrow-390.png",
+    "documents-narrow-390.png",
+    "settings-narrow-390.png"
+  ],
+  "ok": true
+}

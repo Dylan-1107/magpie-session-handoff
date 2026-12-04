@@ -5,15 +5,27 @@
     "node": ">=20"
   },
   "files": [
+    "plugin.mjs",
+    "lib",
+    "page",
     "session-handoff.hooks.mjs",
     "turn.mjs",
     "pressure.mjs",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
   ],
+  "main": "./plugin.mjs",
   "license": "MIT",
   "magpie": {
     "hooks": "./session-handoff.hooks.mjs",
+    "page": {
+      "title": "会话交接",
+      "titles": { "zh": "会话交接", "en": "Session handoff" },
+      "file": "page/index.html",
+      "icon": "page/icon.svg",
+      "service": { "port": 3496, "option": "port" }
+    },
     "options": {
       "contextSoft": 0.6,
       "contextUrgent": 0.85,
@@ -22,6 +34,8 @@
       "enabled": true,
       "handoffDir": ".magpie/handoffs",
       "language": "zh",
+      "port": 3496,
+      "summary": { "endpoint": "", "bucket": "", "accessKey": "", "secretKey": "" },
       "modelWindows": {
         "gpt-6.1-astra": 1050000,
         "gpt-6.1-sol": 1050000,
@@ -45,8 +59,10 @@
   },
   "name": "magpie-session-handoff",
   "scripts": {
-    "test": "node test.mjs"
+    "test": "node test.mjs",
+    "verify:service": "node scripts/verify-service.mjs",
+    "preview": "node scripts/preview.mjs"
   },
   "type": "module",
-  "version": "0.2.0"
+  "version": "0.3.0"
 }

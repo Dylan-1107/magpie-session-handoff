@@ -20,12 +20,12 @@
 // change at all.
 
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync, appendFileSync } from "node:fs";
-import { homedir } from "node:os";
+import { mkdirSync, readFileSync, appendFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-import { hasTools, opensTurn, firstWords, lastUserTurn, inputTokens } from "./turn.mjs";
+import { hasTools, opensTurn, firstWords, firstUserTitle, lastUserTurn, inputTokens } from "./turn.mjs";
 import { resolveOptions, modelWatched, bareModel, assess, pressureBlock, rank } from "./pressure.mjs";
+import { paths, readJSON, atomicJSON } from './lib/storage.mjs';
 
 const isObj = (v) => v !== null && typeof v === "object";
 const sha = (s) => createHash("sha1").update(s).digest("hex").slice(0, 12);
@@ -36,8 +36,7 @@ let loaded = false;
 let dirty = false;
 
 function statePath(o) {
-  if (o.statePath) return o.statePath;
-  return join(homedir(), ".config", "magpie", "plugin-work", "session-handoff", "state.json");
+  return paths(o).state;
 }
 
 function ensureLoaded(o) {
@@ -69,9 +68,7 @@ function flush(o) {
       .filter((st) => (st.updatedAt ?? 0) >= cutoff)
       .sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0))
       .slice(0, 500);
-    const path = statePath(o);
-    mkdirSync(dirname(path), { recursive: true });
-    writeFileSync(path, JSON.stringify(rows));
+    atomicJSON(statePath(o), rows);
   } catch {
     // A lost state file only loses counts, never a request.
   }
@@ -83,6 +80,23 @@ function debug(o, entry) {
     mkdirSync(dirname(o.debugLog), { recursive: true });
     appendFileSync(o.debugLog, JSON.stringify({ ts: new Date().toISOString(), ...entry }) + "\n");
   } catch {}
+}
+
+function event(o, entry) {
+  try {
+    const file = paths(o).events;
+    mkdirSync(dirname(file), { recursive: true });
+    appendFileSync(file, JSON.stringify({ at: Date.now(), type: 'injection', ...entry }) + '\n', { mode: 0o600 });
+  } catch { /* 事件留档失败不能阻断请求。 */ }
+}
+
+function sample(st, o) {
+  const a = assess(st, o);
+  const samples = st.samples ||= [];
+  const row = { at: Date.now(), steps: st.steps, turns: st.turns, ratio: a.ratio, level: a.level };
+  if (samples.at(-1)?.steps === st.steps) samples[samples.length - 1] = row;
+  else samples.push(row);
+  st.samples = samples.slice(-120);
 }
 
 function detectProtocol(body) {
@@ -98,8 +112,9 @@ export async function onRequest(body, ctx = {}) {
     const o = resolveOptions(ctx.options);
     if (!o.enabled) return undefined;
     const protocol = ctx.protocol ?? detectProtocol(body);
-    const model = bareModel(ctx.model ?? body.model ?? "");
-    if (!modelWatched(model, o)) return undefined;
+    const modelId = ctx.model ?? body.model ?? '';
+    const model = bareModel(modelId);
+    if (!modelWatched(modelId, o)) return undefined;
     if (!hasTools(body, protocol)) return undefined;
 
     const base = ctx.session
@@ -110,6 +125,8 @@ export async function onRequest(body, ctx = {}) {
     if (!base) return undefined;
 
     ensureLoaded(o);
+    // 目录由页面服务读取；钩子只读本机缓存，绝不在请求途中访问网络。
+    o.modelWindows = { ...o.modelWindows, ...readJSON(join(paths(o).root, 'model-windows.json'), {}) };
     const first = firstWords(body, protocol);
     let key;
     if (first) {
@@ -128,6 +145,9 @@ export async function onRequest(body, ctx = {}) {
         steps: 0,
         lastInputTokens: 0,
         model,
+        modelId,
+        title: firstUserTitle(body, protocol),
+        agent: ctx.agent || '',
         cwd: ctx.cwd ?? "",
         lastInjectedRank: 0,
         createdAt: Date.now(),
@@ -135,15 +155,28 @@ export async function onRequest(body, ctx = {}) {
       };
       store.set(key, st);
     }
+    const command = readJSON(paths(o).commands, {})[key];
+    st.status = command?.status || st.status || 'active';
+    if (st.status === 'muted' || st.status === 'handled') {
+      dirty = true;
+      flush(o);
+      return undefined;
+    }
     st.steps += 1;
     const opens = opensTurn(body, protocol);
     if (opens) st.turns += 1;
     if (model) st.model = model;
+    st.modelId = modelId;
+    st.agent = ctx.agent || st.agent || '';
+    if (!st.title) st.title = firstUserTitle(body, protocol);
     st.updatedAt = Date.now();
     dirty = true;
     if (ctx.state) ctx.state.sessionHandoff = { key };
 
-    const a = assess(st, o);
+    sample(st, o);
+    flush(o);
+    const forced = Boolean(command?.force && command.force !== st.forceConsumed);
+    const a = forced ? { ...assess(st, o), level: 'urgent' } : assess(st, o);
     if (a.level === "low") return undefined;
     const r = rank(a.level);
     // Inject on EVERY request once the level is at watch or above. The
@@ -168,6 +201,10 @@ export async function onRequest(body, ctx = {}) {
     }
     turn.append("\n\n" + pressureBlock(st, a, o));
     st.lastInjectedRank = r;
+    if (forced) st.forceConsumed = command.force;
+    dirty = true;
+    flush(o);
+    event(o, { key, model: st.model, agent: st.agent, level: a.level, steps: st.steps, turns: st.turns, ratio: a.ratio, forced });
     debug(o, { key, model: st.model, level: a.level, steps: st.steps, turns: st.turns, ratio: a.ratio });
     return clone;
   } catch {
@@ -185,6 +222,9 @@ export async function onResponse(reply, ctx = {}) {
     const tokens = inputTokens(reply, protocol);
     if (tokens > 0) st.lastInputTokens = tokens;
     st.updatedAt = Date.now();
+    const o = resolveOptions(ctx.options);
+    o.modelWindows = { ...o.modelWindows, ...readJSON(join(paths(o).root, 'model-windows.json'), {}) };
+    sample(st, o);
     dirty = true;
     flush(resolveOptions(ctx.options));
   } catch {

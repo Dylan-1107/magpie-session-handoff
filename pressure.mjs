@@ -39,6 +39,8 @@ export const DEFAULTS = {
   language: "zh",
   statePath: "",
   debugLog: "",
+  port: 3496,
+  summary: { endpoint: '', bucket: '', accessKey: '', secretKey: '' },
 };
 
 const finite = (v, d) => (Number.isFinite(Number(v)) ? Number(v) : d);
@@ -65,6 +67,10 @@ export function resolveOptions(raw = {}) {
   if (typeof raw.language === "string" && raw.language.trim()) o.language = raw.language.trim();
   if (typeof raw.statePath === "string") o.statePath = raw.statePath;
   if (typeof raw.debugLog === "string") o.debugLog = raw.debugLog;
+  if (Number.isInteger(raw.port) && raw.port >= 0 && raw.port <= 65535) o.port = raw.port;
+  if (typeof raw.dataDir === 'string') o.dataDir = raw.dataDir;
+  if (Array.isArray(raw.documentRoots)) o.documentRoots = raw.documentRoots;
+  if (raw.summary && typeof raw.summary === 'object') o.summary = { ...DEFAULTS.summary, ...raw.summary };
   return o;
 }
 
@@ -79,9 +85,13 @@ export function bareModel(model) {
 }
 
 export function modelWatched(model, o) {
+  const full = String(model ?? '').replace(/^magpie\//, '');
   const bare = bareModel(model);
   if (!bare) return false;
-  return o.models.some((m) => (m.endsWith("*") ? bare.startsWith(m.slice(0, -1)) : bare === m));
+  return o.models.some((m) => {
+    const target = m.includes('/') ? full : bare;
+    return m.endsWith('*') ? target.startsWith(m.slice(0, -1)) : target === m;
+  });
 }
 
 function metricLevel(value, watch, soft, urgent) {
@@ -97,7 +107,7 @@ function higher(a, b) {
 
 // state: { turns, steps, lastInputTokens, model }
 export function assess(state, o) {
-  const window = o.modelWindows[state.model] ?? 0;
+  const window = o.modelWindows[state.modelId] ?? o.modelWindows[state.model] ?? 0;
   const ratio = window > 0 && state.lastInputTokens > 0 ? state.lastInputTokens / window : 0;
   const stepsLevel = metricLevel(state.steps, o.stepsWatch, o.stepsSoft, o.stepsUrgent);
   const turnsLevel = metricLevel(state.turns, o.turnsWatch, o.turnsSoft, o.turnsUrgent);

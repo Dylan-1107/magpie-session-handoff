@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-04 19:44:54 +08:00",
+  "mode": "flows",
+  "checks": [
+    {
+      "label": "浏览器无限续拉135会话，刷新后135条无重复遗漏"
+    },
+    {
+      "label": "详情三条真实曲线24采样，续拉95提醒和75文档"
+    },
+    {
+      "label": "文档全文末尾可读，返回会话详情可用"
+    },
+    {
+      "label": "真实点击立即提醒、忽略、已接手及恢复监测，状态逐项生效"
+    },
+    {
+      "label": "浏览器75文档无限续拉无重复"
+    },
+    {
+      "label": "三机器汇总本机置顶，远程卡片无写操作"
+    }
+  ],
+  "screenshots": [
+    "sessions-loaded-135.png",
+    "session-detail-chart.png",
+    "document-fulltext.png",
+    "sessions-empty.png",
+    "documents-loaded-75.png"
+  ],
+  "ok": true
+}

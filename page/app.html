@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>会话交接</title>
+<link rel="stylesheet" href="style.css"><script src="start.js" defer></script></head>
+<body><div class="app">
+  <div class="toolbar"><nav class="seg" aria-label="会话交接视图" id="views"></nav><div class="toolbar-end"><span class="live"><i></i><span id="live-text">正在连接</span></span><button id="refresh" class="icon-btn" aria-label="刷新数据" title="刷新数据"></button><button id="theme-toggle" class="icon-btn standalone" aria-label="切换深浅主题" title="切换深浅主题"></button></div></div>
+  <div id="error" class="error-banner" role="alert" hidden></div>
+  <main id="content" aria-live="polite"><div class="skeleton"></div></main>
+  <div class="toast" id="toast" role="status" hidden></div>
+</div>
+<dialog id="detail"><div class="detail-head"><div><h2 id="detail-title"></h2><p id="detail-subtitle" class="muted"></p></div><button id="close-detail" class="icon-btn" aria-label="关闭详情"></button></div><div id="detail-content"></div></dialog>
+</body></html>

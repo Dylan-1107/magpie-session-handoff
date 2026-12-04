@@ -110,6 +110,12 @@ export function firstWords(body, protocol) {
   }
 }
 
+// 标题取真实用户首条消息；线程标识仅用于会话键，不用作标题。
+export function firstUserTitle(body, protocol) {
+  const copy = protocol === 'responses' && body?.client_metadata ? { ...body, client_metadata: {} } : body;
+  return firstWords(copy, protocol).replace(/\s+/g, ' ').trim().slice(0, 80);
+}
+
 // lastUserTurn: the newest user message, with an append(text) that adds a
 // text part in the protocol's own shape. Returns null when there is no
 // user turn to append to. Mutates the body it is given.

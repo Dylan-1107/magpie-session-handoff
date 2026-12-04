@@ -1,11 +1,15 @@
-// Self-test: synthetic conversations through the hooks, no gateway needed.
-// Run: node test.mjs
+// 合成对话直接经过钩子，不调用模型；运行 npm test。
 import assert from "node:assert";
-import { mkdtempSync, readFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from 'node:url';
+import { command, readEvents, readJSON, paths, atomicJSON } from './lib/storage.mjs';
+import { modelWatched, resolveOptions } from './pressure.mjs';
+import { firstUserTitle } from './turn.mjs';
 
-const dir = mkdtempSync(join(tmpdir(), "msh-test-"));
+const runtime = fileURLToPath(new URL('./verification/runtime/', import.meta.url));
+mkdirSync(runtime, { recursive: true });
+const dir = mkdtempSync(join(runtime, 'hooks-'));
 const statePath = join(dir, "state.json");
 const debugLog = join(dir, "debug.log");
 
@@ -184,4 +188,107 @@ const reply = (tokens, toolCall = false) => ({
   assert.ok(a && a.steps >= 4, `conversation A counted steps, got ${a?.steps}`);
 }
 
-console.log("all tests passed");
+// 新增：首条用户标题与客户端，排除 Codex 的环境块与线程 ID。
+{
+  const body = { tools: TOOLS, client_metadata: { thread_id: 'test-thread' }, input: [
+    { role: 'user', content: [{ type: 'input_text', text: '<environment_context>test</environment_context>' }] },
+    { role: 'user', content: [{ type: 'input_text', text: '把会话交接做好。'.repeat(15) }] },
+  ] };
+  const expected = '把会话交接做好。'.repeat(15).slice(0, 80);
+  assert.equal(firstUserTitle(body, 'responses'), expected);
+  const c = ctx(optsA, { session: 'title-case', protocol: 'responses', agent: 'claude-code', cwd: dir });
+  await onRequest(body, c);
+  const row = readJSON(statePath, []).find(s => s.key.startsWith('s:title-case#'));
+  assert.equal(row.title, expected); assert.equal(row.agent, 'claude-code'); assert.equal(row.cwd, dir);
+}
+
+// 新增：另外两种协议保持请求形状、缓存 token 语义与连续工具轮次。
+for (const protocol of ['anthropic', 'gemini']) {
+  const options = { ...optsB, models: ['test-provider/*'], modelWindows: { 'test-provider/test-model': 1000 } };
+  const body = protocol === 'anthropic'
+    ? { model: 'test-model', system: '测试', tools: [{ name: 'shell', input_schema: {} }], messages: [{ role: 'user', content: [{ type: 'text', text: '协议测试任务' }] }] }
+    : { tools: [{ functionDeclarations: [{ name: 'shell' }] }], contents: [{ role: 'user', parts: [{ text: '协议测试任务' }] }] };
+  const c = ctx(options, { protocol, model: 'test-provider/test-model', session: 'protocol-' + protocol });
+  assert.equal(await onRequest(body, c), undefined);
+  const reply = protocol === 'anthropic'
+    ? { usage: { input_tokens: 200, cache_read_input_tokens: 300, cache_creation_input_tokens: 200 } }
+    : { usageMetadata: { promptTokenCount: 700 } };
+  await onResponse(reply, c);
+  const withTools = structuredClone(body);
+  if (protocol === 'anthropic') withTools.messages.push({ role: 'assistant', content: [] }, { role: 'user', content: [{ type: 'tool_result', tool_use_id: 'one', content: '完成' }] });
+  else withTools.contents.push({ role: 'model', parts: [{ functionCall: { name: 'shell', args: {} } }] }, { role: 'user', parts: [{ functionResponse: { name: 'shell', response: {} } }] });
+  const original = JSON.stringify(withTools);
+  const out = await onRequest(withTools, ctx(options, { protocol, model: 'test-provider/test-model', session: 'protocol-' + protocol }));
+  assert.ok(JSON.stringify(out).includes('level=\\"recommended\\"'));
+  assert.equal(JSON.stringify(withTools), original);
+  const row = readJSON(statePath, []).find(s => s.key.startsWith('s:protocol-' + protocol));
+  assert.equal(row.turns, 1); assert.equal(row.steps, 2); assert.equal(row.lastInputTokens, 700);
+  assert.equal(row.samples.at(-1).ratio, .7);
+}
+
+// 新增：全供应商与单模型范围互不串扰。
+{
+  const o = resolveOptions({ models: ['vendor-a/*', 'vendor-b/model-one'] });
+  assert.equal(modelWatched('magpie/vendor-a/any-model', o), true);
+  assert.equal(modelWatched('vendor-b/model-one', o), true);
+  assert.equal(modelWatched('vendor-c/model-one', o), false);
+  assert.equal(modelWatched('vendor-b/model-two', o), false);
+}
+
+// 新增：立即提醒只消费一次；忽略、接手均零计数零注入，恢复后继续。
+{
+  const o = { ...optsA, stepsWatch: 60, stepsSoft: 80, stepsUrgent: 92 };
+  const context = () => ctx(o, { session: 'commands', cwd: dir });
+  const body = chatBody([{ role: 'user', content: '命令测试任务' }]);
+  await onRequest(body, context());
+  const key = readJSON(statePath, []).find(s => s.key.startsWith('s:commands#')).key;
+  const before = readEvents(o, key).length;
+  const forced = command(o, key, 'force');
+  const out = await onRequest(body, context());
+  assert.ok(textOf(out.messages[0]).includes('level="urgent"'));
+  assert.equal(readJSON(statePath, []).find(s => s.key === key).forceConsumed, forced.force);
+  assert.equal(await onRequest(body, context()), undefined);
+  assert.equal(readEvents(o, key).length, before + 1);
+  for (const action of ['mute', 'handled']) {
+    command(o, key, action);
+    const start = readJSON(statePath, []).find(s => s.key === key);
+    for (let i = 0; i < 3; i++) assert.equal(await onRequest(body, context()), undefined);
+    const end = readJSON(statePath, []).find(s => s.key === key);
+    assert.equal(end.steps, start.steps); assert.equal(end.turns, start.turns); assert.equal(end.updatedAt, start.updatedAt);
+  }
+  command(o, key, 'resume'); await onRequest(body, context());
+  const row = readJSON(statePath, []).find(s => s.key === key);
+  assert.equal(row.status, 'active'); assert.equal(row.steps, 4); assert.equal(row.samples.length, 4);
+}
+
+// 新增：目录窗口缓存优先于旧配置；名单外和无工具请求不能创建状态。
+{
+  atomicJSON(join(paths(optsA).root, 'model-windows.json'), { 'cache/model': 2000 });
+  const options = { ...optsB, models: ['cache/*'], modelWindows: { 'cache/model': 1000 } };
+  const c = ctx(options, { model: 'cache/model', session: 'window-cache' });
+  await onRequest(chatBody([{ role: 'user', content: '缓存测试' }]), c);
+  await onResponse(reply(500), c);
+  assert.equal(readJSON(statePath, []).find(s => s.key.startsWith('s:window-cache#')).samples.at(-1).ratio, .25);
+  const before = readFileSync(statePath, 'utf8');
+  await onRequest(chatBody([{ role: 'user', content: '旁路' }]), ctx(options, { model: 'other/model', session: 'must-not-exist' }));
+  await onRequest({ messages: [{ role: 'user', content: '旁路' }] }, c);
+  await onRequest(chatBody([{ role: 'user', content: '旁路' }]), ctx({ ...options, enabled: false }, { model: 'cache/model' }));
+  assert.equal(readFileSync(statePath, 'utf8'), before);
+}
+
+// 新增：重复块不追加；坏命令文件和无法落盘都不让请求报错。
+{
+  const o = { ...optsA, stepsWatch: 1 };
+  const body = chatBody([{ role: 'user', content: '已有提示\n<session-pressure level="watch">旧提示</session-pressure>' }]);
+  const original = JSON.stringify(body);
+  assert.equal(await onRequest(body, ctx(o, { session: 'already-present' })), undefined);
+  assert.equal(JSON.stringify(body), original);
+  writeFileSync(paths(o).commands, '{bad');
+  assert.ok(await onRequest(chatBody([{ role: 'user', content: '坏命令文件' }]), ctx(o, { session: 'broken-command' })));
+  const impossible = join(dir, 'a-file'); writeFileSync(impossible, '占位');
+  const isolated = await import('./session-handoff.hooks.mjs?unwritable');
+  const out = await isolated.onRequest(chatBody([{ role: 'user', content: '只读落盘失败' }]), ctx({ ...o, statePath: join(impossible, 'state.json') }, { session: 'unwritable' }));
+  assert.ok(out);
+}
+
+console.log('原有用例全部通过；新增标题、四协议、范围、命令、事件、曲线采样、目录缓存与异常旁路全部通过。');
