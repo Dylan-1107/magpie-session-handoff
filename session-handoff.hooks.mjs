@@ -20,11 +20,17 @@
 // change at all.
 
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync, appendFileSync } from "node:fs";
+import {
+  mkdirSync,
+  readFileSync,
+  renameSync,
+  writeFileSync,
+  appendFileSync,
+} from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 
-import { hasTools, opensTurn, firstWords, lastUserTurn, inputTokens } from "./turn.mjs";
+import { hasTools, opensTurn, firstWords, firstUserText, lastUserTurn, inputTokens } from "./turn.mjs";
 import { resolveOptions, modelWatched, bareModel, assess, pressureBlock, rank } from "./pressure.mjs";
 
 const isObj = (v) => v !== null && typeof v === "object";
@@ -32,19 +38,36 @@ const sha = (s) => createHash("sha1").update(s).digest("hex").slice(0, 12);
 
 const store = new Map(); // key -> conversation state
 const baseLatest = new Map(); // base -> most recent key
-let loaded = false;
+const knownCwds = new Set(); // working directories seen, for the document list
+let loadedPath = "";
 let dirty = false;
+let adminOptions = null;
+
+const SAMPLE_GAP_MS = 10 * 1000; // one curve sample per session per 10s
+const TITLE_MAX = 80;
 
 function statePath(o) {
   if (o.statePath) return o.statePath;
   return join(homedir(), ".config", "magpie", "plugin-work", "session-handoff", "state.json");
 }
 
+function sidePath(o, name) {
+  return join(dirname(statePath(o)), name);
+}
+
 function ensureLoaded(o) {
-  if (loaded) return;
-  loaded = true;
+  const path = statePath(o);
+  if (loadedPath === path) return;
+  loadedPath = path;
+  store.clear();
+  baseLatest.clear();
+  knownCwds.clear();
   try {
-    const raw = readFileSync(statePath(o), "utf8");
+    const rows = JSON.parse(readFileSync(sidePath(o, "cwds.json"), "utf8"));
+    if (Array.isArray(rows)) for (const cwd of rows) if (typeof cwd === "string" && cwd) knownCwds.add(cwd);
+  } catch {}
+  try {
+    const raw = readFileSync(path, "utf8");
     const rows = JSON.parse(raw);
     if (Array.isArray(rows)) {
       for (const st of rows) {
@@ -60,6 +83,28 @@ function ensureLoaded(o) {
   }
 }
 
+function writeAtomic(path, text) {
+  mkdirSync(dirname(path), { recursive: true });
+  const tmp = `${path}.tmp`;
+  writeFileSync(tmp, text);
+  try {
+    renameSync(tmp, path);
+  } catch {
+    writeFileSync(path, text);
+  }
+}
+
+// The document view keeps every working directory ever watched, not only
+// the sessions still in state.json: a handoff written three days ago is
+// still a document on this computer.
+function rememberCwd(o, cwd) {
+  if (!cwd || knownCwds.has(cwd)) return;
+  knownCwds.add(cwd);
+  try {
+    writeAtomic(sidePath(o, "cwds.json"), JSON.stringify([...knownCwds].slice(-200)));
+  } catch {}
+}
+
 function flush(o) {
   if (!dirty) return;
   dirty = false;
@@ -69,12 +114,49 @@ function flush(o) {
       .filter((st) => (st.updatedAt ?? 0) >= cutoff)
       .sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0))
       .slice(0, 500);
-    const path = statePath(o);
-    mkdirSync(dirname(path), { recursive: true });
-    writeFileSync(path, JSON.stringify(rows));
+    writeAtomic(statePath(o), JSON.stringify(rows));
   } catch {
     // A lost state file only loses counts, never a request.
   }
+}
+
+function appendJSONL(path, entry) {
+  try {
+    mkdirSync(dirname(path), { recursive: true });
+    appendFileSync(path, JSON.stringify(entry) + "\n");
+  } catch {}
+}
+
+function appendEvent(o, st, kind, extra = {}) {
+  appendJSONL(sidePath(o, "events.jsonl"), {
+    ts: Date.now(),
+    key: st.key,
+    level: st.level ?? "low",
+    steps: st.steps ?? 0,
+    turns: st.turns ?? 0,
+    ratio: st.ratio ?? 0,
+    kind,
+    ...extra,
+  });
+}
+
+// One point on the session's pressure curve. Written at most once each
+// 10 seconds, and at once when the level changes, so a day-long
+// conversation stays a few hundred points rather than one per request.
+function maybeSample(o, st) {
+  const now = Date.now();
+  const last = st.lastSampleAt ?? 0;
+  if (last && now - last < SAMPLE_GAP_MS && st.sampleLevel === st.level) return;
+  st.lastSampleAt = now;
+  st.sampleLevel = st.level;
+  appendJSONL(sidePath(o, "samples.jsonl"), {
+    ts: now,
+    key: st.key,
+    steps: st.steps ?? 0,
+    turns: st.turns ?? 0,
+    ratio: st.ratio ?? 0,
+    level: st.level ?? "low",
+  });
 }
 
 function debug(o, entry) {
@@ -92,14 +174,31 @@ function detectProtocol(body) {
   return "chat";
 }
 
+// titleOf: the first user message, flattened to one line, at most 80
+// characters. This is what the 会话 page shows, so it must be the user's
+// words rather than a thread id or a tool result.
+function titleOf(body, protocol) {
+  const text = firstUserText(body, protocol)
+    .replace(/\s+/g, " ")
+    .replace(/^[#>*\-\s]+/, "")
+    .trim();
+  const chars = Array.from(text);
+  return chars.length > TITLE_MAX ? chars.slice(0, TITLE_MAX).join("") : text;
+}
+
+function statusOf(st) {
+  return st.status === "muted" || st.status === "handled" ? st.status : "active";
+}
+
 export async function onRequest(body, ctx = {}) {
   try {
     if (!isObj(body)) return undefined;
     const o = resolveOptions(ctx.options);
     if (!o.enabled) return undefined;
     const protocol = ctx.protocol ?? detectProtocol(body);
-    const model = bareModel(ctx.model ?? body.model ?? "");
-    if (!modelWatched(model, o)) return undefined;
+    const fullModel = String(ctx.model ?? body.model ?? "");
+    const model = bareModel(fullModel);
+    if (!modelWatched(fullModel || model, o)) return undefined;
     if (!hasTools(body, protocol)) return undefined;
 
     const base = ctx.session
@@ -128,22 +227,47 @@ export async function onRequest(body, ctx = {}) {
         steps: 0,
         lastInputTokens: 0,
         model,
+        modelId: fullModel,
+        agent: ctx.agent ?? "",
         cwd: ctx.cwd ?? "",
+        title: titleOf(body, protocol),
+        status: "active",
+        force: false,
+        level: "low",
+        ratio: 0,
         lastInjectedRank: 0,
         createdAt: Date.now(),
         updatedAt: Date.now(),
       };
       store.set(key, st);
     }
+    rememberCwd(o, ctx.cwd);
+
+    // Muted and handled sessions are visible in the page but do nothing:
+    // no request counted, no turn opened, no block injected.
+    if (statusOf(st) !== "active") {
+      st.lastSeenAt = Date.now();
+      return undefined;
+    }
+
     st.steps += 1;
     const opens = opensTurn(body, protocol);
     if (opens) st.turns += 1;
     if (model) st.model = model;
+    if (fullModel) st.modelId = fullModel;
+    if (ctx.agent) st.agent = ctx.agent;
+    if (ctx.cwd) st.cwd = ctx.cwd;
+    if (!st.title) st.title = titleOf(body, protocol);
     st.updatedAt = Date.now();
     dirty = true;
     if (ctx.state) ctx.state.sessionHandoff = { key };
 
-    const a = assess(st, o);
+    let a = assess(st, o);
+    const forced = st.force === true;
+    if (forced) a = { ...a, level: "urgent" };
+    st.level = a.level;
+    st.ratio = a.ratio;
+    maybeSample(o, st);
     if (a.level === "low") return undefined;
     const r = rank(a.level);
     // Inject on EVERY request once the level is at watch or above. The
@@ -164,10 +288,20 @@ export async function onRequest(body, ctx = {}) {
     if (!turn) return undefined;
     if (turn.text.includes("<session-pressure")) {
       st.lastInjectedRank = r;
+      if (forced) {
+        st.force = false;
+        st.forceConsumedAt = Date.now();
+        appendEvent(o, st, "force-consumed");
+      }
       return undefined;
     }
     turn.append("\n\n" + pressureBlock(st, a, o));
     st.lastInjectedRank = r;
+    if (forced) {
+      st.force = false;
+      st.forceConsumedAt = Date.now();
+    }
+    appendEvent(o, st, forced ? "force" : "inject");
     debug(o, { key, model: st.model, level: a.level, steps: st.steps, turns: st.turns, ratio: a.ratio });
     return clone;
   } catch {
@@ -181,14 +315,80 @@ export async function onResponse(reply, ctx = {}) {
     if (!key) return undefined;
     const st = store.get(key);
     if (!st) return undefined;
+    if (statusOf(st) !== "active") return undefined;
+    const o = resolveOptions(ctx.options);
     const protocol = ctx.protocol ?? "chat";
     const tokens = inputTokens(reply, protocol);
     if (tokens > 0) st.lastInputTokens = tokens;
+    const a = assess(st, o);
+    st.level = a.level;
+    st.ratio = a.ratio;
     st.updatedAt = Date.now();
+    maybeSample(o, st);
     dirty = true;
-    flush(resolveOptions(ctx.options));
+    flush(o);
   } catch {
     // Observation only; never disturb the reply.
   }
   return undefined;
+}
+
+// ---- commands from the page ------------------------------------------------
+// The page's service and these hooks share one Bun host process, so the
+// service calls these functions directly (ESM caches this module once).
+// mute/handled stop counting and injection; force asks for one urgent
+// block on the session's next eligible request and is marked consumed.
+
+export function adminInit(rawOptions = {}) {
+  adminOptions = resolveOptions(rawOptions);
+  ensureLoaded(adminOptions);
+  return adminOptions;
+}
+
+export function adminAction(key, action, rawOptions) {
+  try {
+    const o = rawOptions ? resolveOptions(rawOptions) : adminOptions ?? resolveOptions({});
+    adminOptions = o;
+    ensureLoaded(o);
+    const st = store.get(key);
+    if (!st) return { ok: false, error: "unknown session" };
+    const now = Date.now();
+    switch (action) {
+      case "force":
+        if (statusOf(st) !== "active") return { ok: false, error: "session is not active" };
+        st.force = true;
+        st.forceAt = now;
+        break;
+      case "mute":
+        st.status = "muted";
+        st.force = false;
+        st.mutedAt = now;
+        break;
+      case "handled":
+        st.status = "handled";
+        st.force = false;
+        st.handledAt = now;
+        break;
+      case "resume":
+      case "unmute":
+      case "unhandle":
+        st.status = "active";
+        st.resumedAt = now;
+        break;
+      default:
+        return { ok: false, error: "unknown action" };
+    }
+    st.updatedAt = now;
+    dirty = true;
+    st.level = st.level ?? "low";
+    appendEvent(o, st, action);
+    flush(o);
+    return { ok: true, key, action, status: statusOf(st), force: st.force === true };
+  } catch (e) {
+    return { ok: false, error: String(e?.message ?? e) };
+  }
+}
+
+export function adminSnapshot() {
+  return [...store.values()];
 }

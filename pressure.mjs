@@ -79,9 +79,18 @@ export function bareModel(model) {
 }
 
 export function modelWatched(model, o) {
-  const bare = bareModel(model);
+  const raw = String(model ?? "");
+  const bare = bareModel(raw);
   if (!bare) return false;
-  return o.models.some((m) => (m.endsWith("*") ? bare.startsWith(m.slice(0, -1)) : bare === m));
+  // The settings page can watch a whole provider ("ay/*") or one routed
+  // model ("ay/gpt-6.1-sol"), while older options list bare model names.
+  // Match the routed id as it came and its bare form, so both keep working.
+  return o.models.some((m) => {
+    const pattern = m.endsWith("*") ? m.slice(0, -1) : m;
+    return m.endsWith("*")
+      ? bare.startsWith(pattern) || raw.startsWith(pattern)
+      : bare === m || raw === m;
+  });
 }
 
 function metricLevel(value, watch, soft, urgent) {

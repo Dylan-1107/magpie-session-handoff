@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>会话交接</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-refresh" viewBox="0 0 16 16"><path d="M13.2 7.2a5.2 5.2 0 1 1-1.5-3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M13.4 1.9v3.8H9.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.4 10.4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 16 16"><path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 16 16"><path d="M4 6.8a4 4 0 0 1 8 0c0 3 1 3.7 1.4 4H2.6C3 10.5 4 9.8 4 6.8Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.4 13a1.8 1.8 0 0 0 3.2 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 16 16"><path d="M8 3.2 3.2 12h9.6L8 3.2Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M5.6 10.2h4.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 16 16"><path d="m3.2 8.4 3 3 6.6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-doc" viewBox="0 0 16 16"><path d="M4 1.8h5l3 3v9.4H4V1.8Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 1.9v3.2h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 8h4M6 10.5h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-back" viewBox="0 0 16 16"><path d="M12.5 8h-9M7.2 3.7 2.9 8l4.3 4.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-handoff" viewBox="0 0 24 24"><path d="M4 7h9a3 3 0 0 1 3 3v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m12.5 14.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 7v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+      <symbol id="i-external" viewBox="0 0 16 16"><path d="M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.6 9.4v3.2H3.4V4.4h3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-play" viewBox="0 0 16 16"><path d="M5.2 3.6 12 8l-6.8 4.4V3.6Z" fill="currentColor"/></symbol>
+    </svg>
+
+    <div class="app">
+      <header class="topbar">
+        <div class="seg tabs" id="tabs" role="tablist" aria-label="视图">
+          <span class="thumb" id="tabThumb" aria-hidden="true"></span>
+          <button type="button" role="tab" data-view="overview" class="on" aria-selected="true">总览</button>
+          <button type="button" role="tab" data-view="sessions" aria-selected="false">会话</button>
+          <button type="button" role="tab" data-view="summary" aria-selected="false">汇总</button>
+          <button type="button" role="tab" data-view="docs" aria-selected="false">文档</button>
+          <button type="button" role="tab" data-view="settings" aria-selected="false">设置</button>
+        </div>
+        <div class="topbar-end">
+          <span class="live" id="live"><i></i><span id="liveText">实时</span></span>
+          <button type="button" class="icon-btn" id="refreshBtn" title="刷新">
+            <svg><use href="#i-refresh"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="views" id="views">
+        <section class="view on" id="view-overview" data-view="overview">
+          <div class="wrap">
+            <section class="card hero" id="hero">
+              <div class="hero-main">
+                <p class="eyebrow"><span class="pulse"></span><span id="machineName">本机</span></p>
+                <div class="bignum"><span id="statActive">0</span><span class="bignum-unit">活跃会话</span></div>
+                <div class="stats" id="heroStats"></div>
+                <div class="levelbar" id="levelbar" aria-hidden="true"></div>
+                <div class="legend" id="levelLegend"></div>
+              </div>
+              <div class="hero-flow">
+                <div class="flow" id="flow"></div>
+                <p class="flow-cap">客户端 → 本机 Magpie → 会话压力</p>
+              </div>
+            </section>
+
+            <div class="grid-2">
+              <section class="card panel">
+                <header class="panel-head">
+                  <div><h2>压力最高</h2><p>按等级、上下文占用与请求数排序</p></div>
+                  <button type="button" class="text" data-go="sessions">查看全部</button>
+                </header>
+                <div class="mini-list" id="topList"></div>
+              </section>
+              <section class="card panel">
+                <header class="panel-head">
+                  <div><h2>最近一次交接</h2><p>最新落盘的交接文档</p></div>
+                  <button type="button" class="text" data-go="docs">全部文档</button>
+                </header>
+                <div id="recentDoc"></div>
+              </section>
+            </div>
+
+            <section class="card panel overview-note" id="overviewNote">
+              <div class="note-ic"><svg><use href="#i-handoff"></use></svg></div>
+              <div>
+                <h2>压力到「留意」就开始注入提醒</h2>
+                <p>请求数、轮数或上下文占用任一指标到档，插件会把一段 <code>&lt;session-pressure&gt;</code> 附到当前请求；到「立即交接」时要求模型在下一个检查点写交接文档。监测范围与阈值都在设置里。</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-sessions" data-view="sessions">
+          <div class="wrap">
+            <div class="toolbar">
+              <label class="find">
+                <svg><use href="#i-search"></use></svg>
+                <input id="sessSearch" type="search" placeholder="搜索标题、客户端、模型或目录" autocomplete="off" />
+              </label>
+              <div class="seg small" id="sessFilter">
+                <span class="thumb" aria-hidden="true"></span>
+                <button type="button" data-status="" class="on">全部</button>
+                <button type="button" data-status="active">监测中</button>
+                <button type="button" data-status="muted">已忽略</button>
+                <button type="button" data-status="handled">已接手</button>
+              </div>
+              <span class="count" id="sessCount"></span>
+            </div>
+            <div class="list sess-list" id="sessList"></div>
+            <div class="list-end" id="sessEnd" hidden>没有更多会话了</div>
+            <div class="sentinel" id="sessSentinel"></div>
+            <div class="empty-state" id="sessEmpty" hidden>
+              <b>还没有监测中的会话</b>
+              <span>从本机任一客户端发起带工具的请求，插件开始计数后就会出现在这里。</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-summary" data-view="summary">
+          <div class="wrap">
+            <div class="toolbar summary-toolbar">
+              <div class="page-intro">
+                <h2>汇总</h2>
+                <p>本机置顶，其余机器通过 summaries/ 读取，只读展示。</p>
+              </div>
+              <span class="grow"></span>
+              <button type="button" class="btn" id="publishBtn">发布本机摘要</button>
+              <button type="button" class="icon-btn" id="machinesRefresh" title="刷新">
+                <svg><use href="#i-refresh"></use></svg>
+              </button>
+            </div>
+            <div class="machine-grid" id="machineGrid"></div>
+            <div class="empty-state" id="summaryEmpty" hidden>
+              <b>还没有配置汇总传输</b>
+              <span>在设置里填写 S3 / R2 的 endpoint、桶名和访问密钥后，各机器的摘要会汇到这里。</span>
+              <button type="button" class="btn" data-go="settings">去设置</button>
+            </div>
+            <div class="summary-errors" id="summaryErrors" hidden></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-docs" data-view="docs">
+          <div class="wrap docs-wrap">
+            <div class="docs-layout" id="docsLayout">
+              <aside class="card doc-list">
+                <div class="doc-list-head">
+                  <label class="find mini">
+                    <svg><use href="#i-search"></use></svg>
+                    <input id="docSearch" type="search" placeholder="搜索文档或目录" autocomplete="off" />
+                  </label>
+                  <span class="count" id="docCount"></span>
+                </div>
+                <div class="doc-items" id="docItems"></div>
+                <div class="sentinel" id="docSentinel"></div>
+              </aside>
+              <article class="card doc-reader" id="docReader">
+                <div class="empty-state">
+                  <b>选择一份交接文档</b>
+                  <span>左侧列出本机各工作目录下 .magpie/handoffs/ 的全部 Markdown 文件。</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-settings" data-view="settings">
+          <div class="wrap settings-wrap">
+            <section class="card set-card">
+              <header class="set-head">
+                <div><h2>监测范围</h2><p>从本机网关的 /v1/models 目录点选。整家供应商或逐个模型。</p></div>
+                <button type="button" class="text" id="catalogReload">重新读取目录</button>
+              </header>
+              <div class="chips" id="modelChips"></div>
+              <label class="find set-find">
+                <svg><use href="#i-search"></use></svg>
+                <input id="catalogSearch" type="search" placeholder="筛选供应商或模型" autocomplete="off" />
+              </label>
+              <div class="provider-list" id="providerList"></div>
+              <div class="set-note" id="catalogNote" hidden></div>
+            </section>
+
+            <section class="card set-card">
+              <header class="set-head"><div><h2>阈值</h2><p>三档按顺序递进；任一指标到档即按该档处理。</p></div></header>
+              <div class="thresholds" id="thresholds"></div>
+            </section>
+
+            <section class="card set-card">
+              <header class="set-head"><div><h2>通用</h2><p>总开关与页面语言。</p></div></header>
+              <div class="pref-row">
+                <div class="who"><b>总开关</b><span>关闭后不计数、不注入，页面仍可查看已有状态。</span></div>
+                <button type="button" class="lib-switch" id="enabledSwitch" role="switch" aria-checked="true"></button>
+              </div>
+              <div class="pref-row">
+                <div class="who"><b>语言</b><span>提醒块与页面文字的语言。</span></div>
+                <div class="seg small" id="langSeg">
+                  <span class="thumb" aria-hidden="true"></span>
+                  <button type="button" data-lang="zh" class="on">中文</button>
+                  <button type="button" data-lang="en">English</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="card set-card">
+              <header class="set-head"><div><h2>汇总传输</h2><p>三台机器通过同一个 S3 / R2 桶的 <code>summaries/</code> 前缀交换摘要。凭据只保存在本机插件设置里，页面不会回显密钥。</p></div></header>
+              <div class="form-grid">
+                <label class="form-row"><span>Endpoint</span><input id="sumEndpoint" type="url" spellcheck="false" placeholder="https://&lt;account&gt;.r2.cloudflarestorage.com" autocomplete="off" /></label>
+                <label class="form-row"><span>桶名</span><input id="sumBucket" type="text" spellcheck="false" placeholder="my-bucket" autocomplete="off" /></label>
+                <label class="form-row"><span>Access Key</span><input id="sumAccess" type="text" spellcheck="false" placeholder="Access Key ID" autocomplete="off" /></label>
+                <label class="form-row"><span>Secret Key</span><input id="sumSecret" type="password" spellcheck="false" placeholder="留空表示不修改" autocomplete="new-password" /></label>
+                <label class="form-row"><span>自动发布</span>
+                  <div class="seg small" id="publishSeg">
+                    <span class="thumb" aria-hidden="true"></span>
+                    <button type="button" data-min="0" class="on">手动</button>
+                    <button type="button" data-min="5">每 5 分钟</button>
+                    <button type="button" data-min="15">每 15 分钟</button>
+                  </div>
+                </label>
+              </div>
+              <div class="set-actions">
+                <button type="button" class="btn" id="testSummary">测试连接</button>
+                <button type="button" class="btn" id="publishNow">立刻发布</button>
+                <span class="set-status" id="summaryStatus"></span>
+              </div>
+            </section>
+
+            <div class="save-bar">
+              <span id="saveState">改动尚未保存</span>
+              <button type="button" class="btn primary" id="saveBtn" disabled>保存设置</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="bridge.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>

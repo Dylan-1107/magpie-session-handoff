@@ -9,7 +9,7 @@ const dir = mkdtempSync(join(tmpdir(), "msh-test-"));
 const statePath = join(dir, "state.json");
 const debugLog = join(dir, "debug.log");
 
-const { onRequest, onResponse } = await import("./session-handoff.hooks.mjs");
+const { onRequest, onResponse, adminInit, adminAction } = await import("./session-handoff.hooks.mjs");
 
 const baseOpts = {
   enabled: true,
@@ -165,6 +165,106 @@ const reply = (tokens, toolCall = false) => ({
   c = ctx(optsA, { session: S, model: "xingchiapi/gpt-6.1-sol" });
   const out = await onRequest(chatBody(hist), c);
   assert.ok(out, "provider-prefixed model id is watched and injected");
+}
+
+// --- force / mute / handled, title and samples ---------------------------
+const optsC = {
+  ...baseOpts,
+  models: ["gpt-6.1-sol", "xingchiapi/*"],
+  stepsWatch: 99, stepsSoft: 99, stepsUrgent: 99,
+  contextWatch: 0.99, contextSoft: 0.99, contextUrgent: 0.99,
+  modelWindows: { "gpt-6.1-sol": 1000000 },
+};
+{
+  const S = "sess-cmd";
+  const hist = [{ role: "user", content: "a command session" }];
+  let c = ctx(optsC, { session: S, model: "xingchiapi/gpt-6.1-sol" });
+  c.state = {};
+  assert.equal(await onRequest(chatBody(hist), c), undefined, "command session starts low");
+  const key = c.state.sessionHandoff?.key;
+  assert.ok(key, "the hook tells the host its key");
+
+  // A force asks for one urgent block even at a low level.
+  let r = adminAction(key, "force", optsC);
+  assert.ok(r.ok && r.force, "force is accepted");
+  hist.push(
+    { role: "assistant", content: "", tool_calls: [{ id: "c1" }] },
+    { role: "tool", content: "r" },
+    { role: "user", content: "next after force" },
+  );
+  c = ctx(optsC, { session: S, model: "xingchiapi/gpt-6.1-sol" });
+  c.state = {};
+  const forced = await onRequest(chatBody(hist), c);
+  assert.ok(forced, "force injects");
+  assert.ok(textOf(forced.messages.at(-1)).includes('level="urgent"'), "force uses the urgent block");
+
+  // Muted and handled sessions stop counting and never inject.
+  r = adminAction(key, "mute", optsC);
+  assert.equal(r.status, "muted");
+  let rows = JSON.parse(readFileSync(statePath, "utf8"));
+  let row = rows.find((x) => x.key === key);
+  assert.ok(row, "the command session is in state");
+  assert.equal(row.title, "a command session", "title is the first user message");
+  assert.equal(row.agent, "codex", "agent is recorded");
+  assert.equal(row.modelId, "xingchiapi/gpt-6.1-sol", "the routed model id is recorded");
+  const stepsMuted = row.steps;
+  const muted = await onRequest(
+    chatBody([...hist, { role: "user", content: "while muted" }]),
+    ctx(optsC, { session: S }),
+  );
+  assert.equal(muted, undefined, "a muted session passes through untouched");
+  rows = JSON.parse(readFileSync(statePath, "utf8"));
+  assert.equal(rows.find((x) => x.key === key).steps, stepsMuted, "muted sessions do not count");
+
+  r = adminAction(key, "resume", optsC);
+  assert.equal(r.status, "active");
+  c = ctx(optsC, { session: S });
+  c.state = {};
+  await onRequest(chatBody([...hist, { role: "user", content: "after resume" }]), c);
+  await onResponse(reply(100), c);
+  rows = JSON.parse(readFileSync(statePath, "utf8"));
+  assert.equal(rows.find((x) => x.key === key).steps, stepsMuted + 1, "resume counts again");
+
+  r = adminAction(key, "handled", optsC);
+  assert.equal(r.status, "handled");
+  const handled = await onRequest(
+    chatBody([...hist, { role: "user", content: "after handled" }]),
+    ctx(optsC, { session: S }),
+  );
+  assert.equal(handled, undefined, "a handled session passes through untouched");
+
+  assert.equal(adminAction(key, "bogus", optsC).ok, false, "an unknown action is refused");
+  assert.equal(adminAction("s:nope#x", "mute", optsC).ok, false, "an unknown session is refused");
+
+  const events = readFileSync(join(dir, "events.jsonl"), "utf8")
+    .trim()
+    .split("\n")
+    .map((line) => JSON.parse(line));
+  for (const kind of ["force", "mute", "resume", "handled"]) {
+    assert.ok(events.some((e) => e.key === key && e.kind === kind), `events.jsonl has ${kind}`);
+  }
+  assert.ok(readFileSync(join(dir, "samples.jsonl"), "utf8").trim().length > 0, "samples.jsonl is written");
+}
+
+// --- provider wildcards and a bounded title -------------------------------
+{
+  assert.ok(
+    await onRequest(
+      chatBody([{ role: "user", content: "wildcard model" }]),
+      ctx({ ...optsC, models: ["xingchiapi/*"] }, { session: "sess-wild", model: "xingchiapi/gpt-6.1-sol" }),
+    ) === undefined,
+    "a provider wildcard starts low",
+  );
+  const long = "这是一条很长的第一条用户消息".repeat(12);
+  const S = "sess-title";
+  const c = ctx(optsC, { session: S });
+  c.state = {};
+  await onRequest(chatBody([{ role: "user", content: long }]), c);
+  await onResponse(reply(10), c);
+  const rows = JSON.parse(readFileSync(statePath, "utf8"));
+  const row = rows.find((x) => x.base === `s:${S}`);
+  assert.ok(row && row.title, "a long first message gets a title");
+  assert.ok([...row.title].length <= 80, `title is at most 80 characters, got ${[...row.title].length}`);
 }
 
 // --- Garbage never throws ---------------------------------------------------

@@ -1,52 +1,84 @@
 {
-  "description": "Pressure-aware session handoff for the Magpie gateway: counts turns, steps and context per conversation and appends a <session-pressure> block so the model writes a handoff document before the upstream session cap hits.",
+  "name": "magpie-session-handoff",
+  "version": "0.3.0",
+  "description": "Pressure-aware session handoff for the Magpie gateway: counts turns, steps and context per conversation, appends a <session-pressure> block so the model writes a handoff document before the session cap hits, and draws the five views of 会话交接 in Magpie.",
+  "type": "module",
+  "main": "main.mjs",
+  "files": [
+    "main.mjs",
+    "server.mjs",
+    "store.mjs",
+    "summary.mjs",
+    "session-handoff.hooks.mjs",
+    "pressure.mjs",
+    "turn.mjs",
+    "page",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "test": "node test.mjs",
+    "test:service": "node tools/smoke-service.mjs",
+    "service": "node tools/serve.mjs",
+    "fixture": "node tools/fixture.mjs"
+  },
   "engines": {
     "bun": ">=1.4.2",
     "node": ">=20"
   },
-  "files": [
-    "session-handoff.hooks.mjs",
-    "turn.mjs",
-    "pressure.mjs",
-    "README.md",
-    "LICENSE"
-  ],
   "license": "MIT",
   "magpie": {
     "hooks": "./session-handoff.hooks.mjs",
-    "options": {
-      "contextSoft": 0.6,
-      "contextUrgent": 0.85,
-      "contextWatch": 0.4,
-      "debugLog": "",
-      "enabled": true,
-      "handoffDir": ".magpie/handoffs",
-      "language": "zh",
-      "modelWindows": {
-        "gpt-6.1-astra": 1050000,
-        "gpt-6.1-sol": 1050000,
-        "gpt-6.2-astra": 1050000,
-        "gpt-6.2-sol": 1050000
+    "page": {
+      "title": "Session handoff",
+      "titles": {
+        "zh": "会话交接",
+        "zh-TW": "工作階段交接",
+        "ja": "セッション引き継ぎ",
+        "de": "Sitzungsübergabe"
       },
+      "file": "page/index.html",
+      "icon": "page/icon.svg",
+      "service": {
+        "port": 3491,
+        "option": "port"
+      }
+    },
+    "permissions": [],
+    "options": {
+      "enabled": true,
       "models": [
         "gpt-6.1-sol",
         "gpt-6.2-sol",
         "gpt-6.2-astra",
         "gpt-6.1-astra"
       ],
-      "statePath": "",
+      "stepsWatch": 60,
       "stepsSoft": 80,
       "stepsUrgent": 92,
-      "stepsWatch": 60,
+      "turnsWatch": 30,
       "turnsSoft": 50,
       "turnsUrgent": 70,
-      "turnsWatch": 30
+      "contextWatch": 0.4,
+      "contextSoft": 0.6,
+      "contextUrgent": 0.85,
+      "modelWindows": {
+        "gpt-6.1-sol": 1050000,
+        "gpt-6.2-sol": 1050000,
+        "gpt-6.2-astra": 1050000,
+        "gpt-6.1-astra": 1050000
+      },
+      "handoffDir": ".magpie/handoffs",
+      "language": "zh",
+      "statePath": "",
+      "debugLog": "",
+      "port": 3491,
+      "summaryEndpoint": "",
+      "summaryBucket": "",
+      "summaryAccessKey": "",
+      "summarySecretKey": "",
+      "publishMinutes": 0
     }
-  },
-  "name": "magpie-session-handoff",
-  "scripts": {
-    "test": "node test.mjs"
-  },
-  "type": "module",
-  "version": "0.2.0"
+  }
 }

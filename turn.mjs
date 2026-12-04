@@ -110,6 +110,34 @@ export function firstWords(body, protocol) {
   }
 }
 
+// firstUserText: the first real user message's words, whatever identifies
+// the conversation. Codex threads are told apart by thread id in
+// firstWords, but the page's title should be the user's own words.
+export function firstUserText(body, protocol) {
+  if (!isObj(body)) return "";
+  const text = (c) => texts(c).join("\n");
+  switch (protocol) {
+    case "responses": {
+      if (typeof body.input === "string") return body.input;
+      if (!Array.isArray(body.input)) return "";
+      const first = body.input.find(
+        (i) => isObj(i) && (i.type == null || i.type === "message") && i.role === "user" && !codexContext(i.content),
+      );
+      return first ? text(first.content) : "";
+    }
+    case "gemini": {
+      if (!Array.isArray(body.contents)) return "";
+      const first = body.contents.find((m) => isObj(m) && (m.role == null || m.role === "user"));
+      return first ? text(first.parts) : "";
+    }
+    default: {
+      const list = Array.isArray(body.messages) ? body.messages : [];
+      const first = list.find((m) => isObj(m) && m.role === "user" && !codexContext(m.content));
+      return first ? text(first.content) : "";
+    }
+  }
+}
+
 // lastUserTurn: the newest user message, with an append(text) that adds a
 // text part in the protocol's own shape. Returns null when there is no
 // user turn to append to. Mutates the body it is given.
