@@ -2228,17 +2228,19 @@
     // the vendored bridge's hello gives the live tokens and language.
     const theme = query.get("theme");
     if (theme === "dark" || theme === "light") setTheme(theme === "dark", true);
-    else setTheme(matchMedia("(prefers-color-scheme: dark)").matches, false);
+    else {
+      const media = matchMedia("(prefers-color-scheme: dark)");
+      setTheme(media.matches, false);
+      media.addEventListener?.("change", (e) => setTheme(Boolean(e.matches), false));
+    }
     if (hasBridge) {
+      window.magpie.onTheme?.((th) => setTheme(Boolean(th.dark), true));
       try {
         const ready = await Promise.race([
           window.magpie.ready,
           new Promise((resolve) => setTimeout(() => resolve(null), 2500)),
         ]);
-        if (ready) {
-          setTheme(Boolean(ready.dark), true);
-          window.magpie.onTheme?.((th) => setTheme(Boolean(th.dark), true));
-        }
+        if (ready) setTheme(Boolean(ready.dark), true);
       } catch {}
     }
     // Options: Magpie's own options in the window, the service's copy
@@ -2246,7 +2248,10 @@
     let opts = null;
     if (hasBridge) {
       try {
-        opts = await window.magpie.options.get();
+        opts = await Promise.race([
+          window.magpie.options.get(),
+          new Promise((resolve) => setTimeout(() => resolve(null), 3000)),
+        ]);
         S.official = true;
       } catch {}
     }
@@ -2257,6 +2262,10 @@
     if (!opts) {
       setLive(false);
       return;
+    }
+    if (opts.summarySecretKey) {
+      opts.summarySecretKeySet = true;
+      delete opts.summarySecretKey;
     }
     S.options = opts;
     S.settings.draft = JSON.parse(JSON.stringify(opts));
