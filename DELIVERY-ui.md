@@ -2,7 +2,7 @@
 
 日期：2026-12-04（Asia/Shanghai）
 分支：`feat/handoff-ui-b`
-分支 HEAD：以远程 `feat/handoff-ui-b` 为准（主体 c177815，随后两个修复/文档提交）
+分支 HEAD：以远程 `feat/handoff-ui-b` 为准（主体 c177815，随后若干修复/文档提交）
 底子：主干 f93f163 的无 UI 版本（package.json 已标 0.2.0），未参考 `feat/handoff-ui` 的页面代码。
 
 ## 结论
