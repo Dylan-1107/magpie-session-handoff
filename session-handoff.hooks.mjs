@@ -25,7 +25,7 @@ import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 
 import { hasTools, opensTurn, firstWords, lastUserTurn, inputTokens } from "./turn.mjs";
-import { resolveOptions, modelWatched, assess, pressureBlock, rank } from "./pressure.mjs";
+import { resolveOptions, modelWatched, bareModel, assess, pressureBlock, rank } from "./pressure.mjs";
 
 const isObj = (v) => v !== null && typeof v === "object";
 const sha = (s) => createHash("sha1").update(s).digest("hex").slice(0, 12);
@@ -98,7 +98,7 @@ export async function onRequest(body, ctx = {}) {
     const o = resolveOptions(ctx.options);
     if (!o.enabled) return undefined;
     const protocol = ctx.protocol ?? detectProtocol(body);
-    const model = ctx.model ?? body.model ?? "";
+    const model = bareModel(ctx.model ?? body.model ?? "");
     if (!modelWatched(model, o)) return undefined;
     if (!hasTools(body, protocol)) return undefined;
 

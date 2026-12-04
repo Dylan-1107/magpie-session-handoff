@@ -68,9 +68,20 @@ export function resolveOptions(raw = {}) {
   return o;
 }
 
+// The gateway hands hooks the routed model id, which carries the
+// provider: "xingchiapi/gpt-6.1-sol" (sometimes under a "magpie/"
+// prefix). The watch list and the window table use bare model ids.
+export function bareModel(model) {
+  let m = String(model ?? "");
+  if (m.startsWith("magpie/")) m = m.slice("magpie/".length);
+  const i = m.indexOf("/");
+  return i > 0 ? m.slice(i + 1) : m;
+}
+
 export function modelWatched(model, o) {
-  if (!model) return false;
-  return o.models.some((m) => (m.endsWith("*") ? model.startsWith(m.slice(0, -1)) : model === m));
+  const bare = bareModel(model);
+  if (!bare) return false;
+  return o.models.some((m) => (m.endsWith("*") ? bare.startsWith(m.slice(0, -1)) : bare === m));
 }
 
 function metricLevel(value, watch, soft, urgent) {

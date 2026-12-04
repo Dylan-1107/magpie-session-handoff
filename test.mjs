@@ -150,6 +150,19 @@ const reply = (tokens, toolCall = false) => ({
   assert.ok(out && typeof out.input === "string" && out.input.includes("<session-pressure"), "responses string input appended");
 }
 
+// --- Provider-prefixed model ids (what the gateway actually hands over) ---
+{
+  const S = "sess-p";
+  const hist = [{ role: "user", content: "prefixed model test" }];
+  let c = ctx(optsA, { session: S, model: "xingchiapi/gpt-6.1-sol" });
+  assert.equal(await onRequest(chatBody(hist), c), undefined, "prefixed step 1 low");
+  await onResponse(reply(100, true), c);
+  hist.push({ role: "user", content: "again" });
+  c = ctx(optsA, { session: S, model: "xingchiapi/gpt-6.1-sol" });
+  const out = await onRequest(chatBody(hist), c);
+  assert.ok(out, "provider-prefixed model id is watched and injected");
+}
+
 // --- Garbage never throws ---------------------------------------------------
 {
   const c = ctx(optsA, { session: "sess-a" });
