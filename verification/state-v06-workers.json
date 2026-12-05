@@ -1,0 +1,61 @@
+{
+  "at": "2026-12-06T00:57:47.377+08:00",
+  "runs": [
+    {
+      "mode": "counter",
+      "id": 0,
+      "exit": 0,
+      "stdout": "WORKER counter/0: 20 次完成\n",
+      "stderr": ""
+    },
+    {
+      "mode": "counter",
+      "id": 3,
+      "exit": 0,
+      "stdout": "WORKER counter/3: 20 次完成\n",
+      "stderr": ""
+    },
+    {
+      "mode": "counter",
+      "id": 2,
+      "exit": 0,
+      "stdout": "WORKER counter/2: 20 次完成\n",
+      "stderr": ""
+    },
+    {
+      "mode": "counter",
+      "id": 1,
+      "exit": 0,
+      "stdout": "WORKER counter/1: 20 次完成\n",
+      "stderr": ""
+    },
+    {
+      "mode": "log",
+      "id": 1,
+      "exit": 0,
+      "stdout": "WORKER log/1: 20 次完成\n",
+      "stderr": ""
+    },
+    {
+      "mode": "log",
+      "id": 0,
+      "exit": 0,
+      "stdout": "WORKER log/0: 20 次完成\n",
+      "stderr": ""
+    },
+    {
+      "mode": "log",
+      "id": 2,
+      "exit": 0,
+      "stdout": "WORKER log/2: 20 次完成\n",
+      "stderr": ""
+    },
+    {
+      "mode": "log",
+      "id": 3,
+      "exit": 0,
+      "stdout": "WORKER log/3: 20 次完成\n",
+      "stderr": ""
+    }
+  ]
+}

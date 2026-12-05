@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-12-06T01:10:07.291+08:00",
+  "client": "ZCode CLI 4.0.0-51 / runtime 0.18.0",
+  "verdict": "信号可用",
+  "nativeCompaction": true,
+  "signal": "Anthropic 成功 message_delta.usage.input_tokens（不改 message_start）",
+  "evidence": "gate-native-zcode-2026-12-06T00-40-46.108+08-00",
+  "desktopTested": false
+}

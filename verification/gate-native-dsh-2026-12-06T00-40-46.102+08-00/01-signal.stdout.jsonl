@@ -1,0 +1,7 @@
+{"type":"session","sessionId":"session-ffe0f80c-6007-431f-bfd3-99a6e91439f4","cwd":"D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\verification\\.runtime\\dsh-ad0eb8e7-d334-4eaa-bac5-6331c5e7b399"}
+{"type":"status","phase":"turn_start","turn":1}
+{"type":"status","phase":"step_start","turn":1,"step":1}
+{"type":"text","text":"OK"}
+{"type":"status","phase":"step_end","turn":1,"step":1,"usage":{"inputTokens":881262,"outputTokens":32,"totalTokens":900032,"cacheReadTokens":18738}}
+{"type":"status","phase":"turn_end","turn":1,"reason":{"kind":"completed"}}
+{"type":"final","sessionId":"session-ffe0f80c-6007-431f-bfd3-99a6e91439f4","reason":{"kind":"completed"},"text":"OK"}

@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-12-05T21:02:12.558+08:00",
+  "finishedAt": "2026-12-05T21:02:12.617+08:00",
+  "file": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "C:\\Users\\11829\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\bin\\codex.js",
+    "--version"
+  ],
+  "exit": 0,
+  "stdout": "codex-cli 0.174.0\n",
+  "stderr": ""
+}

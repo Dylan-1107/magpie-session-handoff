@@ -1,0 +1,11 @@
+: keepalive
+data: {"choices":[{"delta":{"content":"","role":"assistant"},"finish_reason":null,"index":0}],"created":1796488853,"id":"chatcmpl-resp_0c68a241c9327d5f016b143e94629487d0862fd1db5c143622","model":"xingchiapi/gpt-6.1-sol","object":"chat.completion.chunk","usage":null}
+
+data: {"choices":[{"delta":{"content":"OK"},"finish_reason":null,"index":0}],"created":1796488853,"id":"chatcmpl-resp_0c68a241c9327d5f016b143e94629487d0862fd1db5c143622","model":"xingchiapi/gpt-6.1-sol","object":"chat.completion.chunk","usage":null}
+
+data: {"choices":[{"delta":{},"finish_reason":"stop","index":0}],"created":1796488853,"id":"chatcmpl-resp_0c68a241c9327d5f016b143e94629487d0862fd1db5c143622","model":"xingchiapi/gpt-6.1-sol","object":"chat.completion.chunk","usage":null}
+
+data: {"choices":[],"created":1796488853,"id":"chatcmpl-resp_0c68a241c9327d5f016b143e94629487d0862fd1db5c143622","model":"xingchiapi/gpt-6.1-sol","object":"chat.completion.chunk","usage":{"completion_tokens":32,"completion_tokens_details":{"reasoning_tokens":25},"prompt_tokens":23366,"prompt_tokens_details":{"cache_write_tokens":0,"cached_tokens":18738},"total_tokens":23398}}
+
+data: [DONE]
+

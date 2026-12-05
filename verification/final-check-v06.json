@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-06T01:14:02.998+08:00",
+  "pass": true,
+  "version": "0.6.0",
+  "branch": "Dylan-1107/handoff-v06",
+  "baseline": "1cd5c9e",
+  "testGroups": {
+    "legacy": 22,
+    "native": 16,
+    "state": 7,
+    "service": 4
+  },
+  "modelCalls": "21/32",
+  "packageFiles": 23,
+  "uiScreenshots": 19,
+  "sourceUnchangedSinceLive": true,
+  "sourceProof": {
+    "files": 8,
+    "originalSha256Verified": true,
+    "comparison": "实测原件逐字节SHA256；当前源码仅统一CRLF→LF后逐字比较"
+  },
+  "sourceWhitespace": "PASS",
+  "rawLiveIndexHashes": 12,
+  "rawProductSourceIndexHashes": 8,
+  "rawPreflightIndexHashes": 25,
+  "legacyLockfile": "原字节保留且未暂存",
+  "secretPatternScan": "未匹配",
+  "r2Transport": "summary.mjs原样保留",
+  "scannedFiles": 371
+}

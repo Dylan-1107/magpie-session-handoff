@@ -1,0 +1,6 @@
+{"type":"session","sessionId":"session-61fdf9bf-187b-40d8-8b64-7b0ec4874d89","cwd":"D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\verification\\.runtime\\dsh-90ce00d3-8097-42da-a33f-610a97944b5c"}
+{"type":"status","phase":"turn_start","turn":1}
+{"type":"status","phase":"step_start","turn":1,"step":1}
+{"type":"status","phase":"step_end","turn":1,"step":1,"usage":{"inputTokens":1000000000,"outputTokens":50,"totalTokens":1000000050}}
+{"type":"status","phase":"turn_end","turn":1,"reason":{"kind":"error","error":{"message":"pi-ai detected context overflow for model \"xingchiapi/gpt-6.1-sol\"","code":"CONTEXT_WINDOW_EXCEEDED"}}}
+{"type":"final","sessionId":"session-61fdf9bf-187b-40d8-8b64-7b0ec4874d89","reason":{"kind":"error","error":{"message":"pi-ai detected context overflow for model \"xingchiapi/gpt-6.1-sol\"","code":"CONTEXT_WINDOW_EXCEEDED"}},"text":""}

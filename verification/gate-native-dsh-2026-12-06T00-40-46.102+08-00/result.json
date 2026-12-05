@@ -1,0 +1,54 @@
+{
+  "startedAt": "2026-12-06T00:40:46.112+08:00",
+  "client": "DSH 0.2.2-rc.5",
+  "safeSignal": true,
+  "verdict": "未查明",
+  "settings": "保留默认 compaction-basic，真实模型 contextWindow=1050000",
+  "first": {
+    "exit": 0,
+    "stdoutSha256": "e38f1905fd4ee8694d3b2bb4db9cc84c0b4a61c6ab718b691715386734eb9a87",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "{\"type\":\"session\",\"sessionId\":\"session-ffe0f80c-6007-431f-bfd3-99a6e91439f4\",\"cwd\":\"D:\\\\muse\\\\Orca\\\\magpie-session-handoff\\\\handoff-v06\\\\verification\\\\.runtime\\\\dsh-ad0eb8e7-d334-4eaa-bac5-6331c5e7b399\"}\n{\"type\":\"status\",\"phase\":\"turn_start\",\"turn\":1}\n{\"type\":\"status\",\"phase\":\"step_start\",\"turn\":1,\"step\":1}\n{\"type\":\"text\",\"text\":\"OK\"}\n{\"type\":\"status\",\"phase\":\"step_end\",\"turn\":1,\"step\":1,\"usage\":{\"inputTokens\":881262,\"outputTokens\":32,\"totalTokens\":900032,\"cacheReadTokens\":18738}}\n{\"type\":\"status\",\"phase\":\"turn_end\",\"turn\":1,\"reason\":{\"kind\":\"completed\"}}\n{\"type\":\"final\",\"sessionId\":\"session-ffe0f80c-6007-431f-bfd3-99a6e91439f4\",\"reason\":{\"kind\":\"completed\"},\"text\":\"OK\"}\n",
+    "stderr": ""
+  },
+  "session": "session-ffe0f80c-6007-431f-bfd3-99a6e91439f4",
+  "resume": {
+    "exit": 0,
+    "stdoutSha256": "7e45ec2e887811af5dd1daef415b5a0fbd40ce1cb965bb4d371521007de7c865",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "{\"type\":\"session\",\"sessionId\":\"session-ffe0f80c-6007-431f-bfd3-99a6e91439f4\",\"cwd\":\"D:\\\\muse\\\\Orca\\\\magpie-session-handoff\\\\handoff-v06\\\\verification\\\\.runtime\\\\dsh-ad0eb8e7-d334-4eaa-bac5-6331c5e7b399\"}\n{\"type\":\"status\",\"phase\":\"turn_start\",\"turn\":2}\n{\"type\":\"status\",\"phase\":\"step_start\",\"turn\":2,\"step\":1}\n{\"type\":\"text\",\"text\":\"V06-DSH-MEMORY\"}\n{\"type\":\"status\",\"phase\":\"step_end\",\"turn\":2,\"step\":1,\"usage\":{\"inputTokens\":31,\"outputTokens\":39,\"totalTokens\":23433,\"cacheReadTokens\":23363}}\n{\"type\":\"status\",\"phase\":\"turn_end\",\"turn\":2,\"reason\":{\"kind\":\"completed\"}}\n{\"type\":\"final\",\"sessionId\":\"session-ffe0f80c-6007-431f-bfd3-99a6e91439f4\",\"reason\":{\"kind\":\"completed\"},\"text\":\"V06-DSH-MEMORY\"}\n",
+    "stderr": ""
+  },
+  "finishedAt": "2026-12-06T00:41:01.881+08:00",
+  "captures": [
+    {
+      "sequence": 1,
+      "at": "2026-12-06T00:40:49.259+08:00",
+      "path": "/v1/chat/completions",
+      "protocol": "chat",
+      "requestSha256": "41354fc16258e5e20a2ebf328f6dcc14863789e3a13bbf172a5bbc98224fdf5f",
+      "headers": {
+        "user-agent": "deepseek-harness/0.2.2-rc.5 (+https://github.com/deepseek-ai/deepseek-harness) dsh-profile/headless"
+      },
+      "status": 200,
+      "signalChanges": 1,
+      "upstreamResponseSha256": "0f0483878e9f85cceb9d24c83a98f042deb1c8535d040ea2056be0ab5c131e17",
+      "downstreamResponseSha256": "f77935a66f81940d480a4cb1dbe7a8ba037f194b1e5844ec723cb35e4ef24ddd",
+      "finishedAt": "2026-12-06T00:40:54.417+08:00"
+    },
+    {
+      "sequence": 2,
+      "at": "2026-12-06T00:40:56.532+08:00",
+      "path": "/v1/chat/completions",
+      "protocol": "chat",
+      "requestSha256": "c0ac0ba51dabf3fc87c15898342e11c64fd66b095e4b24119dbd54080f6fa22c",
+      "headers": {
+        "user-agent": "deepseek-harness/0.2.2-rc.5 (+https://github.com/deepseek-ai/deepseek-harness) dsh-profile/headless"
+      },
+      "status": 200,
+      "upstreamResponseSha256": "8c4eb242b0b82ea5f03e30423020759c25727d3b5b437f7d529a7947c97e261b",
+      "downstreamResponseSha256": "8c4eb242b0b82ea5f03e30423020759c25727d3b5b437f7d529a7947c97e261b",
+      "finishedAt": "2026-12-06T00:41:01.792+08:00"
+    }
+  ]
+}

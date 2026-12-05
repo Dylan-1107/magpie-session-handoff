@@ -1,0 +1,21 @@
+PASS UI 连续保存 gateway-custom: {"replyThreshold":86,"maxCompactions":4,"autoCompact":false,"compressionStrategy":"gateway","outputItemThreshold":120,"clientStrategies":{"codex":"gateway","claude":"gateway","zcode":"gateway","dsh":"gateway"}}
+PASS UI v06-settings-custom-light 900×540 无页面横向溢出 · D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\screenshots\v06-settings-custom-light.png
+PASS UI 连续保存 native-first-off: {"replyThreshold":86,"maxCompactions":4,"autoCompact":false,"compressionStrategy":"native-first","outputItemThreshold":0,"clientStrategies":{"codex":"auto","claude":"auto","zcode":"auto","dsh":"auto"}}
+PASS UI v06-settings-off-light 900×540 无页面横向溢出 · D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\screenshots\v06-settings-off-light.png
+PASS UI 连续保存 native-first-follow: {"replyThreshold":85,"maxCompactions":3,"autoCompact":true,"compressionStrategy":"native-first","outputItemThreshold":null,"clientStrategies":{"codex":"auto","claude":"auto","zcode":"auto","dsh":"auto"}}
+PASS UI v06-settings-light 900×540 无页面横向溢出 · D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\screenshots\v06-settings-light.png
+PASS UI v06-settings-clients-light 900×540 无页面横向溢出 · D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\screenshots\v06-settings-clients-light.png
+PASS UI v06-overview-light 900×540 无页面横向溢出 · D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\screenshots\v06-overview-light.png
+PASS UI v06-never-handoff-light 900×540 无页面横向溢出 · D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\screenshots\v06-never-handoff-light.png
+PASS UI v06-handedoff-light 900×540 无页面横向溢出 · D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\screenshots\v06-handedoff-light.png
+PASS UI v06-never-filter-light 900×540 无页面横向溢出 · D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\screenshots\v06-never-filter-light.png
+PASS UI v06-summary-light 900×540 无页面横向溢出 · D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\screenshots\v06-summary-light.png
+PASS UI v06-docs-light 900×540 无页面横向溢出 · D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\screenshots\v06-docs-light.png
+PASS UI v06-doc-read-light 900×540 无页面横向溢出 · D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\screenshots\v06-doc-read-light.png
+PASS UI v06-settings-dark 900×540 无页面横向溢出 · D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\screenshots\v06-settings-dark.png
+PASS UI v06-settings-clients-dark 900×540 无页面横向溢出 · D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\screenshots\v06-settings-clients-dark.png
+PASS UI v06-sessions-dark 900×540 无页面横向溢出 · D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\screenshots\v06-sessions-dark.png
+PASS UI v06-sessions-narrow 390×540 无页面横向溢出 · D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\screenshots\v06-sessions-narrow.png
+PASS UI v06-settings-narrow 390×540 无页面横向溢出 · D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\screenshots\v06-settings-narrow.png
+PASS UI v06-settings-clients-narrow 390×540 无页面横向溢出 · D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\screenshots\v06-settings-clients-narrow.png
+UI v06 acceptance passed: three consecutive settings saves, both session switches, real handoff file, five views, light/dark/narrow · D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\ui-acceptance-v06.json

@@ -1,0 +1,53 @@
+{
+  "at": "2026-12-06T00:37:01.0484843+08:00",
+  "method": "rg文件名；排除会话/cache/git；部分受保护目录不可读，结果不能证明电脑没有Claude Code",
+  "results": [
+    {
+      "root": "D:\\",
+      "exists": true,
+      "exit": 2,
+      "paths": []
+    },
+    {
+      "root": "C:\\Users\\11829\\AppData\\Local",
+      "exists": true,
+      "exit": 1,
+      "paths": []
+    },
+    {
+      "root": "C:\\Users\\11829\\AppData\\Roaming",
+      "exists": true,
+      "exit": 1,
+      "paths": []
+    },
+    {
+      "root": "C:\\Users\\11829\\.local",
+      "exists": true,
+      "exit": 1,
+      "paths": []
+    },
+    {
+      "root": "C:\\Users\\11829\\.claude",
+      "exists": true,
+      "exit": 1,
+      "paths": []
+    },
+    {
+      "root": "C:\\Program Files",
+      "exists": true,
+      "exit": 2,
+      "paths": [
+        "C:\\Program Files\\WindowsApps\\Claude_2.31226.1.0_x64__pzs8sxrjxfjjc\\app\\resources\\claude-ssh-proxy.exe",
+        "C:\\Program Files\\WindowsApps\\Claude_2.31226.1.0_x64__pzs8sxrjxfjjc\\app\\resources\\claude-ssh-broker.exe",
+        "C:\\Program Files\\WindowsApps\\Claude_2.31226.1.0_x64__pzs8sxrjxfjjc\\app\\resources\\claude-ssh-askpass.exe",
+        "C:\\Program Files\\WindowsApps\\Claude_2.31226.1.0_x64__pzs8sxrjxfjjc\\app\\claude.exe"
+      ]
+    },
+    {
+      "root": "C:\\Program Files (x86)",
+      "exists": true,
+      "exit": 1,
+      "paths": []
+    }
+  ]
+}

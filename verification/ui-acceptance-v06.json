@@ -1,0 +1,332 @@
+{
+  "at": "2026-12-06T00:59:02.130+08:00",
+  "page": "4925bc98-df6d-4791-9187-acee214ef9e4",
+  "pass": true,
+  "settings": {
+    "replyThreshold": 85,
+    "maxCompactions": 3,
+    "autoCompact": true,
+    "compressionStrategy": "native-first",
+    "outputItemThreshold": null,
+    "clientStrategies": {
+      "codex": "auto",
+      "claude": "auto",
+      "zcode": "auto",
+      "dsh": "auto"
+    }
+  },
+  "saves": [
+    {
+      "at": "2026-12-06T00:58:14.318+08:00",
+      "stage": "gateway-custom",
+      "expected": {
+        "replyThreshold": 86,
+        "maxCompactions": 4,
+        "autoCompact": false,
+        "compressionStrategy": "gateway",
+        "outputItemThreshold": 120,
+        "clientStrategies": {
+          "codex": "gateway",
+          "claude": "gateway",
+          "zcode": "gateway",
+          "dsh": "gateway"
+        }
+      },
+      "controls": {
+        "strategy": "gateway",
+        "mode": "custom",
+        "output": 120,
+        "outputDisabled": false,
+        "clients": {
+          "codex": "gateway",
+          "zcode": "gateway",
+          "dsh": "gateway",
+          "claude": "gateway"
+        },
+        "auto": "false",
+        "saved": "已保存"
+      }
+    },
+    {
+      "at": "2026-12-06T00:58:20.598+08:00",
+      "stage": "native-first-off",
+      "expected": {
+        "replyThreshold": 86,
+        "maxCompactions": 4,
+        "autoCompact": false,
+        "compressionStrategy": "native-first",
+        "outputItemThreshold": 0,
+        "clientStrategies": {
+          "codex": "auto",
+          "claude": "auto",
+          "zcode": "auto",
+          "dsh": "auto"
+        }
+      },
+      "controls": {
+        "strategy": "native-first",
+        "mode": "off",
+        "output": 86,
+        "outputDisabled": true,
+        "clients": {
+          "codex": "auto",
+          "zcode": "auto",
+          "dsh": "auto",
+          "claude": "auto"
+        },
+        "auto": "false",
+        "saved": "已保存"
+      }
+    },
+    {
+      "at": "2026-12-06T00:58:26.917+08:00",
+      "stage": "native-first-follow",
+      "expected": {
+        "replyThreshold": 85,
+        "maxCompactions": 3,
+        "autoCompact": true,
+        "compressionStrategy": "native-first",
+        "outputItemThreshold": null,
+        "clientStrategies": {
+          "codex": "auto",
+          "claude": "auto",
+          "zcode": "auto",
+          "dsh": "auto"
+        }
+      },
+      "controls": {
+        "strategy": "native-first",
+        "mode": "follow",
+        "output": 85,
+        "outputDisabled": true,
+        "clients": {
+          "codex": "auto",
+          "zcode": "auto",
+          "dsh": "auto",
+          "claude": "auto"
+        },
+        "auto": "true",
+        "saved": "已保存"
+      }
+    }
+  ],
+  "handoff": {
+    "key": "s:fixture-0012|main",
+    "status": "handedoff",
+    "evidence": "ui-click-handoff-v06.md"
+  },
+  "records": [
+    {
+      "at": "2026-12-06T00:58:15.618+08:00",
+      "name": "v06-settings-custom-light",
+      "screenshot": "screenshots/v06-settings-custom-light.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "light",
+      "view": "#settings",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-06T00:58:21.944+08:00",
+      "name": "v06-settings-off-light",
+      "screenshot": "screenshots/v06-settings-off-light.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "light",
+      "view": "#settings",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-06T00:58:28.161+08:00",
+      "name": "v06-settings-light",
+      "screenshot": "screenshots/v06-settings-light.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "light",
+      "view": "#settings",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-06T00:58:29.431+08:00",
+      "name": "v06-settings-clients-light",
+      "screenshot": "screenshots/v06-settings-clients-light.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "light",
+      "view": "#settings",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-06T00:58:32.006+08:00",
+      "name": "v06-overview-light",
+      "screenshot": "screenshots/v06-overview-light.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "light",
+      "view": "#overview",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-06T00:58:36.236+08:00",
+      "name": "v06-never-handoff-light",
+      "screenshot": "screenshots/v06-never-handoff-light.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "light",
+      "view": "#sessions",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-06T00:58:38.807+08:00",
+      "name": "v06-handedoff-light",
+      "screenshot": "screenshots/v06-handedoff-light.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "light",
+      "view": "#sessions",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-06T00:58:41.343+08:00",
+      "name": "v06-never-filter-light",
+      "screenshot": "screenshots/v06-never-filter-light.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "light",
+      "view": "#sessions",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-06T00:58:44.844+08:00",
+      "name": "v06-summary-light",
+      "screenshot": "screenshots/v06-summary-light.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "light",
+      "view": "#summary",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-06T00:58:47.357+08:00",
+      "name": "v06-docs-light",
+      "screenshot": "screenshots/v06-docs-light.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "light",
+      "view": "#docs",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-06T00:58:50.217+08:00",
+      "name": "v06-doc-read-light",
+      "screenshot": "screenshots/v06-doc-read-light.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "light",
+      "view": "#docs",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-06T00:58:52.845+08:00",
+      "name": "v06-settings-dark",
+      "screenshot": "screenshots/v06-settings-dark.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "dark",
+      "view": "#settings",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-06T00:58:54.175+08:00",
+      "name": "v06-settings-clients-dark",
+      "screenshot": "screenshots/v06-settings-clients-dark.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "dark",
+      "view": "#settings",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-06T00:58:56.785+08:00",
+      "name": "v06-sessions-dark",
+      "screenshot": "screenshots/v06-sessions-dark.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "dark",
+      "view": "#sessions",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-06T00:58:58.060+08:00",
+      "name": "v06-sessions-narrow",
+      "screenshot": "screenshots/v06-sessions-narrow.png",
+      "width": 390,
+      "height": 540,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "theme": "dark",
+      "view": "#sessions",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-06T00:59:00.551+08:00",
+      "name": "v06-settings-narrow",
+      "screenshot": "screenshots/v06-settings-narrow.png",
+      "width": 390,
+      "height": 540,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "theme": "dark",
+      "view": "#settings",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-06T00:59:01.771+08:00",
+      "name": "v06-settings-clients-narrow",
+      "screenshot": "screenshots/v06-settings-clients-narrow.png",
+      "width": 390,
+      "height": 540,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "theme": "dark",
+      "view": "#settings",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-06T00:59:02.130+08:00",
+      "kind": "console",
+      "result": {
+        "entries": [],
+        "truncated": false
+      }
+    }
+  ]
+}

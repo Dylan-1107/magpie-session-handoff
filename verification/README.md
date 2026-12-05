@@ -1,4 +1,26 @@
-# v0.5 验收证据
+# v0.6 验收证据
+
+2026-12-06，北京时间。v0.6 的门禁与交付以以下证据为准，v0.5 原文继续保留。
+
+| 证据 | 结果与复核方法 |
+|---|---|
+| `GATE-v0.6.md` / `gate-v06-results.json` | 四家逐项结论；Codex、ZCode CLI信号可用，DSH、Claude Code未查明兜底 |
+| `gate-native-*` | 真实客户端请求、上游/下发响应、客户端stdout/stderr、北京时间与SHA-256；包括失败/skipped尝试 |
+| `gate-native-product-codex-2026-12-06T00-57-43.928+08-00/` | 真Magpie装载产品hooks+middleware；透明记录器不修改响应；普通请求→原生压缩→新窗口保留记忆。测试插件已移除 |
+| `test-v06.txt` | 原22场景、新专项16组、状态/锁7组全部通过 |
+| `service-v06-ui-agent.txt` | 原服务冒烟4组通过；R2汇总使用本机S3替身 |
+| `review-core-v06.md` / `review-core-v06-results.json` | 独立复现三个计数缺陷，修复后同法7例通过 |
+| `ui-v06.txt` / `ui-acceptance-v06.json` | 设置连续3次保存，真点两个会话开关、六节文档、五视图；17张900px/390px浅深色截图，console为空 |
+| `screenshots/v06-*` | 页面实际截图，主要布局已经亲眼检查 |
+| `model-call-budget.json` | 用户批准32次，已使用21次，未超额 |
+
+离线复验：`npm test`、`npm run test:service`、`node verification/verify-native-gates.mjs`、`node verification/verify-product-native-v06.mjs`。真实重跑工具必须显式 `--live-approved` 并有额度授权：`run-product-native-v06.mjs`、`probe-native-*-v06.mjs`，默认不调用模型。完整交付说明在根目录 DELIVERY-v0.6.md。
+
+真宿主证据目录的 `product-source/` 保存8个实测产品源码原件。`source-proof-v06.mjs` 先按原始SHA-256核验，再仅统一CRLF/LF比较当前源码，支持Git换行转换后的离线复验；请求、响应、客户端输出始终按原始字节核验。
+
+`checkout-recheck-v06.json` 记录从Git暂存区独立检出后的真宿主证据复验；`final-check-v06.json` 记录原始证据、源码、预检文件的暂存字节核对和交付检查。UI专用夹具已在验收后停止并冻结日志，回执 `fixture-service-v06-stop.json`；不影响共享网关3425。
+
+## v0.5 验收证据
 
 2026-12-05，北京时间。当前机制的证据均以 `v05` 或下列实测目录为准。
 

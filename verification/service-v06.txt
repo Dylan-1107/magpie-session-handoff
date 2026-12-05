@@ -1,0 +1,11 @@
+
+> magpie-session-handoff@0.6.0 test:service
+> node tools/smoke-service.mjs
+
+PASS 服务：版本、分页、回复状态、详情、文档路径边界、目录、密钥不回显
+[mock-s3] put summaries/smoke-pc.json
+PASS R2：读取远程摘要、连接检查、发布 summaries/ 对象（本机 S3 替身）
+PASS 动作与设置：永不交接/取消/真实交接落盘/恢复/拒绝旧动作/删除旧字段
+PASS 页面安全：CSP、跨站拒绝、Magpie 沙箱 null Origin 的 GET/预检/POST
+service smoke passed (4 groups)
+证据目录：D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\.runtime\service-My9soS

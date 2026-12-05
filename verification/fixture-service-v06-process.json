@@ -1,0 +1,8 @@
+{
+  "stdout": "verification/fixture-service-v06.stdout.txt",
+  "command": "node tools/serve-fixture.mjs",
+  "pid": 31460,
+  "stderr": "verification/fixture-service-v06.stderr.txt",
+  "at": "2026-12-06 00:55:38 +08:00",
+  "port": 3493
+}

@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-06T01:13:12.8234519+08:00",
+  "pid": 31460,
+  "port": 3493,
+  "command": "\"C:\\Program Files\\nodejs\\node.exe\" tools/serve-fixture.mjs",
+  "stopped": true,
+  "reason": "本任务隔离UI夹具已完成验收，停止持续轮询并冻结证据日志"
+}

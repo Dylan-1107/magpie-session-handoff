@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-06T01:10:07.358+08:00",
+  "pass": true,
+  "evidence": "gate-native-product-codex-2026-12-06T00-57-43.928+08-00",
+  "sourceHashes": {
+    "session-handoff.hooks.mjs": "8e9a5b951be5d937154347b389ab9a09cf1f574eeceee99ce6aa8ddb33582eea",
+    "session-handoff.middleware.mjs": "9a54e2e79b94185cbe2853e1262127e37e291c1ed75d2a4ff0286ba61ea6d65f",
+    "native.mjs": "0bade41de81224e11219d42e2452f43f22eb7e52957706a550997881b5872217",
+    "state.mjs": "b6180e5833963f1f41df7fa7ee55c40276cab6e2e3a2faa1bb195204df41304e",
+    "pressure.mjs": "3190143486eb53dc229c6bd94489937a494187728c282c801a9452c6de031541",
+    "turn.mjs": "dba707c0bcaa259dec6bf8f1b4a9e43ea1d64b6d5b74c3700e2f30d52c0d2d69",
+    "history.mjs": "010c40f75924944b94c34a5627f390d6dece0c7e1c6f0bc3ab1756667374b24d",
+    "handoff.mjs": "bdc6097e51f44a5645a1991b2a01b1c9a318f349642faa93eeb20ed6ca479165"
+  },
+  "sourceProof": {
+    "files": 8,
+    "originalSha256Verified": true,
+    "comparison": "实测原件逐字节SHA256；当前源码仅统一CRLF→LF后逐字比较"
+  },
+  "checked": "12份请求/上下游响应、6份客户端输出哈希；记录器零注入；产品完成响应信号；同thread原生auto/pre_turn；window0→1；记忆正确；attempts重置1、生命周期尝试3、压缩1次；测试插件已移除"
+}

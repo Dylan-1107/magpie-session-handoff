@@ -1,0 +1,14 @@
+{
+  "sequence": 4,
+  "at": "2026-12-06T00:38:44.006+08:00",
+  "path": "/v1/messages",
+  "protocol": "anthropic",
+  "requestSha256": "1e839ce5de45dd0ac911632c23d3d0d0a8bc1043b718641b32be3ecffdda2489",
+  "headers": {
+    "user-agent": "ZCode/4.0.0 ai-sdk/provider-utils/4.0.27 runtime/node.js/24"
+  },
+  "status": 200,
+  "upstreamResponseSha256": "4e0ba9dd4247126789ee711b00237cdee5a2478eff022168dbeeac70c49993a0",
+  "downstreamResponseSha256": "4e0ba9dd4247126789ee711b00237cdee5a2478eff022168dbeeac70c49993a0",
+  "finishedAt": "2026-12-06T00:39:02.171+08:00"
+}

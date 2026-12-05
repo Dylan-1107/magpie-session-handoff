@@ -1,0 +1,157 @@
+{
+  "startedAt": "2026-12-06T00:27:32.915+08:00",
+  "client": "Codex CLI 0.174.0",
+  "model": "xingchiapi/gpt-6.1-sol",
+  "budget": 8,
+  "method": "真实客户端、隔离 CODEX_HOME、成功响应用量信号、同会话续接；原生压缩请求保留原文",
+  "verdict": "未查明",
+  "first": {
+    "exit": 0,
+    "stdoutSha256": "ba4fba0e687aecb1a1aa6a3077aa3a34db11e8d45f13dc705606fec77b161c80",
+    "stderrSha256": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+    "rows": [
+      {
+        "type": "thread.started",
+        "thread_id": "01a24708-419e-7d92-b9a3-b6ea84defbb9"
+      },
+      {
+        "type": "turn.started"
+      },
+      {
+        "type": "item.completed",
+        "item": {
+          "id": "item_0",
+          "type": "agent_message",
+          "text": "OK"
+        }
+      },
+      {
+        "type": "turn.completed",
+        "usage": {
+          "input_tokens": 36228,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5,
+          "reasoning_output_tokens": 0
+        }
+      }
+    ]
+  },
+  "thread": "01a24708-419e-7d92-b9a3-b6ea84defbb9",
+  "resume": {
+    "exit": 0,
+    "stdoutSha256": "e75e4673210f78365324775b491a491fca2ff07efc4056eebabe9d4785ce0d19",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rows": [
+      {
+        "type": "thread.started",
+        "thread_id": "01a24708-419e-7d92-b9a3-b6ea84defbb9"
+      },
+      {
+        "type": "turn.started"
+      },
+      {
+        "type": "item.completed",
+        "item": {
+          "id": "item_0",
+          "type": "agent_message",
+          "text": "V06-NATIVE-MEMORY"
+        }
+      },
+      {
+        "type": "turn.completed",
+        "usage": {
+          "input_tokens": 109043,
+          "cached_input_tokens": 72288,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 176,
+          "reasoning_output_tokens": 0
+        }
+      }
+    ]
+  },
+  "injected": true,
+  "forwarded": 3,
+  "captures": [
+    {
+      "sequence": 1,
+      "phase": "01-signal",
+      "startedAt": "2026-12-06T00:27:33.411+08:00",
+      "path": "/v1/responses",
+      "requestSha256": "d757bfe6d778550aa64a7abe4e94fd27b78f3833f0574c7e2f55d3577c00aa4d",
+      "headers": {
+        "user-agent": "codex_exec/0.174.0 (Windows 10.0.26300; x86_64) dumb (codex_exec; 0.174.0)",
+        "originator": "codex_exec",
+        "x-codex-window-id": "01a24708-419e-7d92-b9a3-b6ea84defbb9:0"
+      },
+      "metadata": {
+        "turn_id": "01a24708-4224-74c0-a53e-355e75d72764",
+        "root_turn_id": "01a24708-4224-74c0-a53e-355e75d72764",
+        "x-codex-turn-metadata": "{\"installation_id\":\"f768ccfc-5ee4-4940-9ed3-b722947cfb65\",\"session_id\":\"01a24708-419e-7d92-b9a3-b6ea84defbb9\",\"thread_id\":\"01a24708-419e-7d92-b9a3-b6ea84defbb9\",\"agent_name\":\"/root\",\"turn_id\":\"01a24708-4224-74c0-a53e-355e75d72764\",\"window_id\":\"01a24708-419e-7d92-b9a3-b6ea84defbb9:0\",\"window_number\":0,\"context_window_id\":\"01a24708-419f-76f1-bde0-416266fd4074\",\"request_kind\":\"turn\",\"history_initialization\":\"new\",\"root_turn_id\":\"01a24708-4224-74c0-a53e-355e75d72764\",\"thread_source\":\"user\",\"turn_trigger\":\"exec\",\"sandbox\":\"none\",\"sandbox_mode\":\"read-only\",\"auto_review_enabled\":false,\"node_repl_auto_review_required\":true,\"node_repl_disabled\":false,\"workspaces\":{\"D:\\\\muse\\\\Orca\\\\magpie-session-handoff\\\\handoff-v06\":{\"associated_remote_urls\":{\"origin\":\"https://github.com/Dylan-1107/magpie-session-handoff\"},\"latest_git_commit_hash\":\"1cd5c9e3d2dba86f6af8e5bc031791a97b111a67\",\"has_changes\":true}},\"turn_started_at_unix_ms\":1796488053292,\"analytics_enabled\":true,\"model\":\"xingchiapi/gpt-6.1-sol\",\"reasoning_effort\":\"low\"}",
+        "x-codex-installation-id": "f768ccfc-5ee4-4940-9ed3-b722947cfb65",
+        "thread_id": "01a24708-419e-7d92-b9a3-b6ea84defbb9",
+        "x-codex-window-id": "01a24708-419e-7d92-b9a3-b6ea84defbb9:0",
+        "session_id": "01a24708-419e-7d92-b9a3-b6ea84defbb9"
+      },
+      "assistantMessages": 0,
+      "status": 200,
+      "upstreamResponseSha256": "8e4c63ccf56fcf78ed5239eb2efece342d5ce46c423d1fd70f3731eec5fa4cd3",
+      "signalField": "response.usage.total_tokens",
+      "downstreamResponseSha256": "cb4dda1a76a24acf5b056b1690619803e0c17953619e9eb7ef9937db36f843a4",
+      "finishedAt": "2026-12-06T00:28:52.184+08:00"
+    },
+    {
+      "sequence": 2,
+      "phase": "02-resume",
+      "startedAt": "2026-12-06T00:28:53.052+08:00",
+      "path": "/v1/responses",
+      "requestSha256": "a30aebbb7589957dc70ab0237de64e2a63296c69663fe58edb977a9b635a7775",
+      "headers": {
+        "user-agent": "codex_exec/0.174.0 (Windows 10.0.26300; x86_64) dumb (codex_exec; 0.174.0)",
+        "originator": "codex_exec",
+        "x-codex-window-id": "01a24708-419e-7d92-b9a3-b6ea84defbb9:0"
+      },
+      "metadata": {
+        "root_turn_id": "01a24709-79af-71a3-8a2a-e2b7413b43da",
+        "session_id": "01a24708-419e-7d92-b9a3-b6ea84defbb9",
+        "thread_id": "01a24708-419e-7d92-b9a3-b6ea84defbb9",
+        "x-codex-window-id": "01a24708-419e-7d92-b9a3-b6ea84defbb9:0",
+        "turn_id": "01a24709-79af-71a3-8a2a-e2b7413b43da",
+        "x-codex-turn-metadata": "{\"installation_id\":\"f768ccfc-5ee4-4940-9ed3-b722947cfb65\",\"session_id\":\"01a24708-419e-7d92-b9a3-b6ea84defbb9\",\"thread_id\":\"01a24708-419e-7d92-b9a3-b6ea84defbb9\",\"agent_name\":\"/root\",\"turn_id\":\"01a24709-79af-71a3-8a2a-e2b7413b43da\",\"window_id\":\"01a24708-419e-7d92-b9a3-b6ea84defbb9:0\",\"window_number\":0,\"context_window_id\":\"01a24708-419f-76f1-bde0-416266fd4074\",\"request_kind\":\"compaction\",\"history_initialization\":\"cold_resume\",\"root_turn_id\":\"01a24709-79af-71a3-8a2a-e2b7413b43da\",\"thread_source\":\"user\",\"turn_trigger\":\"exec\",\"sandbox\":\"none\",\"sandbox_mode\":\"read-only\",\"auto_review_enabled\":false,\"node_repl_auto_review_required\":true,\"node_repl_disabled\":false,\"turn_started_at_unix_ms\":1796488133046,\"analytics_enabled\":true,\"compaction\":{\"trigger\":\"auto\",\"reason\":\"context_limit\",\"implementation\":\"responses\",\"phase\":\"pre_turn\",\"strategy\":\"memento\"}}",
+        "x-codex-installation-id": "f768ccfc-5ee4-4940-9ed3-b722947cfb65"
+      },
+      "assistantMessages": 1,
+      "status": 200,
+      "upstreamResponseSha256": "567fe6e406e8fcd2cea6aeaf34ddfa79e2fc623942af0c85707b677c2a89d5ce",
+      "downstreamResponseSha256": "567fe6e406e8fcd2cea6aeaf34ddfa79e2fc623942af0c85707b677c2a89d5ce",
+      "finishedAt": "2026-12-06T00:29:06.010+08:00"
+    },
+    {
+      "sequence": 3,
+      "phase": "02-resume",
+      "startedAt": "2026-12-06T00:29:06.050+08:00",
+      "path": "/v1/responses",
+      "requestSha256": "2e720e9fb71df128e0e5edb53046a63a1d56b7061fb19deb6b9e0c73dc47f5ea",
+      "headers": {
+        "user-agent": "codex_exec/0.174.0 (Windows 10.0.26300; x86_64) dumb (codex_exec; 0.174.0)",
+        "originator": "codex_exec",
+        "x-codex-window-id": "01a24708-419e-7d92-b9a3-b6ea84defbb9:1"
+      },
+      "metadata": {
+        "thread_id": "01a24708-419e-7d92-b9a3-b6ea84defbb9",
+        "root_turn_id": "01a24709-79af-71a3-8a2a-e2b7413b43da",
+        "x-codex-installation-id": "f768ccfc-5ee4-4940-9ed3-b722947cfb65",
+        "session_id": "01a24708-419e-7d92-b9a3-b6ea84defbb9",
+        "x-codex-turn-metadata": "{\"installation_id\":\"f768ccfc-5ee4-4940-9ed3-b722947cfb65\",\"session_id\":\"01a24708-419e-7d92-b9a3-b6ea84defbb9\",\"thread_id\":\"01a24708-419e-7d92-b9a3-b6ea84defbb9\",\"agent_name\":\"/root\",\"turn_id\":\"01a24709-79af-71a3-8a2a-e2b7413b43da\",\"window_id\":\"01a24708-419e-7d92-b9a3-b6ea84defbb9:1\",\"window_number\":1,\"context_window_id\":\"01a24709-ac6e-7173-abcf-996679ea57e8\",\"request_kind\":\"turn\",\"history_initialization\":\"cold_resume\",\"root_turn_id\":\"01a24709-79af-71a3-8a2a-e2b7413b43da\",\"thread_source\":\"user\",\"turn_trigger\":\"exec\",\"sandbox\":\"none\",\"sandbox_mode\":\"read-only\",\"auto_review_enabled\":false,\"node_repl_auto_review_required\":true,\"node_repl_disabled\":false,\"workspaces\":{\"D:\\\\muse\\\\Orca\\\\magpie-session-handoff\\\\handoff-v06\":{\"associated_remote_urls\":{\"origin\":\"https://github.com/Dylan-1107/magpie-session-handoff\"},\"latest_git_commit_hash\":\"1cd5c9e3d2dba86f6af8e5bc031791a97b111a67\",\"has_changes\":true}},\"turn_started_at_unix_ms\":1796488133046,\"analytics_enabled\":true,\"model\":\"xingchiapi/gpt-6.1-sol\",\"reasoning_effort\":\"low\"}",
+        "turn_id": "01a24709-79af-71a3-8a2a-e2b7413b43da",
+        "x-codex-window-id": "01a24708-419e-7d92-b9a3-b6ea84defbb9:1"
+      },
+      "assistantMessages": 0,
+      "status": 200,
+      "upstreamResponseSha256": "1e708415185a03ab823523dfc82f5b3140a6bd3f19fbfe2b2a0f4f51dce81c04",
+      "downstreamResponseSha256": "1e708415185a03ab823523dfc82f5b3140a6bd3f19fbfe2b2a0f4f51dce81c04",
+      "finishedAt": "2026-12-06T00:29:12.679+08:00"
+    }
+  ],
+  "finishedAt": "2026-12-06T00:29:13.409+08:00"
+}

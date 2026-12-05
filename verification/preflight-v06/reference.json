@@ -1,0 +1,100 @@
+{
+  "at": "2026-12-05T21:02:16.805+08:00",
+  "repository": "xiangyu5230/magpie-session-turn-limit",
+  "revision": "99b646d5e1e5ff97c77707517e36c209d54c9507",
+  "source": [
+    {
+      "file": "README.md",
+      "sha256": "d75b43aa4b71d493bf5d2a8544309694a9fac52a853baa6cf50f2bb850c534ba",
+      "lineCount": 203,
+      "locators": [
+        {
+          "line": 123,
+          "text": "自动压缩通过成功响应的 `usage.total_tokens` 触发，默认信号值高于客户端压缩阈值。"
+        }
+      ]
+    },
+    {
+      "file": "session-turn-limit.hooks.mjs",
+      "sha256": "536d995eaf781562ef33801c3443a1df589f04ea8f1b7b10cb21915d8f583046",
+      "lineCount": 193,
+      "locators": [
+        {
+          "line": 13,
+          "text": "import { compactionRequest, historyUsage, turnMetadata } from \"./session-turn-limit.middleware.mjs\";"
+        },
+        {
+          "line": 143,
+          "text": "export async function onRequest(body, ctx) {"
+        },
+        {
+          "line": 145,
+          "text": "if (options.off || ctx.protocol !== \"responses\" || !object(body) || compactionRequest(body, ctx)) return;"
+        },
+        {
+          "line": 150,
+          "text": "const usage = historyUsage(body);"
+        }
+      ]
+    },
+    {
+      "file": "session-turn-limit.middleware.mjs",
+      "sha256": "6c14dd7e2941ae2012c6786e09cd5ba4d54e288c0541fc294a02bc7d80acded3",
+      "lineCount": 274,
+      "locators": [
+        {
+          "line": 7,
+          "text": "// Only total_tokens changes; upstream input/output/cache billing stays intact."
+        },
+        {
+          "line": 44,
+          "text": "export function turnMetadata(body) {"
+        },
+        {
+          "line": 82,
+          "text": "export function compactionRequest(body, ctx) {"
+        },
+        {
+          "line": 110,
+          "text": "export function historyUsage(body) {"
+        },
+        {
+          "line": 144,
+          "text": "export function onRequest(body, ctx) {"
+        },
+        {
+          "line": 147,
+          "text": "ctx.state[STATE_KEY] = object(body) && compactionRequest(body, ctx);"
+        },
+        {
+          "line": 157,
+          "text": "? marker.modelItems : historyUsage(body).modelItems;"
+        },
+        {
+          "line": 168,
+          "text": "export function onProvider() {}"
+        },
+        {
+          "line": 222,
+          "text": "const outputItems = Math.max(1, historyUsage({ input: response.output }).modelItems);"
+        },
+        {
+          "line": 228,
+          "text": "// Codex reads last usage.total_tokens for auto-compaction. Raising only this"
+        },
+        {
+          "line": 233,
+          "text": "total_tokens: Math.max(usage.total_tokens || 0, signal),"
+        },
+        {
+          "line": 237,
+          "text": "export function onEvent(event, ctx) {"
+        },
+        {
+          "line": 258,
+          "text": "export function onResponse(body, ctx) {"
+        }
+      ]
+    }
+  ]
+}

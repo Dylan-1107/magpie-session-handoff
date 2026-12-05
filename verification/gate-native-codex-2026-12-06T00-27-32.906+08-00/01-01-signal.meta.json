@@ -1,0 +1,27 @@
+{
+  "sequence": 1,
+  "phase": "01-signal",
+  "startedAt": "2026-12-06T00:27:33.411+08:00",
+  "path": "/v1/responses",
+  "requestSha256": "d757bfe6d778550aa64a7abe4e94fd27b78f3833f0574c7e2f55d3577c00aa4d",
+  "headers": {
+    "user-agent": "codex_exec/0.174.0 (Windows 10.0.26300; x86_64) dumb (codex_exec; 0.174.0)",
+    "originator": "codex_exec",
+    "x-codex-window-id": "01a24708-419e-7d92-b9a3-b6ea84defbb9:0"
+  },
+  "metadata": {
+    "turn_id": "01a24708-4224-74c0-a53e-355e75d72764",
+    "root_turn_id": "01a24708-4224-74c0-a53e-355e75d72764",
+    "x-codex-turn-metadata": "{\"installation_id\":\"f768ccfc-5ee4-4940-9ed3-b722947cfb65\",\"session_id\":\"01a24708-419e-7d92-b9a3-b6ea84defbb9\",\"thread_id\":\"01a24708-419e-7d92-b9a3-b6ea84defbb9\",\"agent_name\":\"/root\",\"turn_id\":\"01a24708-4224-74c0-a53e-355e75d72764\",\"window_id\":\"01a24708-419e-7d92-b9a3-b6ea84defbb9:0\",\"window_number\":0,\"context_window_id\":\"01a24708-419f-76f1-bde0-416266fd4074\",\"request_kind\":\"turn\",\"history_initialization\":\"new\",\"root_turn_id\":\"01a24708-4224-74c0-a53e-355e75d72764\",\"thread_source\":\"user\",\"turn_trigger\":\"exec\",\"sandbox\":\"none\",\"sandbox_mode\":\"read-only\",\"auto_review_enabled\":false,\"node_repl_auto_review_required\":true,\"node_repl_disabled\":false,\"workspaces\":{\"D:\\\\muse\\\\Orca\\\\magpie-session-handoff\\\\handoff-v06\":{\"associated_remote_urls\":{\"origin\":\"https://github.com/Dylan-1107/magpie-session-handoff\"},\"latest_git_commit_hash\":\"1cd5c9e3d2dba86f6af8e5bc031791a97b111a67\",\"has_changes\":true}},\"turn_started_at_unix_ms\":1796488053292,\"analytics_enabled\":true,\"model\":\"xingchiapi/gpt-6.1-sol\",\"reasoning_effort\":\"low\"}",
+    "x-codex-installation-id": "f768ccfc-5ee4-4940-9ed3-b722947cfb65",
+    "thread_id": "01a24708-419e-7d92-b9a3-b6ea84defbb9",
+    "x-codex-window-id": "01a24708-419e-7d92-b9a3-b6ea84defbb9:0",
+    "session_id": "01a24708-419e-7d92-b9a3-b6ea84defbb9"
+  },
+  "assistantMessages": 0,
+  "status": 200,
+  "upstreamResponseSha256": "8e4c63ccf56fcf78ed5239eb2efece342d5ce46c423d1fd70f3731eec5fa4cd3",
+  "signalField": "response.usage.total_tokens",
+  "downstreamResponseSha256": "cb4dda1a76a24acf5b056b1690619803e0c17953619e9eb7ef9937db36f843a4",
+  "finishedAt": "2026-12-06T00:28:52.184+08:00"
+}

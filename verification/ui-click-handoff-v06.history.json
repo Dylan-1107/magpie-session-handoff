@@ -1,0 +1,377 @@
+{
+  "session": "s:fixture-0012|main",
+  "at": "2026-12-06T00:58:37.203+08:00",
+  "reason": "主人点击立即交接",
+  "snapshot": {
+    "protocol": "chat",
+    "request": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "检查深浅主题与窄屏布局 · 演示 12"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 1：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 2：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 3：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 4：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 5：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 6：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 7：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 8：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 9：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 10：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 11：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 12：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 13：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 14：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 15：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 16：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 17：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 18：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 19：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 20：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 21：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 22：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 23：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 24：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 25：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 26：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 27：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 28：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 29：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 30：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 31：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 32：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 33：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 34：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 35：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 36：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 37：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 38：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 39：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 40：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 41：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 42：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 43：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 44：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 45：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 46：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 47：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 48：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 49：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 50：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 51：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 52：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 53：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 54：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 55：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 56：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 57：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 58：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 59：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 60：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 61：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 62：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 63：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 64：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 65：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 66：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 67：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 68：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 69：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 70：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 71：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 72：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 73：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 74：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 75：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 76：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 77：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 78：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 79：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 80：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 81：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 82：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 83：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 84：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 85：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 86：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 87：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 88：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 89：检查已执行，最终结果尚未验收。"
+        },
+        {
+          "role": "assistant",
+          "content": "合成进度 90：检查已执行，最终结果尚未验收。"
+        }
+      ]
+    },
+    "at": "2026-12-06T00:55:38.341+08:00"
+  }
+}

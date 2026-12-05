@@ -1,0 +1,5 @@
+fixture ready:
+  page      http://127.0.0.1:3493/
+  catalog   http://127.0.0.1:4390/v1/models
+  summaries http://127.0.0.1:4391/fixture-bucket/
+  state     D:\muse\Orca\magpie-session-handoff\handoff-v06\.fixture\state\state.json

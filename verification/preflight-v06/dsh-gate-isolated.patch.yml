@@ -1,0 +1,18 @@
+- id: agent-default-model
+  config:
+    provider: native-gate
+    model: xingchiapi/gpt-6.1-sol
+- id: llm-pi-ai
+  config:
+    providers:
+      native-gate:
+        api: openai-completions
+        baseURL: http://127.0.0.1:1/v1
+        models:
+          - id: xingchiapi/gpt-6.1-sol
+            contextWindow: 1050000
+            maxTokens: 4096
+- id: llm-deepseek
+  disabled: true
+- id: session-title-llm
+  disabled: true

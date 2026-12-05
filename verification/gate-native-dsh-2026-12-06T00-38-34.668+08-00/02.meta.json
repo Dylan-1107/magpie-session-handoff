@@ -1,0 +1,14 @@
+{
+  "sequence": 2,
+  "at": "2026-12-06T00:38:51.606+08:00",
+  "path": "/v1/chat/completions",
+  "protocol": "chat",
+  "requestSha256": "254bf6b58667f313294275d66a3325c130f24df87505a6bc9a9a928aa130b14c",
+  "headers": {
+    "user-agent": "deepseek-harness/0.2.2-rc.5 (+https://github.com/deepseek-ai/deepseek-harness) dsh-profile/headless"
+  },
+  "status": 200,
+  "upstreamResponseSha256": "ceccf8925dd4acb65deb388a8c6f03fd6aac9bfa7554d458e118b13e3c1e761f",
+  "downstreamResponseSha256": "ceccf8925dd4acb65deb388a8c6f03fd6aac9bfa7554d458e118b13e3c1e761f",
+  "finishedAt": "2026-12-06T00:39:07.681+08:00"
+}

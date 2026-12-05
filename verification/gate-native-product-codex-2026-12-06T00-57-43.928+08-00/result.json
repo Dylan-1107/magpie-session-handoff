@@ -1,0 +1,178 @@
+{
+  "startedAt": "2026-12-06T00:57:43.936+08:00",
+  "productVersion": "0.6.0",
+  "sourceHashes": {
+    "session-handoff.hooks.mjs": "8e9a5b951be5d937154347b389ab9a09cf1f574eeceee99ce6aa8ddb33582eea",
+    "session-handoff.middleware.mjs": "9a54e2e79b94185cbe2853e1262127e37e291c1ed75d2a4ff0286ba61ea6d65f",
+    "native.mjs": "0bade41de81224e11219d42e2452f43f22eb7e52957706a550997881b5872217",
+    "state.mjs": "b6180e5833963f1f41df7fa7ee55c40276cab6e2e3a2faa1bb195204df41304e",
+    "pressure.mjs": "3190143486eb53dc229c6bd94489937a494187728c282c801a9452c6de031541",
+    "turn.mjs": "dba707c0bcaa259dec6bf8f1b4a9e43ea1d64b6d5b74c3700e2f30d52c0d2d69",
+    "history.mjs": "010c40f75924944b94c34a5627f390d6dece0c7e1c6f0bc3ab1756667374b24d",
+    "handoff.mjs": "bdc6097e51f44a5645a1991b2a01b1c9a318f349642faa93eeb20ed6ca479165"
+  },
+  "options": {
+    "replyThreshold": 2,
+    "outputItemThreshold": 0,
+    "statePath": "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\verification\\gate-native-product-codex-2026-12-06T00-57-43.928+08-00\\state.json"
+  },
+  "method": "真实Magpie hooks+middleware，适配器仅限定真实thread；透明记录器不改任何响应",
+  "pass": true,
+  "phases": [
+    {
+      "name": "01-seed",
+      "exit": 0,
+      "stdoutSha256": "85d4438899d9b9201dc6a4b45708c242b4742da70ffb4c9b216fb680beaccafe",
+      "stderrSha256": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721"
+    },
+    {
+      "name": "02-threshold",
+      "exit": 0,
+      "stdoutSha256": "849477f1e434a273ba80f571d84bb74cc1528adea00da47cb31e03a5890edf9b",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "03-native-resume",
+      "exit": 0,
+      "stdoutSha256": "04e4ed4c4a4265b9d0108e231dd158ed4db0f77a4f8d0ec48e09f02d1e6cdae2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "install": {
+    "args": [
+      "plugin",
+      "add",
+      "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\verification\\.runtime\\product-codex-294856b1-c96e-4f05-ac0c-93b9b640dba5\\plugin"
+    ],
+    "stdout": "✓ added D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\verification\\.runtime\\product-codex-294856b1-c96e-4f05-ac0c-93b9b640dba5\\plugin\n@magpie-community/opencode-zcode-auth@latest  on\n  zcode (ZCode, 4 models)  signed in as liangge1511@gmail.com\ngithub:CallMeKingsley97/magpie-retry (magpie-retry 0.1.2)  on\n  gateway middleware  onRequest, onEvent, onResponse\n  panels  自动重试 on settings (reads nothing)\n@magpie-community/page-agent-office@latest  on\n  async gateway hook  onRequest\n  page  Agent Office (runs hooks that can read local files, including your agents' sessions)\n@magpie-community/page-fingerprint@latest  on\n  page  Fingerprint (runs a local service that can read local files, including your agents' sessions)\nC:\\Users\\11829\\.config\\magpie\\plugins\\fleet-local-gateway-notify-0.1.5-fleet.3-canonical-57b7aba1\\package  on\n  async gateway hook  onRequest\n@vshulcz/magpie-deja@latest  on\n  async gateway hook  onRequest\n@guotree/magpie-websearch@latest  on\n@higanoneko/opencode-tokenrhythm-auth@latest  on\n  tokenrhythm-plugin (TokenRhythm (OpenSquilla), 32 models)  signed in as cqp742\n@magpie-community/opencode-agy-cli-auth@latest  on\n  agy-cli (Antigravity (local agy CLI), 6 models)  not signed in · magpie plugin login agy-cli\nDylan-1107/magpie-session-handoff#v0.5.0 (magpie-session-handoff 0.5.0)  on\n  async gateway hook  onRequest\n  page  Session handoff (runs hooks and a local service that can read local files, including your agents' sessions)\nD:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\verification\\.runtime\\product-codex-294856b1-c96e-4f05-ac0c-93b9b640dba5\\plugin  on\n  async gateway hook  onRequest\n  gateway middleware  onRequest, onEvent, onResponse\n",
+    "stderr": "2026/12/06 00:57:44 plugin: host starts with no proxy NODE_EXTRA_CA_CERTS=C:\\Users\\11829\\.cache\\magpie\\bun\\system-ca-156d3569c37b.pem NODE_USE_SYSTEM_CA=1\n2026/12/06 00:57:44 plugin: [session-handoff] page service on http://127.0.0.1:6446 (magpie)\n"
+  },
+  "configure": {
+    "args": [
+      "plugin",
+      "options",
+      "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\verification\\.runtime\\product-codex-294856b1-c96e-4f05-ac0c-93b9b640dba5\\plugin",
+      "{\"enabled\":true,\"models\":[\"gpt-6.1-sol\",\"gpt-6.2-sol\",\"gpt-6.2-astra\",\"gpt-6.1-astra\"],\"modelWindows\":{\"gpt-6.1-sol\":1050000,\"gpt-6.2-sol\":1050000,\"gpt-6.2-astra\":1050000,\"gpt-6.1-astra\":1050000},\"handoffDir\":\".magpie/handoffs\",\"language\":\"zh\",\"statePath\":\"D:\\\\muse\\\\Orca\\\\magpie-session-handoff\\\\handoff-v06\\\\verification\\\\gate-native-product-codex-2026-12-06T00-57-43.928+08-00\\\\state.json\",\"debugLog\":\"\",\"port\":3491,\"summaryEndpoint\":\"\",\"summaryBucket\":\"\",\"summaryAccessKey\":\"\",\"summarySecretKey\":\"\",\"publishMinutes\":0,\"replyThreshold\":2,\"outputItemThreshold\":0,\"compressionStrategy\":\"native-first\",\"clientStrategies\":{\"codex\":\"auto\",\"claude\":\"auto\",\"zcode\":\"auto\",\"dsh\":\"auto\"},\"nativeSignalAttempts\":2,\"nativeSignalTimeoutMs\":120000,\"autoCompact\":true,\"maxCompactions\":3,\"keepRecent\":1,\"compactModel\":\"auto/deepseek-v4.1-flash-1017\",\"compactTimeoutMs\":12000,\"gatewayTimeoutMs\":30000}"
+    ],
+    "stdout": "✓ D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\verification\\.runtime\\product-codex-294856b1-c96e-4f05-ac0c-93b9b640dba5\\plugin options set\n",
+    "stderr": "2026/12/06 00:57:45 plugin: host starts with no proxy NODE_EXTRA_CA_CERTS=C:\\Users\\11829\\.cache\\magpie\\bun\\system-ca-156d3569c37b.pem NODE_USE_SYSTEM_CA=1\n2026/12/06 00:57:45 plugin: [session-handoff] page service on http://127.0.0.1:13266 (magpie)\n"
+  },
+  "frontPort": 14939,
+  "thread": "01a24723-ef16-73c3-b636-da43b1aac6ec",
+  "state": [
+    {
+      "key": "t:01a24723-ef16-73c3-b636-da43b1aac6ec",
+      "base": "s:01a24723-ef16-73c3-b636-da43b1aac6ec",
+      "status": "active",
+      "neverHandoff": false,
+      "createdAt": 1796489868573,
+      "model": "gpt-6.1-sol",
+      "modelId": "xingchiapi/gpt-6.1-sol",
+      "agent": "codex",
+      "cwd": "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\verification\\.runtime\\product-codex-294856b1-c96e-4f05-ac0c-93b9b640dba5",
+      "title": "禁止调用工具。这是合成产品验收，请记住标记 V06-PRODUCT-MEMORY，只回复 OK。",
+      "updatedAt": 1796489909861,
+      "nativeWindowId": "a496001d936abf2964b4aedd19330223a675beb7be255c9e2b04ca83f9ee93ce",
+      "rawReplies": 0,
+      "strategy": "native",
+      "strategyVerdict": "信号可用",
+      "level": "low",
+      "ratio": 0.01695238095238095,
+      "window": 1050000,
+      "action": "none",
+      "lastInputTokens": 17800,
+      "nativePending": false,
+      "nativeSignalAt": 0,
+      "nativeCompleted": false,
+      "projection": null,
+      "version": 6,
+      "epoch": 1,
+      "attempts": 1,
+      "replies": 0,
+      "outputAttempts": 2,
+      "outputs": 2,
+      "compactions": 1,
+      "steps": 3,
+      "turns": 3,
+      "signalAttempts": 0,
+      "lifetimeAttempts": 3,
+      "lifetimeOutputItems": 6
+    }
+  ],
+  "captures": [
+    {
+      "sequence": 1,
+      "at": "2026-12-06T00:57:47.292+08:00",
+      "path": "/v1/responses",
+      "protocol": "responses",
+      "requestSha256": "e5a57d4c2abdf069bd1ef07e457d613161d52b86cecaa1a337658ea6c1287d70",
+      "headers": {
+        "user-agent": "codex_exec/0.174.0 (Windows 10.0.26300; x86_64) dumb (codex_exec; 0.174.0)",
+        "originator": "codex_exec",
+        "x-codex-window-id": "01a24723-ef16-73c3-b636-da43b1aac6ec:0"
+      },
+      "status": 200,
+      "upstreamResponseSha256": "08adca9862e742184723efc95a5d4333483db2e24bf38b890a3e9fc241b218ad",
+      "downstreamResponseSha256": "08adca9862e742184723efc95a5d4333483db2e24bf38b890a3e9fc241b218ad",
+      "finishedAt": "2026-12-06T00:58:05.243+08:00"
+    },
+    {
+      "sequence": 2,
+      "at": "2026-12-06T00:58:06.044+08:00",
+      "path": "/v1/responses",
+      "protocol": "responses",
+      "requestSha256": "c3e1d55612477f96dded9c970bddb88d0175272b4a7f0e96d4670e59d8bddc94",
+      "headers": {
+        "user-agent": "codex_exec/0.174.0 (Windows 10.0.26300; x86_64) dumb (codex_exec; 0.174.0)",
+        "originator": "codex_exec",
+        "x-codex-window-id": "01a24723-ef16-73c3-b636-da43b1aac6ec:0"
+      },
+      "status": 200,
+      "upstreamResponseSha256": "42eaf605de57d2444b70e48cfb87a307f430dab9ad7384be38d1c83a12cce91c",
+      "downstreamResponseSha256": "42eaf605de57d2444b70e48cfb87a307f430dab9ad7384be38d1c83a12cce91c",
+      "finishedAt": "2026-12-06T00:58:12.789+08:00"
+    },
+    {
+      "sequence": 3,
+      "at": "2026-12-06T00:58:15.995+08:00",
+      "path": "/v1/responses",
+      "protocol": "responses",
+      "requestSha256": "5874861ebc48c94b362e14b3898648079ecf13452d182292d7e62079140162be",
+      "headers": {
+        "user-agent": "codex_exec/0.174.0 (Windows 10.0.26300; x86_64) dumb (codex_exec; 0.174.0)",
+        "originator": "codex_exec",
+        "x-codex-window-id": "01a24723-ef16-73c3-b636-da43b1aac6ec:0"
+      },
+      "status": 200,
+      "upstreamResponseSha256": "40e80bc98f37912fec3a81f827759d7deb67144f087e3896b051d399beb96be7",
+      "downstreamResponseSha256": "40e80bc98f37912fec3a81f827759d7deb67144f087e3896b051d399beb96be7",
+      "finishedAt": "2026-12-06T00:58:24.432+08:00"
+    },
+    {
+      "sequence": 4,
+      "at": "2026-12-06T00:58:24.460+08:00",
+      "path": "/v1/responses",
+      "protocol": "responses",
+      "requestSha256": "43b825157db29ec68e8542ac9acedf78e05a492a9180dfecb76ba4b3812cfe75",
+      "headers": {
+        "user-agent": "codex_exec/0.174.0 (Windows 10.0.26300; x86_64) dumb (codex_exec; 0.174.0)",
+        "originator": "codex_exec",
+        "x-codex-window-id": "01a24723-ef16-73c3-b636-da43b1aac6ec:1"
+      },
+      "status": 200,
+      "upstreamResponseSha256": "e5a928fb924ec4d58737aa9637b12a590d1edf2598d429fd600fb84e43badfb1",
+      "downstreamResponseSha256": "e5a928fb924ec4d58737aa9637b12a590d1edf2598d429fd600fb84e43badfb1",
+      "finishedAt": "2026-12-06T00:58:29.853+08:00"
+    }
+  ],
+  "cleanup": {
+    "args": [
+      "plugin",
+      "rm",
+      "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\verification\\.runtime\\product-codex-294856b1-c96e-4f05-ac0c-93b9b640dba5\\plugin"
+    ],
+    "stdout": "✓ removed D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\verification\\.runtime\\product-codex-294856b1-c96e-4f05-ac0c-93b9b640dba5\\plugin\n",
+    "stderr": ""
+  },
+  "finishedAt": "2026-12-06T00:58:32.868+08:00"
+}

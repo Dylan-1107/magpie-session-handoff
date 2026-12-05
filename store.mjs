@@ -18,6 +18,7 @@ import { homedir, hostname } from "node:os";
 import { basename, dirname, isAbsolute, join, resolve, sep } from "node:path";
 
 import { bareModel, LEVELS, rank, DEFAULTS, resolveOptions, assess } from "./pressure.mjs";
+import { readSessions } from "./state.mjs";
 
 export const DEFAULT_HANDOFF_DIR = ".magpie/handoffs";
 
@@ -110,8 +111,7 @@ export function readJSON(path, fallback) {
 }
 
 export function readState(options = {}) {
-  const rows = readJSON(statePathOf(options), []);
-  return Array.isArray(rows) ? rows.filter((r) => r && typeof r.key === "string") : [];
+  return readSessions(options);
 }
 
 export function readEvents(options = {}, limit = 5000) {
@@ -336,7 +336,7 @@ export function sessionViews({ rows, options, events = [], samples = [], catalog
           : 0;
     const level = assess(row, o).level;
     const evs = eventByKey.get(row.key) ?? [];
-    const injects = evs.filter((e) => e.kind === "compact" || e.kind === "handoff");
+    const injects = evs.filter((e) => ["compact", "native-compact", "handoff"].includes(e.kind));
     const todayInjects = injects.filter((e) => Number(e.ts) >= today).length;
     const keySamples = sampleByKey.get(row.key) ?? [];
     if (keySamples.length === 0 && Array.isArray(row.samples)) {
@@ -349,7 +349,10 @@ export function sessionViews({ rows, options, events = [], samples = [], catalog
     const updatedAt = Number(row.updatedAt || row.lastSeenAt || lastEvent || row.createdAt || 0);
     const status = row.status === "handedoff" ? "handedoff" : "active";
     const title = String(row.title || "").trim() || "未命名会话";
-    const score = rank(level) * 1e12 + Number(row.replies || 0) * 1e5;
+    const outputItemThreshold = o.outputItemThreshold ?? o.replyThreshold;
+    const pressure = Math.max(Number(row.replies || 0) / o.replyThreshold,
+      outputItemThreshold > 0 ? Number(row.outputs || 0) / outputItemThreshold : 0);
+    const score = rank(level) * 1e12 + pressure * 1e7;
     return {
       key: row.key,
       base: row.base || "",
@@ -367,6 +370,15 @@ export function sessionViews({ rows, options, events = [], samples = [], catalog
       steps: Number(row.steps || 0),
       replies: Number(row.replies || 0),
       rawReplies: Number(row.rawReplies || 0),
+      outputs: Number(row.outputs || 0),
+      rawOutputs: Number(row.rawOutputs || 0),
+      outputItemThreshold,
+      strategy: row.strategy === "native" ? "native" : "gateway",
+      strategyVerdict: row.strategyVerdict || "未查明",
+      nativeDisabled: row.nativeDisabled === true,
+      nativePending: row.nativePending === true,
+      signalAttempts: Number(row.signalAttempts || 0),
+      nativeSignalAt: Number(row.nativeSignalAt || 0),
       compactions: Number(row.compactions || 0),
       neverHandoff: row.neverHandoff === true,
       handoffPath: row.handoffPath || "",
@@ -426,7 +438,7 @@ export function overviewView({ sessions, events = [], docs = [], options, machin
     clients.set(name, (clients.get(name) ?? 0) + 1);
   }
   const todayReminders = events.filter(
-    (e) => Number(e.ts) >= today && (e.kind === "compact" || e.kind === "handoff"),
+    (e) => Number(e.ts) >= today && ["compact", "native-compact", "handoff"].includes(e.kind),
   ).length;
   const todayHandoffs = docs.filter((d) => Number(d.mtime) >= today).length;
   const top = sortSessions(active).slice(0, 6);
@@ -475,6 +487,7 @@ export function sessionDetail({ session, events = [], samples = [], docs = [] })
       turns: Number(s.turns ?? 0),
       ratio: Number(s.ratio ?? 0),
       replies: Number(s.replies ?? 0),
+      outputs: Number(s.outputs ?? 0),
       level: s.level || "low",
     }))
     .filter((s) => s.ts > 0)
@@ -614,6 +627,11 @@ export function buildLocalSummary({ sessions, docs, events, options, machine }) 
     ratio: Math.round(s.ratio * 1000) / 1000,
     steps: s.steps,
     replies: s.replies,
+    outputs: s.outputs,
+    outputItemThreshold: s.outputItemThreshold,
+    strategy: s.strategy,
+    nativeDisabled: s.nativeDisabled,
+    nativePending: s.nativePending,
     compactions: s.compactions,
     folder: basename(s.cwd || ""),
     updatedAt: s.updatedAt,
@@ -628,7 +646,7 @@ export function buildLocalSummary({ sessions, docs, events, options, machine }) 
     totalSessions: sessions.length,
     levels,
     todayReminders: events.filter(
-      (e) => Number(e.ts) >= today && (e.kind === "compact" || e.kind === "handoff"),
+      (e) => Number(e.ts) >= today && ["compact", "native-compact", "handoff"].includes(e.kind),
     ).length,
     todayHandoffs: docs.filter((d) => Number(d.mtime) >= today).length,
     top,

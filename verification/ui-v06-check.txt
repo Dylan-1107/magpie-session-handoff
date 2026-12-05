@@ -1,0 +1,6 @@
+2026-12-06 00:50:09 +08:00
+PASS node --check page/ui.js
+PASS node --check store.mjs
+PASS 页面配置：副阈值跟随/关闭/独立、全局策略、客户端策略往返保留
+PASS 页面数据：输出项压力排序、策略与信号状态、原生事件统计、双曲线数据、汇总隐私边界
+ui data regression passed (2 groups)

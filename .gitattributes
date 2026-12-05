@@ -4,3 +4,7 @@ verification/live-compact-*/** -text
 verification/*-v05.txt -text
 verification/ui-click-handoff.* -text
 verification/screenshots/*.png binary
+verification/test-v06.txt -text
+verification/*v06*.txt -text
+verification/ui-click-handoff-v06.* -text
+verification/preflight-v06/** -text

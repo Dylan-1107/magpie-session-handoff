@@ -1,0 +1,2 @@
+{"ts":1796489892797,"at":"2026-12-06T00:58:12.797+08:00","key":"t:01a24723-ef16-73c3-b636-da43b1aac6ec","level":"recommended","replies":2,"outputs":4,"compactions":0,"kind":"native-signal","attempt":1,"duringResponse":false}
+{"ts":1796489905296,"at":"2026-12-06T00:58:25.296+08:00","key":"t:01a24723-ef16-73c3-b636-da43b1aac6ec","level":"recommended","replies":0,"outputs":0,"compactions":1,"kind":"native-compact","before":2,"after":0}

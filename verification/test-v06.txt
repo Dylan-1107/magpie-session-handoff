@@ -1,0 +1,53 @@
+
+> magpie-session-handoff@0.6.0 test
+> node test.mjs && node verification/test-native-v06.mjs && node verification/test-state-v06.mjs
+
+PASS 01 chat 历史回复计数，含工具循环
+PASS 02 responses 历史回复计数，含工具循环
+PASS 03 anthropic 历史回复计数，含工具循环
+PASS 04 Responses 文本块、并行工具调用、reasoning 与工具输出不重复计数
+PASS 05 84 不动作、85 压缩；steps/turns/context 永不触发
+PASS 06 同一历史失败重试持久累计；onResponse 不重复增加回复尝试
+PASS 07 chat 85 条触发真实 hook 压缩，保留近期工具配对及系统要求
+PASS 08 responses 85 条触发真实 hook 压缩，保留近期工具配对及系统要求
+PASS 09 anthropic 85 条触发真实 hook 压缩，保留近期工具配对及系统要求
+PASS 10 同会话并发请求只压缩一次
+PASS 11 累计压缩三次后再次达到 85，自动六节交接落盘
+PASS 12 压缩调用重试两次失败后立即交接，无需会话模型写文档
+PASS 13 一次摘要失败后重试成功，压缩次数只加一
+PASS 14 空摘要重试失败会交接；宿主取消不提交压缩结果
+PASS 15 重启进程后摘要投影、压缩次数和永不交接开关仍生效
+PASS 16 永不交接：超过三次仍压缩，失败也不自动交接，手动仍可交接
+PASS 17 关闭自动压缩只停压缩，不新增交接触发条件；次数上限仍有效
+PASS 18 子线程按自身历史独立计数和压缩次数
+PASS 19 客户端自行压缩或编辑历史后不误套旧摘要
+PASS 20 只监测指定四个模型，缺失 cwd 不谎报已交接
+PASS 21 立即交接 HTTP 后端入口真实生成文件；永不交接入口有效
+PASS 22 UI 与落盘事件只由回复数分档，压缩前后与北京时间可追溯
+all tests passed (22 checks)
+证据目录：D:\muse\Orca\magpie-session-handoff\handoff-v06\verification\.runtime\test-ocvzQN
+PASS 01 四家按客户端与协议选择：Codex/ZCode原生，Claude/DSH兜底
+PASS 02 副阈值独立、默认跟随、0关闭；输出项不等于回复数
+PASS 03 完成响应跨主阈值只改total_tokens，正文与计费用量不变
+PASS 04 Anthropic仅成功最终message_delta的input_tokens可发信号
+PASS 05 错误、不完整响应和失败采样不打信号、不消耗信号重试
+PASS 06 持久计数与本次历史取大，失败重试继续占尝试
+PASS 07 原生压缩请求不计数、不发信号、不覆盖普通快照
+PASS 08 原生新窗口重算一次，重复提交与迟到回调不重复压缩
+PASS 09 摘要前缀切窗口，不把摘要前旧回复重复计入
+PASS 10 两次有效信号仍无新窗口，第三次转网关摘要
+PASS 11 等待超时转网关；上限后不在完成响应偷发信号
+PASS 12 网关副触发会真正压低输出项；不可安全压回时自动交接
+PASS 13 同请求回调幂等，同窗口旧回调不覆盖最新请求快照
+PASS 14 计数文件只有版本与数字，文件名SHA256，根文件不夹历史
+PASS 15 历史输出项对账不会回退；交接落盘失败仍持久计入尝试
+PASS 16 稳定原生窗口内仅修订前缀，不清空持久尝试或伪造压缩完成
+native v0.6 tests passed (16 groups)
+PASS 默认计数与64位哈希文件名，counter只有版本和数字
+PASS 旧数组可读，迁移补缺不覆盖新计数/资料，旧16位快照原字节复制
+PASS 四个真实子进程并发修改同会话，80次尝试无丢失
+PASS 死PID陈旧锁和回收者遗留守卫锁均可回收，竞争后计数正确
+PASS 活PID的旧锁不能按时间抢占，释放后等待者才进入
+PASS 异常释放自己的锁；token被替换时绝不删除别人的锁
+PASS 四进程并发日志无丢失，旧日志裁剪，超长条目有界
+全部通过 7 项；真实模型调用 0 次；结束 2026-12-06T00:57:47.377+08:00

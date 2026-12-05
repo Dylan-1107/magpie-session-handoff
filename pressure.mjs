@@ -1,4 +1,4 @@
-// v0.5：触发只读本次请求的 assistant 历史条数；其他指标只展示。
+// v0.6：主计数对账尝试与历史，输出项另设独立阈值。
 export const LEVELS = ["low", "watch", "recommended", "urgent"];
 export const rank = (level) => LEVELS.indexOf(level);
 export const WATCHED_MODELS = ["gpt-6.1-sol", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.1-astra"];
@@ -7,6 +7,9 @@ export const DEFAULTS = {
   replyThreshold: 85, autoCompact: true, maxCompactions: 3, keepRecent: 6,
   compactModel: "auto/deepseek-v4.1-flash-1017", compactAttempts: 2,
   compactTimeoutMs: 12000, gatewayTimeoutMs: 30000,
+  outputItemThreshold: null, compressionStrategy: "native-first",
+  clientStrategies: { codex: "auto", claude: "auto", zcode: "auto", dsh: "auto" },
+  nativeSignalAttempts: 2, nativeSignalTimeoutMs: 120000,
   modelWindows: Object.fromEntries(WATCHED_MODELS.map((model) => [model, 1050000])),
   handoffDir: ".magpie/handoffs", language: "zh", statePath: "", debugLog: "",
 };
@@ -20,6 +23,11 @@ export function resolveOptions(raw = {}) {
   o.replyThreshold = integer(raw.replyThreshold, 85, 2, 99);
   o.maxCompactions = integer(raw.maxCompactions, 3, 1, 100);
   o.keepRecent = integer(raw.keepRecent, 6, 1, o.replyThreshold - 1);
+  o.outputItemThreshold = raw.outputItemThreshold == null || raw.outputItemThreshold === "" ? null : integer(raw.outputItemThreshold, o.replyThreshold, 0, 100000);
+  o.compressionStrategy = raw.compressionStrategy === "gateway" ? "gateway" : "native-first";
+  o.clientStrategies = Object.fromEntries(Object.keys(DEFAULTS.clientStrategies).map((id) => [id, raw.clientStrategies?.[id] === "gateway" ? "gateway" : "auto"]));
+  o.nativeSignalAttempts = integer(raw.nativeSignalAttempts, 2, 1, 3);
+  o.nativeSignalTimeoutMs = integer(raw.nativeSignalTimeoutMs, 120000, 1000, 3600000);
   // 两次尝试最多 24 秒，为 30 秒宿主预算留下落盘与交接余量。
   o.compactAttempts = 2;
   o.compactTimeoutMs = integer(raw.compactTimeoutMs, 12000, 50, 12000);
@@ -44,7 +52,9 @@ export function modelWatched(model, o) {
 }
 
 export function decideAction(state, o) {
-  if (state.status === "handedoff" || Number(state.replies ?? 0) < o.replyThreshold) return "none";
+  const outputLimit = o.outputItemThreshold ?? o.replyThreshold;
+  const reached = Number(state.replies ?? 0) >= o.replyThreshold || outputLimit > 0 && Number(state.outputs ?? 0) >= outputLimit;
+  if (state.status === "handedoff" || !reached) return "none";
   if (Number(state.compactions ?? 0) >= o.maxCompactions && !state.neverHandoff) return "handoff";
   return o.autoCompact ? "compact" : "none";
 }

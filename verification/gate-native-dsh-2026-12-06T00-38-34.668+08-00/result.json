@@ -1,0 +1,46 @@
+{
+  "startedAt": "2026-12-06T00:38:34.678+08:00",
+  "client": "DSH 0.2.2-rc.5",
+  "verdict": "未查明",
+  "settings": "保留默认 compaction-basic，真实模型 contextWindow=1050000",
+  "first": {
+    "exit": 1,
+    "stdoutSha256": "9c9c42fb610badaebd621c278cda3eb10125b109b5bf1b0c7ce59aed4dfca4be",
+    "stderrSha256": "e8a99a23ec29d321da110f8b4db7321ff5538c753d6e9dd2a0705eec6db04836",
+    "stdout": "{\"type\":\"session\",\"sessionId\":\"session-61fdf9bf-187b-40d8-8b64-7b0ec4874d89\",\"cwd\":\"D:\\\\muse\\\\Orca\\\\magpie-session-handoff\\\\handoff-v06\\\\verification\\\\.runtime\\\\dsh-90ce00d3-8097-42da-a33f-610a97944b5c\"}\n{\"type\":\"status\",\"phase\":\"turn_start\",\"turn\":1}\n{\"type\":\"status\",\"phase\":\"step_start\",\"turn\":1,\"step\":1}\n{\"type\":\"status\",\"phase\":\"step_end\",\"turn\":1,\"step\":1,\"usage\":{\"inputTokens\":1000000000,\"outputTokens\":50,\"totalTokens\":1000000050}}\n{\"type\":\"status\",\"phase\":\"turn_end\",\"turn\":1,\"reason\":{\"kind\":\"error\",\"error\":{\"message\":\"pi-ai detected context overflow for model \\\"xingchiapi/gpt-6.1-sol\\\"\",\"code\":\"CONTEXT_WINDOW_EXCEEDED\"}}}\n{\"type\":\"final\",\"sessionId\":\"session-61fdf9bf-187b-40d8-8b64-7b0ec4874d89\",\"reason\":{\"kind\":\"error\",\"error\":{\"message\":\"pi-ai detected context overflow for model \\\"xingchiapi/gpt-6.1-sol\\\"\",\"code\":\"CONTEXT_WINDOW_EXCEEDED\"}},\"text\":\"\"}\n",
+    "stderr": "dsh: CONTEXT_WINDOW_EXCEEDED: pi-ai detected context overflow for model \"xingchiapi/gpt-6.1-sol\"\n"
+  },
+  "session": "session-61fdf9bf-187b-40d8-8b64-7b0ec4874d89",
+  "finishedAt": "2026-12-06T00:39:07.821+08:00",
+  "captures": [
+    {
+      "sequence": 1,
+      "at": "2026-12-06T00:38:37.908+08:00",
+      "path": "/v1/chat/completions",
+      "protocol": "chat",
+      "requestSha256": "2e7bac46bcf4c572f63616058a4fa3b6c2357a990bc1bb0fe65f3784dfd9d512",
+      "headers": {
+        "user-agent": "deepseek-harness/0.2.2-rc.5 (+https://github.com/deepseek-ai/deepseek-harness) dsh-profile/headless"
+      },
+      "status": 200,
+      "signalChanges": 1,
+      "upstreamResponseSha256": "a09ea329b8a108dd27689ea1ac209bf20467cfbb45299b96f440353235052486",
+      "downstreamResponseSha256": "7feff75b5db76de31a9ffe5cda5c130b5400f148d2dea9be60f53253bfcaf272",
+      "finishedAt": "2026-12-06T00:38:51.576+08:00"
+    },
+    {
+      "sequence": 2,
+      "at": "2026-12-06T00:38:51.606+08:00",
+      "path": "/v1/chat/completions",
+      "protocol": "chat",
+      "requestSha256": "254bf6b58667f313294275d66a3325c130f24df87505a6bc9a9a928aa130b14c",
+      "headers": {
+        "user-agent": "deepseek-harness/0.2.2-rc.5 (+https://github.com/deepseek-ai/deepseek-harness) dsh-profile/headless"
+      },
+      "status": 200,
+      "upstreamResponseSha256": "ceccf8925dd4acb65deb388a8c6f03fd6aac9bfa7554d458e118b13e3c1e761f",
+      "downstreamResponseSha256": "ceccf8925dd4acb65deb388a8c6f03fd6aac9bfa7554d458e118b13e3c1e761f",
+      "finishedAt": "2026-12-06T00:39:07.681+08:00"
+    }
+  ]
+}

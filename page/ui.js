@@ -22,7 +22,7 @@
       todayHandoffs: "今日交接",
       totalSessions: "会话总数",
       pressureTop: "压力最高",
-      pressureTopSub: "按 assistant 回复数排序",
+      pressureTopSub: "按回复和输出项距阈值的压力排序",
       viewAll: "查看全部",
       recentHandoff: "最近一次交接",
       recentHandoffSub: "最新落盘的交接文档",
@@ -30,8 +30,8 @@
       noRecent: "插件生成交接文档后，这里显示最新一份。",
       noSessions: "暂无活跃会话",
       flowCap: "客户端 → 本机 Magpie → 回复状态",
-      noteTitle: "85 条回复时自动压缩，压不回再交接",
-      noteBody: "只数每次请求历史里的 assistant 回复。默认到 85 条自动压缩；重试仍失败，或累计压缩 3 次后再次达到阈值，由插件落盘交接。请求数、用户轮数和上下文只展示。",
+      noteTitle: "默认 85 条触发，优先让客户端原生压缩",
+      noteBody: "回复与输出项任一达到阈值即触发。已验证的客户端优先原生压缩，其余用网关摘要；失败、信号打不动或压缩次数用尽时自动兜底或交接。失败与重试也计入尝试。",
       searchSessions: "搜索标题、客户端、模型或目录",
       all: "全部",
       active: "监测中",
@@ -51,6 +51,25 @@
       resume: "恢复监测",
       forceTag: "永不交接",
       replies: "模型回复",
+      outputs: "输出项",
+      outputItemThreshold: "输出项副阈值",
+      outputFollow: "跟随回复阈值",
+      outputCustom: "独立阈值",
+      outputOff: "关闭副触发",
+      compressionStrategy: "压缩策略",
+      nativeFirst: "原生优先",
+      gatewayOnly: "始终用网关摘要",
+      clientAuto: "自动选择",
+      clientGateway: "使用网关摘要",
+      strategyHint: "自动选择：Codex Responses、ZCode CLI Anthropic 已实测信号可用；DSH、Claude Code 未查明，自动使用网关摘要。ZCode 桌面版未覆盖。",
+      outputHint: "推理项、文本消息和工具调用逐项计数，任一阈值到点即可提前压缩。",
+      nativeStrategy: "客户端原生压缩",
+      gatewayStrategy: "网关摘要",
+      nativePending: "等待客户端原生压缩",
+      nativeFallback: "信号未生效，已回退网关摘要",
+      nativeSignals: "原生信号次数",
+      recentError: "最近错误",
+      autoCompactHint: "关闭后停止自动压缩；立即交接和已达次数上限的交接仍可用。",
       compactions: "累计压缩",
       autoCompact: "自动压缩",
       replyThreshold: "回复阈值",
@@ -58,7 +77,7 @@
       compactModel: "摘要模型",
       allowHandoff: "允许自动交接",
       detailPressure: "压力曲线",
-      detailPressureSub: "只展示 assistant 回复数，虚线为压缩阈值",
+      detailPressureSub: "回复与输出项各按自己的阈值显示，虚线为触发位置",
       noCurve: "还没有采样点；下一次请求后会开始画曲线。",
       facts: "会话信息",
       client: "客户端",
@@ -102,7 +121,7 @@
       modelsN: "{n} 个模型",
       providerAll: "整家供应商",
       settingsThresholds: "压缩与交接",
-      settingsThresholdsSub: "达到回复阈值后自动压缩；压缩失败或次数用尽才自动交接。",
+      settingsThresholdsSub: "回复或输出项到点即压缩；保留重试、压缩次数上限和自动交接。",
       watch: "留意",
       soft: "待压缩",
       urgent: "立即交接",
@@ -138,7 +157,7 @@
       saving: "保存中…",
       unsaved: "改动尚未保存",
       saveFailed: "保存失败",
-      invalidThreshold: "回复阈值需为 2–99 的整数，压缩上限为 1–100，摘要模型不能为空。",
+      invalidThreshold: "回复阈值需为 2–99 的整数；独立输出项阈值为 1–100000；压缩上限为 1–100，摘要模型不能为空。",
       toastForce: "交接文档已落盘",
       toastMute: "已开启永不交接，自动压缩照常",
       toastHandled: "已交接",
@@ -191,7 +210,7 @@
       todayHandoffs: "Handoffs today",
       totalSessions: "All sessions",
       pressureTop: "Highest pressure",
-      pressureTopSub: "By assistant replies in the presented history",
+      pressureTopSub: "By reply and output-item pressure against their thresholds",
       viewAll: "View all",
       recentHandoff: "Latest handoff",
       recentHandoffSub: "The newest document on this computer",
@@ -199,8 +218,8 @@
       noRecent: "The newest document appears here after the plugin writes a handoff.",
       noSessions: "No active sessions",
       flowCap: "Clients → this Magpie → pressure",
-      noteTitle: "Compact at 85 replies; hand off when compaction cannot continue",
-      noteBody: "Only assistant replies in the presented history trigger actions. At 85 replies, compact automatically. After failed retries or the compaction limit, the plugin writes a handoff document.",
+      noteTitle: "Trigger at 85 by default; prefer native client compaction",
+      noteBody: "Either replies or output items can trigger compaction. Verified clients compact natively; other clients use gateway summaries. Failed requests and retries also count toward attempts.",
       searchSessions: "Search title, client, model or folder",
       all: "All",
       active: "Watching",
@@ -220,6 +239,25 @@
       resume: "Resume watching",
       forceTag: "Never hand off",
       replies: "Assistant replies",
+      outputs: "Output items",
+      outputItemThreshold: "Output-item threshold",
+      outputFollow: "Follow reply threshold",
+      outputCustom: "Independent threshold",
+      outputOff: "Disable output trigger",
+      compressionStrategy: "Compaction strategy",
+      nativeFirst: "Prefer native compaction",
+      gatewayOnly: "Always use gateway summaries",
+      clientAuto: "Choose automatically",
+      clientGateway: "Use gateway summaries",
+      strategyHint: "Automatic: usage signals were verified for Codex Responses and ZCode CLI Anthropic. DSH and Claude Code remain undetermined and use gateway summaries. ZCode desktop was not tested.",
+      outputHint: "Reasoning, messages and tool calls count separately; either threshold can trigger compaction.",
+      nativeStrategy: "Native client compaction",
+      gatewayStrategy: "Gateway summary",
+      nativePending: "Waiting for native client compaction",
+      nativeFallback: "Signal did not take effect; using gateway summaries",
+      nativeSignals: "Native signals sent",
+      recentError: "Latest error",
+      autoCompactHint: "Off stops automatic compaction. Immediate handoff and handoff at the compaction limit remain available.",
       compactions: "Compactions",
       autoCompact: "Auto compact",
       replyThreshold: "Reply threshold",
@@ -227,7 +265,7 @@
       compactModel: "Summary model",
       allowHandoff: "Allow auto handoff",
       detailPressure: "Pressure curve",
-      detailPressureSub: "Assistant replies only; the dashed line is the compaction threshold",
+      detailPressureSub: "Replies and output items use their own thresholds; the dashed line marks the trigger",
       noCurve: "No samples yet. The curve starts after the next request.",
       facts: "Session",
       client: "Client",
@@ -271,7 +309,7 @@
       modelsN: "{n} models",
       providerAll: "Whole provider",
       settingsThresholds: "Compaction and handoff",
-      settingsThresholdsSub: "Compact at the reply threshold. Hand off after failed retries or the compaction limit.",
+      settingsThresholdsSub: "Compact at either threshold. Retain retries, the compaction limit and automatic handoff.",
       watch: "Watch",
       soft: "Handoff soon",
       urgent: "Handoff now",
@@ -307,7 +345,7 @@
       saving: "Saving…",
       unsaved: "Unsaved changes",
       saveFailed: "Save failed",
-      invalidThreshold: "Thresholds must increase: Watch < Handoff soon < Handoff now",
+      invalidThreshold: "Reply threshold must be an integer from 2–99; independent output threshold 1–100000; compaction limit 1–100; summary model is required.",
       toastForce: "The next eligible request will carry an urgent reminder",
       toastMute: "Automatic handoff disabled; compaction continues",
       toastHandled: "Handled: no more counting or reminders",
@@ -639,6 +677,8 @@
   }
   const levelName = (lv) => t("level" + lv.charAt(0).toUpperCase() + lv.slice(1));
   const statusName = (s) => (s === "handedoff" ? t("handled") : t("active"));
+  const strategyName = (s) => s.nativeDisabled ? t("nativeFallback") : s.nativePending ? t("nativePending") : t(s.strategy === "native" ? "nativeStrategy" : "gatewayStrategy");
+  const outputCount = (s) => `${fmtN(s.outputs)} / ${s.outputItemThreshold === 0 ? t("outputOff") : s.outputItemThreshold ?? s.replyThreshold}`;
 
   function addClock(ts) {
     return new Date(Number(ts)).toLocaleTimeString(S.lang === "zh" ? "zh-CN" : "en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -744,7 +784,7 @@
       sub.append(
         document.createTextNode(s.client),
         document.createTextNode(" · " + (s.modelName || s.model || "—")),
-        document.createTextNode(" · " + fmtN(s.steps) + " " + t("steps")),
+        document.createTextNode(` · ${fmtN(s.replies)} ${t("replies")} · ${fmtN(s.outputs)} ${t("outputs")}`),
       );
       who.append(sub);
       const pill = el("span", "lvpill " + s.level, levelName(s.level));
@@ -1006,14 +1046,17 @@
     sub.append(document.createTextNode(s.client));
     sub.append(el("span", "sep", "·"), document.createTextNode(s.modelName || s.model || t("unknown")));
     if (s.cwdShort) sub.append(el("span", "sep", "·"), document.createTextNode(s.cwdShort));
-    sub.append(el("span", "sep", "·"), document.createTextNode(`${fmtN(s.replies)} ${t("replies")} · ${fmtN(s.compactions)} ${t("compactions")} · ${fmtN(s.steps)} ${t("steps")}（只读）`));
+    sub.append(el("span", "sep", "·"), document.createTextNode(`${fmtN(s.compactions)} ${t("compactions")} · ${fmtN(s.steps)} ${t("steps")}`));
     who.append(sub);
+    const strategy = el("div", "sub strategy", strategyName(s));
+    strategy.title = s.lastError ? `${strategyName(s)} · ${s.lastError}` : strategyName(s);
+    who.append(strategy);
     const mctx = el("span", "mctx");
     const mbar = el("span", "mbar");
     const mfill = el("i", s.level);
     mfill.style.width = `${Math.max(2, Math.min(100, s.replies / s.replyThreshold * 100))}%`;
     mbar.append(mfill);
-    mctx.append(mbar, el("b", null, `${fmtN(s.replies)}/${s.replyThreshold}`));
+    mctx.append(mbar, el("b", null, `${t("replies")} ${fmtN(s.replies)}/${s.replyThreshold} · ${t("outputs")} ${outputCount(s)}`));
     who.append(mctx);
     const ctx = el("div", "ctx");
     const bar = el("div", "ctxbar");
@@ -1022,7 +1065,9 @@
     bar.append(fill);
     const ctxnum = el("div", "ctxnum");
     ctxnum.append(el("span", null, t("replies")), el("b", null, `${fmtN(s.replies)}/${s.replyThreshold}`));
-    ctx.append(bar, ctxnum);
+    const outputnum = el("div", "ctxnum");
+    outputnum.append(el("span", null, t("outputs")), el("b", null, outputCount(s)));
+    ctx.append(bar, ctxnum, outputnum);
     const pill = el("span", "lvpill " + s.level, s.status === "handedoff" ? t("handled") : levelName(s.level));
     const when = el("div", "when", relTime(s.updatedAt));
     const actions = el("div", "actions");
@@ -1096,7 +1141,7 @@
     ch.append(el("h3", null, t("detailPressure")), el("span", null, t("detailPressureSub")));
     chartCard.append(ch);
     chartCard.append(pressureChart(d));
-    chartCard.append(chartLegend());
+    chartCard.append(chartLegend(d.session));
     left.append(chartCard);
 
     const ev = el("div", "detail-section");
@@ -1151,8 +1196,11 @@
     fact(t("window"), s.window ? fmtCompact(s.window) + " tokens" : "—");
     fact(t("tokens"), s.lastInputTokens ? `${fmtCompact(s.lastInputTokens)} (${fmtPct(s.ratio)})` : "—");
     fact(t("replies"), `${s.replies} / ${s.replyThreshold}`);
+    fact(t("outputs"), outputCount(s));
+    fact(t("compressionStrategy"), strategyName(s));
+    fact(t("nativeSignals"), fmtN(s.signalAttempts));
     fact(t("compactions"), fmtN(s.compactions));
-    if (s.lastError) fact("最近错误", s.lastError);
+    if (s.lastError) fact(t("recentError"), s.lastError);
     fact(t("turn"), fmtN(s.turns));
     fact(t("steps"), fmtN(s.steps));
     fact(t("reminders"), fmtN(s.reminders));
@@ -1172,6 +1220,9 @@
       allow: "允许交接",
       error: "处理失败",
       "history-reset": "客户端历史已变更",
+      "native-signal": "已发送原生压缩信号",
+      "native-compact": "原生压缩已完成",
+      "native-fallback": "已回退网关摘要",
       force: t("kindForce"),
       mute: t("kindMute"),
       handled: t("kindHandled"),
@@ -1191,7 +1242,7 @@
     return box;
   }
 
-  function chartLegend() {
+  function chartLegend(session) {
     const box = el("div", "chart-legend");
     const item = (color, label) => {
       const s = el("span");
@@ -1201,6 +1252,7 @@
       return s;
     };
     box.append(item("var(--accent)", t("replies")));
+    if (currentThresholds(session).outputItemThreshold > 0) box.append(item("var(--c1)", t("outputs")));
     return box;
   }
 
@@ -1239,6 +1291,7 @@
       const span = Math.max(1, t1 - t0);
       const x = (ts) => pad.l + innerW * ((ts - t0) / span);
       const series = [{ key: "replies", cls: "ctx", denom: thresholds.replyThreshold, area: true }];
+      if (thresholds.outputItemThreshold > 0) series.push({ key: "outputs", cls: "steps", denom: thresholds.outputItemThreshold });
       const points = {};
       for (const s of samples) {
         for (const ser of series) {
@@ -1296,6 +1349,7 @@
       geom.hdot.style.opacity = "1";
       tip.hidden = false;
       tip.textContent = `${addClock(best.ts)} · ${fmtN(best.replies)} ${t("replies")}`;
+      if (thresholds.outputItemThreshold > 0) tip.textContent += ` · ${fmtN(best.outputs)} ${t("outputs")}`;
       const left = (bx / geom.W) * rect.width;
       tip.style.left = Math.max(4, Math.min(rect.width - 150, left + 8)) + "px";
       tip.style.top = "4px";
@@ -1315,7 +1369,8 @@
 
   function currentThresholds(session) {
     const o = S.options || {};
-    return { replyThreshold: Number(o.replyThreshold || session?.replyThreshold || 85) };
+    const replyThreshold = Number(o.replyThreshold || session?.replyThreshold || 85);
+    return { replyThreshold, outputItemThreshold: Number(o.outputItemThreshold ?? session?.outputItemThreshold ?? replyThreshold) };
   }
 
   async function act(key, action) {
@@ -1424,7 +1479,7 @@
       top.append(el("div", "top-title", first.title || t("noSessions")));
       const sub = el("div", "top-sub");
       sub.append(el("span", "lvpill " + (first.level || "low"), levelName(first.level || "low")));
-      sub.append(el("span", null, `${first.client || ""} · ${first.model || ""} · ${fmtN(first.steps)} ${t("steps")}`));
+      sub.append(el("span", null, `${first.client || ""} · ${first.model || ""} · ${fmtN(first.replies)} ${t("replies")}` + (Number.isFinite(first.outputs) ? ` · ${fmtN(first.outputs)} ${t("outputs")}` : "")));
       top.append(sub);
       card.append(top);
     }
@@ -1869,13 +1924,13 @@
     renderProviders();
   }
 
-  // 单一回复阈值；请求、轮数、上下文不进入设置或动作判断。
+  // 回复和输出项独立触发，原生策略只启用已实测通过的组合。
   function renderThresholds() {
     const box = $("#thresholdTable"), d = S.settings.draft;
     if (!box || !d) return;
     box.replaceChildren();
     for (const [key, type, min, max] of [["replyThreshold", "number", 2, 99], ["maxCompactions", "number", 1, 100], ["compactModel", "text"]]) {
-      const row = el("label", "form-row");
+      const row = el("label", "form-row" + (key === "compactModel" ? " wide" : ""));
       const field = document.createElement("input");
       field.type = type;
       field.id = key;
@@ -1885,9 +1940,51 @@
       row.append(el("span", null, t(key)), field);
       box.append(row);
     }
+    const selectRow = (key, label, value, choices, change, wide = false) => {
+      const row = el("label", "form-row" + (wide ? " wide" : ""));
+      const field = el("select", "select");
+      field.id = key;
+      for (const [v, text] of choices) {
+        const option = el("option", null, text);
+        option.value = v;
+        field.append(option);
+      }
+      field.value = value;
+      field.addEventListener("change", () => { change(field.value); markDirty(); validateThresholds(); });
+      row.append(el("span", null, label), field);
+      box.append(row);
+      return field;
+    };
+    selectRow("compressionStrategy", t("compressionStrategy"), d.compressionStrategy || "native-first",
+      [["native-first", t("nativeFirst")], ["gateway", t("gatewayOnly")]],
+      (value) => { d.compressionStrategy = value; }, true);
+    const outputMode = d.outputItemThreshold == null ? "follow" : Number(d.outputItemThreshold) === 0 ? "off" : "custom";
+    selectRow("outputItemMode", t("outputItemThreshold"), outputMode,
+      [["follow", t("outputFollow")], ["custom", t("outputCustom")], ["off", t("outputOff")]],
+      (value) => {
+        d.outputItemThreshold = value === "follow" ? null : value === "off" ? 0 : Number(d.replyThreshold || 85);
+        renderThresholds();
+      });
+    const outputRow = el("label", "form-row");
+    const output = el("input");
+    output.id = "outputItemThreshold";
+    output.type = "number";
+    output.min = "1"; output.max = "100000"; output.step = "1";
+    output.value = outputMode === "custom" ? d.outputItemThreshold : d.replyThreshold;
+    output.disabled = outputMode !== "custom";
+    output.addEventListener("input", () => { d.outputItemThreshold = Number(output.value); markDirty(); validateThresholds(); });
+    outputRow.append(el("span", null, t("outputCustom")), output);
+    box.append(outputRow, el("p", "form-help wide", t("outputHint")));
+    d.clientStrategies = { ...(d.clientStrategies || {}) };
+    for (const [key, label] of [["codex", "Codex"], ["zcode", "ZCode CLI"], ["dsh", "DSH"], ["claude", "Claude Code"]]) {
+      selectRow(`clientStrategy-${key}`, label, d.clientStrategies[key] || "auto",
+        [["auto", t("clientAuto")], ["gateway", t("clientGateway")]],
+        (value) => { d.clientStrategies[key] = value; });
+    }
+    box.append(el("p", "form-help wide", t("strategyHint")));
     const row = el("div", "pref-row");
     const label = el("div", "who");
-    label.append(el("b", null, t("autoCompact")), el("span", null, "关闭后停止自动压缩；立即交接和已达次数上限的交接仍可用。"));
+    label.append(el("b", null, t("autoCompact")), el("span", null, t("autoCompactHint")));
     const toggle = btn("lib-switch" + (d.autoCompact ? " on" : ""), "", t("autoCompact"));
     toggle.id = "autoCompactSwitch";
     toggle.setAttribute("role", "switch");
@@ -1899,7 +1996,12 @@
     validateThresholds();
   }
   function thresholdsValid(d) {
+    const output = $("#outputItemThreshold");
     return Number.isInteger(Number(d.replyThreshold)) && d.replyThreshold >= 2 && d.replyThreshold <= 99 &&
+      (d.outputItemThreshold == null || Number.isInteger(Number(d.outputItemThreshold)) && d.outputItemThreshold >= 0 && d.outputItemThreshold <= 100000) &&
+      (!output || output.disabled || output.checkValidity()) &&
+      ["native-first", "gateway"].includes(d.compressionStrategy || "native-first") &&
+      Object.values(d.clientStrategies || {}).every((v) => ["auto", "gateway"].includes(v)) &&
       Number.isInteger(Number(d.maxCompactions)) && d.maxCompactions >= 1 && d.maxCompactions <= 100 && Boolean(d.compactModel?.trim());
   }
   function validateThresholds() {
@@ -1978,6 +2080,9 @@
         enabled: Boolean(d.enabled),
         models,
         replyThreshold: Number(d.replyThreshold),
+        outputItemThreshold: d.outputItemThreshold == null ? null : Number(d.outputItemThreshold),
+        compressionStrategy: d.compressionStrategy || "native-first",
+        clientStrategies: { ...(d.clientStrategies || {}) },
         autoCompact: Boolean(d.autoCompact),
         maxCompactions: Number(d.maxCompactions),
         compactModel: d.compactModel.trim(),

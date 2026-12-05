@@ -1,0 +1,97 @@
+{
+  "startedAt": "2026-12-05T21:02:12.457+08:00",
+  "modelRequestsSent": 0,
+  "credentialFilesRead": 0,
+  "gate": "未执行",
+  "files": [
+    {
+      "name": "git-status.txt",
+      "sha256": "3aaa2c0edfa531e2f40c4600887edb8b646d55f82e4565f1a1baa9c275dfb571"
+    },
+    {
+      "name": "codex-version.json",
+      "sha256": "b5cb6e48a91848dea0b1833f9f41cb97fde43fc2b16183475b5d0bfa4e2317ed"
+    },
+    {
+      "name": "zcode-version.json",
+      "sha256": "3e8017d7bfbede54c94e24fd5555a8bd84d11c65c6e7c1e14200f7a00460cf29"
+    },
+    {
+      "name": "dsh-version.json",
+      "sha256": "0097850c30f6b3096bbc1d20d335ac1e19aa918a638b53b211f8c22322f4d161"
+    },
+    {
+      "name": "reference.json",
+      "sha256": "0480618d6564c23df20d4d60a98e6c3856c445a709c057f2932aaab20b4d6f47"
+    },
+    {
+      "name": "baseline-test.txt",
+      "sha256": "34e83354524ba1e9945f2cde79c18a39f9250ba2d71b1907b6b28788b7656cd4"
+    },
+    {
+      "name": "baseline-service.txt",
+      "sha256": "5c5181996a03144f3431168e5009f98b94be0957bf9f69bc435b21db07f11692"
+    }
+  ],
+  "head": "1cd5c9e3d2dba86f6af8e5bc031791a97b111a67",
+  "branch": "Dylan-1107/handoff-v06",
+  "packageLockSha256": "0f9ff84f57349064abbb166143de7580e4e96c5f1e1e7a0d8e4e1c6e43fedabd",
+  "gateway": {
+    "name": "magpie",
+    "version": "0.1.5721"
+  },
+  "models": [
+    {
+      "id": "auto/deepseek-v4.1-flash-1017",
+      "context_window": 1048576,
+      "max_output_tokens": 393216
+    },
+    {
+      "id": "xingchiapi/gpt-6.1-sol",
+      "context_window": 1050000,
+      "max_output_tokens": 128000
+    }
+  ],
+  "clients": [
+    {
+      "name": "codex",
+      "version": "codex-cli 0.174.0",
+      "exit": 0,
+      "signalVerdict": "未查明",
+      "liveTested": false
+    },
+    {
+      "name": "zcode",
+      "version": "zcode-app-cli 4.0.0-51\nzcode-runtime 0.18.0",
+      "exit": 0,
+      "signalVerdict": "未查明",
+      "liveTested": false
+    },
+    {
+      "name": "dsh",
+      "version": "0.2.2-rc.5",
+      "exit": 0,
+      "signalVerdict": "未查明",
+      "liveTested": false
+    },
+    {
+      "name": "claude-code",
+      "version": "未定位",
+      "signalVerdict": "未查明",
+      "liveTested": false
+    }
+  ],
+  "baseline-test": {
+    "command": "npm test",
+    "startedAt": "2026-12-05T21:02:16.805+08:00",
+    "finishedAt": "2026-12-05T21:02:17.583+08:00",
+    "exit": 0
+  },
+  "baseline-service": {
+    "command": "npm run test:service",
+    "startedAt": "2026-12-05T21:02:17.583+08:00",
+    "finishedAt": "2026-12-05T21:02:18.181+08:00",
+    "exit": 0
+  },
+  "finishedAt": "2026-12-05T21:02:18.182+08:00"
+}

@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-06T01:10:07.291+08:00",
+  "clients": [
+    {
+      "checkedAt": "2026-12-06T01:10:07.275+08:00",
+      "client": "Codex CLI 0.174.0",
+      "verdict": "信号可用",
+      "nativeCompaction": true,
+      "signal": "Responses 成功 response.completed.response.usage.total_tokens",
+      "evidence": "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\verification\\gate-native-codex-2026-12-06T00-27-32.906+08-00",
+      "checks": "9 份请求/响应、4 份客户端输出哈希；同 thread 自动 pre_turn 压缩；window 0→1；继续回答保留标记；压缩响应原样"
+    },
+    {
+      "checkedAt": "2026-12-06T01:10:07.281+08:00",
+      "client": "DSH 0.2.2-rc.5",
+      "verdict": "未查明",
+      "nativeCompaction": true,
+      "signal": "Chat prompt_tokens=900000 未产生原生压缩；1e9 先触发 SDK 溢出后原生摘要，但会话以错误结束",
+      "evidence": "gate-native-dsh-2026-12-06T00-40-46.102+08-00",
+      "reason": "默认保留区使短合成会话不能证明提前压缩成功；按网关摘要兜底"
+    },
+    {
+      "checkedAt": "2026-12-06T01:10:07.291+08:00",
+      "client": "ZCode CLI 4.0.0-51 / runtime 0.18.0",
+      "verdict": "信号可用",
+      "nativeCompaction": true,
+      "signal": "Anthropic 成功 message_delta.usage.input_tokens（不改 message_start）",
+      "evidence": "gate-native-zcode-2026-12-06T00-40-46.108+08-00",
+      "desktopTested": false
+    },
+    {
+      "checkedAt": "2026-12-06T01:10:07.291+08:00",
+      "client": "Claude Code",
+      "verdict": "未查明",
+      "nativeCompaction": "本机 CLI 未能定位，未实测",
+      "signal": "未实测",
+      "evidence": "preflight-v06/claude-locator.json",
+      "reason": "扫描找到 Claude 桌面版，不能冒充 Code CLI；保留网关摘要"
+    }
+  ]
+}

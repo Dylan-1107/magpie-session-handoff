@@ -1,0 +1,125 @@
+[
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\page\\ui.html",
+    "line": 92,
+    "snippet": "placeholder \"搜索标题、客户端、模型或目录\" 4.3:1 (need 4.5:1) — text #90909a on #2d2d33",
+    "advisory": true
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\page\\ui.html",
+    "line": 143,
+    "snippet": "placeholder \"搜索文档或目录\" 4.3:1 (need 4.5:1) — text #90909a on #2d2d33",
+    "advisory": true
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\page\\ui.html",
+    "line": 170,
+    "snippet": "placeholder \"筛选供应商或模型\" 4.3:1 (need 4.5:1) — text #90909a on #2d2d33",
+    "advisory": true
+  },
+  {
+    "antipattern": "tiny-text",
+    "name": "Tiny body text",
+    "description": "Body text below 12px is hard to read, especially on high-DPI screens. Use at least 14px for body content, 16px is ideal.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\page\\ui.html",
+    "line": 56,
+    "snippet": "10.5px body text"
+  },
+  {
+    "antipattern": "tiny-text",
+    "name": "Tiny body text",
+    "description": "Body text below 12px is hard to read, especially on high-DPI screens. Use at least 14px for body content, 16px is ideal.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\page\\ui.html",
+    "line": 118,
+    "snippet": "11.5px body text"
+  },
+  {
+    "antipattern": "tiny-text",
+    "name": "Tiny body text",
+    "description": "Body text below 12px is hard to read, especially on high-DPI screens. Use at least 14px for body content, 16px is ideal.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\page\\ui.html",
+    "line": 164,
+    "snippet": "11.5px body text"
+  },
+  {
+    "antipattern": "tiny-text",
+    "name": "Tiny body text",
+    "description": "Body text below 12px is hard to read, especially on high-DPI screens. Use at least 14px for body content, 16px is ideal.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\page\\ui.html",
+    "line": 177,
+    "snippet": "11.5px body text"
+  },
+  {
+    "antipattern": "tiny-text",
+    "name": "Tiny body text",
+    "description": "Body text below 12px is hard to read, especially on high-DPI screens. Use at least 14px for body content, 16px is ideal.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\page\\ui.html",
+    "line": 187,
+    "snippet": "11px body text"
+  },
+  {
+    "antipattern": "tiny-text",
+    "name": "Tiny body text",
+    "description": "Body text below 12px is hard to read, especially on high-DPI screens. Use at least 14px for body content, 16px is ideal.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\page\\ui.html",
+    "line": 211,
+    "snippet": "11px body text"
+  },
+  {
+    "antipattern": "pulsing-dot",
+    "name": "Pulsing status dot",
+    "description": "Small pulsing status dots simulate liveness decoratively. Reserve pulse animation for indicators tied to genuinely live, changing data; a static indicator with clear labeling is honest and calmer.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\page\\ui.html",
+    "line": 0,
+    "snippet": ".live i — 6x6px dot with infinite \"live\" animation"
+  },
+  {
+    "antipattern": "pulsing-dot",
+    "name": "Pulsing status dot",
+    "description": "Small pulsing status dots simulate liveness decoratively. Reserve pulse animation for indicators tied to genuinely live, changing data; a static indicator with clear labeling is honest and calmer.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\page\\ui.html",
+    "line": 0,
+    "snippet": ".pulse — 7x7px dot with infinite \"pulse\" animation"
+  },
+  {
+    "antipattern": "marquee",
+    "name": "Auto-scrolling marquee",
+    "description": "Continuously auto-scrolling content demands attention it has not earned and hides half its content at any moment. Reserve motion for content that changes; let readers move at their own pace.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\page\\ui.html",
+    "line": 0,
+    "snippet": ".machine-skeleton::after — infinite horizontal loop animation \"shimmer\""
+  }
+]

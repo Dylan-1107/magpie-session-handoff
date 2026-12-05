@@ -1,0 +1,16 @@
+{
+  "sequence": 2,
+  "at": "2026-12-06T00:58:06.044+08:00",
+  "path": "/v1/responses",
+  "protocol": "responses",
+  "requestSha256": "c3e1d55612477f96dded9c970bddb88d0175272b4a7f0e96d4670e59d8bddc94",
+  "headers": {
+    "user-agent": "codex_exec/0.174.0 (Windows 10.0.26300; x86_64) dumb (codex_exec; 0.174.0)",
+    "originator": "codex_exec",
+    "x-codex-window-id": "01a24723-ef16-73c3-b636-da43b1aac6ec:0"
+  },
+  "status": 200,
+  "upstreamResponseSha256": "42eaf605de57d2444b70e48cfb87a307f430dab9ad7384be38d1c83a12cce91c",
+  "downstreamResponseSha256": "42eaf605de57d2444b70e48cfb87a307f430dab9ad7384be38d1c83a12cce91c",
+  "finishedAt": "2026-12-06T00:58:12.789+08:00"
+}

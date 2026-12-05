@@ -1,0 +1,53 @@
+{
+  "at": "2026-12-06T00:35:57.3637607+08:00",
+  "files": [
+    {
+      "path": "D:\\muse\\dsh-cli\\node_modules\\@deepseek-ai\\dsh\\node_modules\\@deepseek-ai\\dsh-headless\\cordis.patch.yml",
+      "sha256": "dfc81e1e44e1080263ac24c86ff2dec5831676e9c5b76096e6bc7ecf6aa817a3"
+    },
+    {
+      "path": "D:\\muse\\dsh-cli\\node_modules\\@deepseek-ai\\dsh\\node_modules\\@deepseek-ai\\dsh-headless\\src\\json-stream.ts",
+      "sha256": "953c3012e2091c660fa556deb0edbf965c9fecf46d5ef2ac00fba3c557f3c5e5"
+    },
+    {
+      "path": "D:\\muse\\dsh-cli\\node_modules\\@deepseek-ai\\dsh\\node_modules\\@deepseek-ai\\dsh-base\\cordis.patch.yml",
+      "sha256": "1a7a094e659c2d775709d0ebcee4d78f8e06fb351096af50bbeef59b5b763aa2"
+    },
+    {
+      "path": "D:\\muse\\dsh-cli\\node_modules\\@deepseek-ai\\dsh\\node_modules\\@deepseek-ai\\dsh-llm-pi-ai\\src\\config.ts",
+      "sha256": "7f28b27ad8833639c1506bee00d4917f68cdae6b1277c17d5135164a205c3af9"
+    },
+    {
+      "path": "D:\\muse\\dsh-cli\\node_modules\\@deepseek-ai\\dsh\\node_modules\\@deepseek-ai\\dsh-llm-pi-ai\\src\\provider.ts",
+      "sha256": "d8499ec0e8e6195c29dec38518cacdab9626a6c8d188f07fca30867ac88e978f"
+    },
+    {
+      "path": "D:\\muse\\dsh-cli\\node_modules\\@deepseek-ai\\dsh\\node_modules\\@deepseek-ai\\dsh-llm-pi-ai\\src\\stream.ts",
+      "sha256": "a835a110ad769a2208e42224cbbd6d6239adb39508718f011ea0ad602bf035c5"
+    },
+    {
+      "path": "D:\\muse\\dsh-cli\\node_modules\\@deepseek-ai\\dsh\\node_modules\\@deepseek-ai\\dsh-token-meter\\src\\index.ts",
+      "sha256": "9c9fd53d119cd80b6c03a0db1a7ac45197d2c384df3cf39ce9584584302b49bc"
+    },
+    {
+      "path": "D:\\muse\\dsh-cli\\node_modules\\@deepseek-ai\\dsh\\node_modules\\@deepseek-ai\\dsh-token-meter\\src\\usage-projection.ts",
+      "sha256": "37eef359b829e533e08dae37e21ca4cd6a0eee995e9d630509bc98e2f60e9888"
+    },
+    {
+      "path": "D:\\muse\\dsh-cli\\node_modules\\@deepseek-ai\\dsh\\node_modules\\@deepseek-ai\\dsh-compaction-basic\\src\\index.ts",
+      "sha256": "1d2ecc563147967f86842b37289682a4dd7feabccc9d9d8d55cfb01810166f54"
+    },
+    {
+      "path": "D:\\muse\\dsh-cli\\node_modules\\@deepseek-ai\\dsh\\node_modules\\@deepseek-ai\\dsh-compaction-basic\\src\\region.ts",
+      "sha256": "295b53cc9e924f7cb2e843e0d0d296e89ead73da2aab9790282db30736e2e063"
+    },
+    {
+      "path": "D:\\muse\\dsh-cli\\node_modules\\@deepseek-ai\\dsh\\node_modules\\@deepseek-ai\\dsh-compaction-basic\\src\\summarizer.ts",
+      "sha256": "4f16b70148ffc9042e51bba2b0a8f3b35da55fcaba28d0c8cbf36102c9eecc99"
+    },
+    {
+      "path": "D:\\muse\\dsh-cli\\node_modules\\@deepseek-ai\\dsh\\node_modules\\@deepseek-ai\\dsh-compaction-basic\\src\\types.ts",
+      "sha256": "65fc3147b4b5a6d7ef422131374aa9f7a6e246d56feabca37755b9ca432ab57d"
+    }
+  ]
+}

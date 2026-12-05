@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-12-06T01:10:07.275+08:00",
+  "client": "Codex CLI 0.174.0",
+  "verdict": "信号可用",
+  "nativeCompaction": true,
+  "signal": "Responses 成功 response.completed.response.usage.total_tokens",
+  "evidence": "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\verification\\gate-native-codex-2026-12-06T00-27-32.906+08-00",
+  "checks": "9 份请求/响应、4 份客户端输出哈希；同 thread 自动 pre_turn 压缩；window 0→1；继续回答保留标记；压缩响应原样"
+}

@@ -1,4 +1,4 @@
-// v0.5 回归：真实 hooks + 本机 HTTP 摘要替身 + 页面后端，不消耗付费额度。
+// 保留 v0.5 的 22 个场景，重试语义按 v0.6 的持久尝试计数更新。
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { execFileSync } from "node:child_process";
@@ -10,6 +10,7 @@ import { resolveOptions, decideAction, assess, modelWatched } from "./pressure.m
 import { normalizeOptions, sessionViews } from "./store.mjs";
 import { createService } from "./server.mjs";
 import { SECTIONS } from "./handoff.mjs";
+import { readSessions } from "./state.mjs";
 
 const runtime = resolve("verification/.runtime");
 mkdirSync(runtime, { recursive: true });
@@ -37,7 +38,7 @@ const gateway = createServer(async (req, res) => {
 });
 await new Promise((done) => gateway.listen(0, "127.0.0.1", done));
 process.env.MSH_GATEWAY = `http://127.0.0.1:${gateway.address().port}`;
-const options = { ...resolveOptions(), statePath, compactTimeoutMs: 1000 };
+const options = { ...resolveOptions(), compressionStrategy: "gateway", statePath, compactTimeoutMs: 1000 };
 const ctx = (session, protocol = "chat", extra = {}) => ({
   session, protocol, model: "xingchiapi/gpt-6.1-sol", agent: "codex", cwd: work,
   options, state: {}, ...extra,
@@ -78,14 +79,15 @@ try {
     assert.equal("turnsUrgent" in old, false);
     assert.equal("contextUrgent" in old, false);
   });
-  await check("同一历史重试不累计回复；onResponse 不加数", async () => {
+  await check("同一历史失败重试持久累计；onResponse 不重复增加回复尝试", async () => {
     const body = history(4);
     for (let i = 0; i < 160; i++) {
-      const c = ctx("retry");
+      const c = ctx("retry", "chat", { options: { ...options, autoCompact: false } });
       assert.equal(await onRequest(body, c), undefined);
       if (i === 0) await onResponse({ usage: { prompt_tokens: 99999999 } }, c);
     }
-    assert.equal(row("retry").replies, 4);
+    assert.equal(row("retry").replies, 163);
+    assert.equal(row("retry").attempts, 164);
     assert.equal(row("retry").steps, 160);
     assert.equal(calls, 0);
   });
@@ -251,7 +253,7 @@ try {
     const compact = events.find((event) => event.kind === "compact");
     assert.equal(compact.before, 85); assert.equal(compact.after, 6);
     assert.ok(compact.at.endsWith("+08:00"));
-    assert.ok(readFileSync(statePath, "utf8").includes('"neverHandoff":true'));
+    assert.ok(readSessions(options).some((row) => row.neverHandoff));
   });
   console.log(`all tests passed (${passed} checks)`);
   console.log(`证据目录：${dir}`);

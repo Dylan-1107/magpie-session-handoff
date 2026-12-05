@@ -1,0 +1,146 @@
+{
+  "at": "2026-12-06T00:57:43.923+08:00",
+  "modelCalls": 0,
+  "runtime": "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\verification\\.runtime\\review-core-c022bbc0-3b45-4d4c-82fc-af75e85f1954",
+  "hashes": {
+    "native.mjs": "0bade41de81224e11219d42e2452f43f22eb7e52957706a550997881b5872217",
+    "session-handoff.hooks.mjs": "8e9a5b951be5d937154347b389ab9a09cf1f574eeceee99ce6aa8ddb33582eea",
+    "session-handoff.middleware.mjs": "9a54e2e79b94185cbe2853e1262127e37e291c1ed75d2a4ff0286ba61ea6d65f",
+    "pressure.mjs": "3190143486eb53dc229c6bd94489937a494187728c282c801a9452c6de031541"
+  },
+  "cases": [
+    {
+      "name": "cap-crossing-signal",
+      "status": "已修复验证通过",
+      "marker": false,
+      "stored": {
+        "version": 6,
+        "epoch": 0,
+        "attempts": 85,
+        "replies": 84,
+        "outputAttempts": 0,
+        "outputs": 0,
+        "compactions": 3,
+        "steps": 1,
+        "turns": 1,
+        "signalAttempts": 0,
+        "lifetimeAttempts": 1,
+        "lifetimeOutputItems": 0
+      }
+    },
+    {
+      "name": "output-reconciliation-persistence",
+      "status": "通过",
+      "afterHigh": {
+        "version": 6,
+        "epoch": 0,
+        "attempts": 2,
+        "replies": 1,
+        "outputAttempts": 100,
+        "outputs": 100,
+        "compactions": 0,
+        "steps": 1,
+        "turns": 0,
+        "signalAttempts": 0,
+        "lifetimeAttempts": 1,
+        "lifetimeOutputItems": 0
+      },
+      "afterShort": {
+        "version": 6,
+        "epoch": 0,
+        "attempts": 3,
+        "replies": 2,
+        "outputAttempts": 101,
+        "outputs": 101,
+        "compactions": 0,
+        "steps": 2,
+        "turns": 0,
+        "signalAttempts": 0,
+        "lifetimeAttempts": 2,
+        "lifetimeOutputItems": 1
+      },
+      "expected": "同epoch持久outputs不可从100降至2"
+    },
+    {
+      "name": "same-epoch-response-snapshot",
+      "status": "已修复验证通过",
+      "request": "请求B",
+      "response": "response-B"
+    },
+    {
+      "name": "failed-signal-does-not-spend-budget",
+      "status": "已修复验证通过",
+      "counters": {
+        "version": 6,
+        "epoch": 0,
+        "attempts": 86,
+        "replies": 85,
+        "outputAttempts": 0,
+        "outputs": 0,
+        "compactions": 0,
+        "steps": 1,
+        "turns": 1,
+        "signalAttempts": 0,
+        "lifetimeAttempts": 1,
+        "lifetimeOutputItems": 0
+      }
+    },
+    {
+      "name": "handoff-failure-reserves-attempt",
+      "status": "通过",
+      "afterFirst": {
+        "version": 6,
+        "epoch": 0,
+        "attempts": 86,
+        "replies": 85,
+        "outputAttempts": 0,
+        "outputs": 0,
+        "compactions": 3,
+        "steps": 1,
+        "turns": 1,
+        "signalAttempts": 0,
+        "lifetimeAttempts": 1,
+        "lifetimeOutputItems": 0
+      },
+      "afterRetry": {
+        "version": 6,
+        "epoch": 0,
+        "attempts": 87,
+        "replies": 86,
+        "outputAttempts": 0,
+        "outputs": 0,
+        "compactions": 3,
+        "steps": 2,
+        "turns": 2,
+        "signalAttempts": 0,
+        "lifetimeAttempts": 2,
+        "lifetimeOutputItems": 0
+      },
+      "expected": "没有cwd导致handoff失败时，两次普通请求仍需将attempts从85升为87"
+    },
+    {
+      "name": "same-window-projection-mismatch-preserves-attempts",
+      "status": "通过",
+      "counters": {
+        "version": 6,
+        "epoch": 1,
+        "attempts": 81,
+        "replies": 80,
+        "outputAttempts": 1,
+        "outputs": 1,
+        "compactions": 1,
+        "steps": 2,
+        "turns": 1,
+        "signalAttempts": 0,
+        "lifetimeAttempts": 1,
+        "lifetimeOutputItems": 0
+      },
+      "expected": "同一window_id只因前缀内容变化，不得把80次持久尝试重置到1再加1"
+    },
+    {
+      "name": "middleware-success-only",
+      "status": "通过"
+    }
+  ],
+  "finishedAt": "2026-12-06T00:57:43.984+08:00"
+}

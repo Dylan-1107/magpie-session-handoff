@@ -1,0 +1,24 @@
+{
+  "pass": true,
+  "at": "2026-12-06T01:03:49.877+08:00",
+  "records": [
+    {
+      "name": "v06-native-status-dark",
+      "at": "2026-12-06T01:03:48.641+08:00",
+      "width": 900,
+      "scrollWidth": 900,
+      "text": "全部\n监测中\n永不交接\n已交接\n3 会话\nCX\nv0.6 合成验收 · native-pending\nCodex·GPT-6.1 Sol·…/work/orion·1 累计压缩 · 0 请求\n等待客户端原生压缩\n模型回复\n12/85\n输出项\n92 / 85\n待压缩\n刚刚\nDS\nv0.6 合成验收 · native-fallback\nDeepSeek Harness·GPT-6.1 Sol·…/work/orion·1 累计压缩 · 0 请求\n信号未生效，已回退网关摘要\n模型回复\n12/85\n输出项\n87 / 85\n待压缩\n刚刚\nZC\nv0.6 合成验收 · native-active\nZCode·GPT-6.1 Sol·…/work/orion·1 累计压缩 · 0 请求\n客户端原生压缩\n模型回复\n12/85\n输出项\n14 / 85\n正常\n刚刚\n没有更多会话了"
+    },
+    {
+      "name": "v06-native-status-narrow",
+      "at": "2026-12-06T01:03:49.877+08:00",
+      "width": 390,
+      "scrollWidth": 390,
+      "text": "全部\n监测中\n永不交接\n已交接\n3 会话\nCX\nv0.6 合成验收 · native-pending\nCodex·GPT-6.1 Sol·…/work/orion·1 累计压缩 · 0 请求\n等待客户端原生压缩\n模型回复 12/85 · 输出项 92 / 85\n待压缩\nDS\nv0.6 合成验收 · native-fallback\nDeepSeek Harness·GPT-6.1 Sol·…/work/orion·1 累计压缩 · 0 请求\n信号未生效，已回退网关摘要\n模型回复 12/85 · 输出项 87 / 85\n待压缩\nZC\nv0.6 合成验收 · native-active\nZCode·GPT-6.1 Sol·…/work/orion·1 累计压缩 · 0 请求\n客户端原生压缩\n模型回复 12/85 · 输出项 14 / 85\n正常\n没有更多会话了"
+    }
+  ],
+  "console": {
+    "entries": [],
+    "truncated": false
+  }
+}

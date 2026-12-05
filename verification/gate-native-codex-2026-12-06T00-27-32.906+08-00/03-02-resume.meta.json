@@ -1,0 +1,26 @@
+{
+  "sequence": 3,
+  "phase": "02-resume",
+  "startedAt": "2026-12-06T00:29:06.050+08:00",
+  "path": "/v1/responses",
+  "requestSha256": "2e720e9fb71df128e0e5edb53046a63a1d56b7061fb19deb6b9e0c73dc47f5ea",
+  "headers": {
+    "user-agent": "codex_exec/0.174.0 (Windows 10.0.26300; x86_64) dumb (codex_exec; 0.174.0)",
+    "originator": "codex_exec",
+    "x-codex-window-id": "01a24708-419e-7d92-b9a3-b6ea84defbb9:1"
+  },
+  "metadata": {
+    "thread_id": "01a24708-419e-7d92-b9a3-b6ea84defbb9",
+    "root_turn_id": "01a24709-79af-71a3-8a2a-e2b7413b43da",
+    "x-codex-installation-id": "f768ccfc-5ee4-4940-9ed3-b722947cfb65",
+    "session_id": "01a24708-419e-7d92-b9a3-b6ea84defbb9",
+    "x-codex-turn-metadata": "{\"installation_id\":\"f768ccfc-5ee4-4940-9ed3-b722947cfb65\",\"session_id\":\"01a24708-419e-7d92-b9a3-b6ea84defbb9\",\"thread_id\":\"01a24708-419e-7d92-b9a3-b6ea84defbb9\",\"agent_name\":\"/root\",\"turn_id\":\"01a24709-79af-71a3-8a2a-e2b7413b43da\",\"window_id\":\"01a24708-419e-7d92-b9a3-b6ea84defbb9:1\",\"window_number\":1,\"context_window_id\":\"01a24709-ac6e-7173-abcf-996679ea57e8\",\"request_kind\":\"turn\",\"history_initialization\":\"cold_resume\",\"root_turn_id\":\"01a24709-79af-71a3-8a2a-e2b7413b43da\",\"thread_source\":\"user\",\"turn_trigger\":\"exec\",\"sandbox\":\"none\",\"sandbox_mode\":\"read-only\",\"auto_review_enabled\":false,\"node_repl_auto_review_required\":true,\"node_repl_disabled\":false,\"workspaces\":{\"D:\\\\muse\\\\Orca\\\\magpie-session-handoff\\\\handoff-v06\":{\"associated_remote_urls\":{\"origin\":\"https://github.com/Dylan-1107/magpie-session-handoff\"},\"latest_git_commit_hash\":\"1cd5c9e3d2dba86f6af8e5bc031791a97b111a67\",\"has_changes\":true}},\"turn_started_at_unix_ms\":1796488133046,\"analytics_enabled\":true,\"model\":\"xingchiapi/gpt-6.1-sol\",\"reasoning_effort\":\"low\"}",
+    "turn_id": "01a24709-79af-71a3-8a2a-e2b7413b43da",
+    "x-codex-window-id": "01a24708-419e-7d92-b9a3-b6ea84defbb9:1"
+  },
+  "assistantMessages": 0,
+  "status": 200,
+  "upstreamResponseSha256": "1e708415185a03ab823523dfc82f5b3140a6bd3f19fbfe2b2a0f4f51dce81c04",
+  "downstreamResponseSha256": "1e708415185a03ab823523dfc82f5b3140a6bd3f19fbfe2b2a0f4f51dce81c04",
+  "finishedAt": "2026-12-06T00:29:12.679+08:00"
+}

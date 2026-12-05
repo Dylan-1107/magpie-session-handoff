@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-12-05T21:02:12.617+08:00",
+  "finishedAt": "2026-12-05T21:02:12.663+08:00",
+  "file": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "C:\\Users\\11829\\.npm-global\\node_modules\\zcode-app-cli\\bin\\zcode.js",
+    "--version"
+  ],
+  "exit": 0,
+  "stdout": "zcode-app-cli 4.0.0-51\nzcode-runtime 0.18.0\n",
+  "stderr": ""
+}

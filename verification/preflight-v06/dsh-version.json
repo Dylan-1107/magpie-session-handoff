@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-12-05T21:02:12.664+08:00",
+  "finishedAt": "2026-12-05T21:02:12.740+08:00",
+  "file": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "D:\\muse\\dsh-cli\\node_modules\\@deepseek-ai\\dsh\\lib\\bin.js",
+    "--version"
+  ],
+  "exit": 0,
+  "stdout": "0.2.2-rc.5\n",
+  "stderr": ""
+}

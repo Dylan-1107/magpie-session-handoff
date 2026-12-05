@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-06T00:34:42.552+08:00",
+  "exit": 0,
+  "modelRequests": 0,
+  "localStubRequests": 1,
+  "home": "D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\verification\\.runtime\\dsh-research-ef681e98-b1db-4922-ab21-2cdf021e492f",
+  "stdoutSha256": "8889d15a1dfc11ce56f1f8052e73a2e1301a16b6958e4de7270ac644c6972408",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

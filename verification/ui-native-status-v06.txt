@@ -1,0 +1,3 @@
+PASS 独立夹具已加入3种明确标记为合成的v0.6策略状态
+PASS UI v06-native-status-dark 原生状态与输出项可见，无横向溢出
+PASS UI v06-native-status-narrow 原生状态与输出项可见，无横向溢出

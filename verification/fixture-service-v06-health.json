@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-06 00:55:51 +08:00",
+  "health": {
+    "ok": true,
+    "version": "0.6.0",
+    "machine": "fixture-pc",
+    "port": 3493,
+    "mode": "standalone",
+    "state": "ok",
+    "uptime": 13
+  },
+  "options": {
+    "replyThreshold": 85,
+    "compressionStrategy": "native-first",
+    "outputItemThreshold": null,
+    "clientStrategies": {
+      "codex": "auto",
+      "claude": "auto",
+      "zcode": "auto",
+      "dsh": "auto"
+    }
+  },
+  "uiAcceptance": "待主代理执行；本次未操作浏览器"
+}

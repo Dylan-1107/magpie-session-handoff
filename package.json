@@ -1,7 +1,7 @@
 {
   "name": "magpie-session-handoff",
-  "version": "0.5.0",
-  "description": "按请求历史中的 assistant 回复数自动压缩续命，压缩失败或次数用尽时自动落盘六节交接文档。",
+  "version": "0.6.0",
+  "description": "按客户端优先触发原生压缩，网关摘要兜底；回复与输出项独立计数，失败或次数用尽时自动落盘六节交接。",
   "type": "module",
   "main": "main.mjs",
   "files": [
@@ -10,6 +10,9 @@
     "store.mjs",
     "summary.mjs",
     "session-handoff.hooks.mjs",
+    "session-handoff.middleware.mjs",
+    "native.mjs",
+    "state.mjs",
     "pressure.mjs",
     "turn.mjs",
     "page",
@@ -20,7 +23,7 @@
     "handoff.mjs"
   ],
   "scripts": {
-    "test": "node test.mjs",
+    "test": "node test.mjs && node verification/test-native-v06.mjs && node verification/test-state-v06.mjs",
     "test:service": "node tools/smoke-service.mjs",
     "service": "node tools/serve.mjs",
     "fixture": "node tools/fixture.mjs"
@@ -32,6 +35,7 @@
   "license": "MIT",
   "magpie": {
     "hooks": "./session-handoff.hooks.mjs",
+    "middleware": "./session-handoff.middleware.mjs",
     "page": {
       "title": "Session handoff",
       "titles": {
@@ -73,6 +77,16 @@
       "summarySecretKey": "",
       "publishMinutes": 0,
       "replyThreshold": 85,
+      "outputItemThreshold": null,
+      "compressionStrategy": "native-first",
+      "clientStrategies": {
+        "codex": "auto",
+        "claude": "auto",
+        "zcode": "auto",
+        "dsh": "auto"
+      },
+      "nativeSignalAttempts": 2,
+      "nativeSignalTimeoutMs": 120000,
       "autoCompact": true,
       "maxCompactions": 3,
       "keepRecent": 6,

@@ -1,0 +1,115 @@
+{
+  "approved": 32,
+  "used": 21,
+  "prior": "gate-native-codex-2026-12-06T00-27-32.906+08-00/result.json",
+  "calls": [
+    {
+      "number": 4,
+      "at": "2026-12-06T00:34:34.672+08:00",
+      "client": "ZCode CLI 4.0.0-51",
+      "path": "/v1/messages"
+    },
+    {
+      "number": 5,
+      "at": "2026-12-06T00:34:55.181+08:00",
+      "client": "ZCode CLI 4.0.0-51",
+      "path": "/v1/messages"
+    },
+    {
+      "number": 6,
+      "at": "2026-12-06T00:36:46.904+08:00",
+      "client": "ZCode CLI 4.0.0-51",
+      "path": "/v1/messages"
+    },
+    {
+      "number": 7,
+      "at": "2026-12-06T00:37:09.774+08:00",
+      "client": "ZCode CLI 4.0.0-51",
+      "path": "/v1/messages"
+    },
+    {
+      "number": 8,
+      "at": "2026-12-06T00:37:19.932+08:00",
+      "client": "ZCode CLI 4.0.0-51",
+      "path": "/v1/messages"
+    },
+    {
+      "number": 9,
+      "at": "2026-12-06T00:38:37.908+08:00",
+      "client": "DSH 0.2.2-rc.5",
+      "path": "/v1/chat/completions"
+    },
+    {
+      "number": 10,
+      "at": "2026-12-06T00:38:44.006+08:00",
+      "client": "ZCode CLI 4.0.0-51",
+      "path": "/v1/messages"
+    },
+    {
+      "number": 11,
+      "at": "2026-12-06T00:38:51.605+08:00",
+      "client": "DSH 0.2.2-rc.5",
+      "path": "/v1/chat/completions"
+    },
+    {
+      "number": 12,
+      "at": "2026-12-06T00:40:47.733+08:00",
+      "client": "ZCode CLI 4.0.0-51",
+      "path": "/v1/messages"
+    },
+    {
+      "number": 13,
+      "at": "2026-12-06T00:40:49.258+08:00",
+      "client": "DSH 0.2.2-rc.5",
+      "path": "/v1/chat/completions"
+    },
+    {
+      "number": 14,
+      "at": "2026-12-06T00:40:56.531+08:00",
+      "client": "DSH 0.2.2-rc.5",
+      "path": "/v1/chat/completions"
+    },
+    {
+      "number": 15,
+      "at": "2026-12-06T00:41:02.492+08:00",
+      "client": "ZCode CLI 4.0.0-51",
+      "path": "/v1/messages"
+    },
+    {
+      "number": 16,
+      "at": "2026-12-06T00:41:07.916+08:00",
+      "client": "ZCode CLI 4.0.0-51",
+      "path": "/v1/messages"
+    },
+    {
+      "number": 17,
+      "at": "2026-12-06T00:42:05.910+08:00",
+      "client": "ZCode CLI 4.0.0-51",
+      "path": "/v1/messages"
+    },
+    {
+      "number": 18,
+      "at": "2026-12-06T00:57:47.292+08:00",
+      "client": "Codex product v0.6",
+      "path": "/v1/responses"
+    },
+    {
+      "number": 19,
+      "at": "2026-12-06T00:58:06.043+08:00",
+      "client": "Codex product v0.6",
+      "path": "/v1/responses"
+    },
+    {
+      "number": 20,
+      "at": "2026-12-06T00:58:15.995+08:00",
+      "client": "Codex product v0.6",
+      "path": "/v1/responses"
+    },
+    {
+      "number": 21,
+      "at": "2026-12-06T00:58:24.460+08:00",
+      "client": "Codex product v0.6",
+      "path": "/v1/responses"
+    }
+  ]
+}

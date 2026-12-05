@@ -1,0 +1,7 @@
+{"type":"session","sessionId":"session-ffe0f80c-6007-431f-bfd3-99a6e91439f4","cwd":"D:\\muse\\Orca\\magpie-session-handoff\\handoff-v06\\verification\\.runtime\\dsh-ad0eb8e7-d334-4eaa-bac5-6331c5e7b399"}
+{"type":"status","phase":"turn_start","turn":2}
+{"type":"status","phase":"step_start","turn":2,"step":1}
+{"type":"text","text":"V06-DSH-MEMORY"}
+{"type":"status","phase":"step_end","turn":2,"step":1,"usage":{"inputTokens":31,"outputTokens":39,"totalTokens":23433,"cacheReadTokens":23363}}
+{"type":"status","phase":"turn_end","turn":2,"reason":{"kind":"completed"}}
+{"type":"final","sessionId":"session-ffe0f80c-6007-431f-bfd3-99a6e91439f4","reason":{"kind":"completed"},"text":"V06-DSH-MEMORY"}

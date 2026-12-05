@@ -372,7 +372,7 @@ code { font: 400 11.5px/1.5 var(--code); }
 .ctxnum { display: flex; justify-content: space-between; gap: 6px; font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .ctxnum b { font-weight: 600; color: var(--fg-2); }
 .mctx { display: none; }
-.sess .mctx { align-items: center; gap: 6px; margin-top: 2px; }
+.sess .mctx { align-items: center; gap: 6px; margin-top: 2px; flex-wrap: wrap; }
 .sess .mctx .mbar { width: 58px; height: 3px; border-radius: 99px; background: var(--pill); overflow: hidden; flex: none; }
 .sess .mctx .mbar i { display: block; height: 100%; border-radius: 99px; }
 .sess .mctx .mbar i.low { background: var(--green); }
@@ -700,9 +700,11 @@ code { font: 400 11.5px/1.5 var(--code); }
   .view { animation: none; }
 }
 
-/* v0.5 单一回复阈值表单，沿用当前控件和主题。 */
+/* 压缩策略与双阈值表单，沿用当前控件和主题。 */
 .compact-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.compact-form .form-row:nth-child(3), .compact-form .pref-row { grid-column: 1 / -1; }
+.compact-form .wide, .compact-form .pref-row { grid-column: 1 / -1; }
 .compact-form input { width: 100%; min-width: 0; }
+.compact-form input:disabled { background: var(--pill); color: var(--muted); cursor: not-allowed; }
+.compact-form .form-help { margin: -7px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
 .actions button[aria-pressed="true"] { color: var(--accent); background: var(--pill); }
 @media (max-width: 520px) { .compact-form { grid-template-columns: minmax(0, 1fr); } }
