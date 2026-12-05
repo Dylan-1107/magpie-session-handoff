@@ -33,6 +33,12 @@ const MODELS = [
 
 export function startMockGateway(port = 4390) {
   const server = createServer((req, res) => {
+    if (req.method === "POST" && req.url === "/v1/chat/completions") {
+      req.resume();
+      res.writeHead(200, { "content-type": "application/json" });
+      res.end(JSON.stringify({ choices: [{ message: { content: ["目标", "已完成", "剩余", "关键上下文", "已定的决策", "下一步"].map((s) => `## ${s}\n合成演示摘要，非真实工作结果。`).join("\n\n") } }] }));
+      return;
+    }
     if (req.url?.split("?")[0] === "/v1/models") {
       const data = MODELS.map(([id, display, provider, ctx]) => ({
         id,

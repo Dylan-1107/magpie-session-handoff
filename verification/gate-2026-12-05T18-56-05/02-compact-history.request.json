@@ -1,0 +1,32 @@
+{
+  "model": "xingchiapi/gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "摘要：此前用户逐项请求确认 1 至 99，助手均已确认，无其他任务。只回复 OK，不需要工具。"
+    },
+    {
+      "role": "user",
+      "content": "确认 100。"
+    },
+    {
+      "role": "assistant",
+      "content": "好。"
+    },
+    {
+      "role": "user",
+      "content": "确认 101。"
+    },
+    {
+      "role": "assistant",
+      "content": "好。"
+    },
+    {
+      "role": "user",
+      "content": "历史已经结束。只回复 OK。"
+    }
+  ],
+  "stream": false,
+  "reasoning_effort": "low",
+  "max_completion_tokens": 1024
+}

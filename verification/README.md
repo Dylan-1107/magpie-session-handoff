@@ -1,4 +1,46 @@
-# 验收截图
+# v0.5 验收证据
+
+2026-12-05，北京时间。当前机制的证据均以 `v05` 或下列实测目录为准。
+
+| 证据 | 结果与复核方法 |
+|---|---|
+| `gate-codex-2026-12-05T18-58-57/result.json` | 第 0 步 PASS：真实 Codex、同会话，101 条 assistant 被上游 400 / session_turn_limit_exceeded 拒绝；摘要＋2 条成功 OK。外层均 HTTP 200，错误在 SSE response.failed 内。请求、响应、客户端输出与 SHA-256 同目录 |
+| `gate-2026-12-05T18-56-05/` | 先前裸脚本得到 client_not_allowed；保留原文，不作为星驰计数结论 |
+| `live-compact-2026-12-05T19-23-58-160-08-00/result.json` | 真实默认摘要模型经本机 3425：85 → 6，7470ms，首次成功；调用请求/响应、原始/替换历史和事件同目录 |
+| `test-v05.txt` | `npm test` 输出原文，22 项通过 |
+| `service-v05.txt` | `npm run test:service` 输出原文，4 组通过，含 R2/S3 替身及沙箱接口 |
+| `traffic-v05.txt` | 合成流量经真实 hook 得到 85 → 6，未调用付费模型 |
+| `ui-v05.txt` / `ui-acceptance.json` | Orca 真点两个会话开关、两次保存设置、浅/深/窄屏，页面无横向溢出，console 为空 |
+| `ui-doc-v05.txt` / `ui-doc-acceptance.json` | 实际打开交接文档，页面六个二级标题与固定六节一致 |
+| `ui-click-handoff.md` / `.history.json` | 实点立即交接后从会话工作目录复制的真实产物；文件内原始路径保留，快照副本在本目录 |
+| `impeccable-v05.json` | 旧骨架的小字号、占位符对比度和动画提示；不是无问题报告 |
+
+12 张新截图在 `screenshots/v05-*.png`：总览、两个开关与筛选、汇总、文档列表/阅读、新设置浅/深色、会话深色及 390px 窄屏。均已实际打开检查。900px 宽采用无拼片的 Orca 桌面截图；最初 1280px 捕获有重复拼片，已废弃并覆盖，不作为证据。
+
+可重复运行的工具：
+
+```powershell
+npm test
+npm run test:service
+node tools/fixture.mjs
+node tools/serve-fixture.mjs
+node verification/ui-acceptance.mjs <专用浏览器页ID>
+node verification/ui-acceptance.mjs <专用浏览器页ID> docs-only
+```
+
+`probe-xingchi-codex.mjs` 是真实计数门禁脚本，真实重跑需额度许可及 `HANDOFF_PROBE_CODEX_JS` 指向官方 Codex CLI。只复核现有原文、不重新调用模型：
+
+```powershell
+$env:HANDOFF_PROBE_RECHECK = 'verification/gate-codex-2026-12-05T18-58-57'
+node verification/probe-xingchi-codex.mjs
+Remove-Item Env:HANDOFF_PROBE_RECHECK
+```
+
+`verify-live-compaction.mjs` 会调用真实摘要模型并消耗额度，不能当普通单元测试反复跑。请求快照仅为合成数据；本目录不包含真实 API Key。测试运行时文件在 `.runtime/`，不随仓库发布；原始结果和摘要调用证据已单独保留。
+
+## 历史截图（v0.3 / v0.4）
+
+以下是旧版本历史记录，不代表 v0.5 的触发机制、阈值设置或当前验收结果。
 
 全部由 `node tools/fixture.mjs` + `node tools/serve-fixture.mjs` 的独立服务在 3493 端口渲染，浏览器直接打开服务页；不含共享 Magpie 的安装或配置。
 

@@ -1,0 +1,12 @@
+PASS UI v05-settings-light 900×540 无页面横向溢出
+PASS UI v05-overview-light 900×540 无页面横向溢出
+PASS UI v05-never-handoff-light 900×540 无页面横向溢出
+PASS UI v05-handedoff-light 900×540 无页面横向溢出
+PASS UI v05-never-filter-light 900×540 无页面横向溢出
+PASS UI v05-summary-light 900×540 无页面横向溢出
+PASS UI v05-docs-light 900×540 无页面横向溢出
+PASS UI v05-settings-dark 900×540 无页面横向溢出
+PASS UI v05-sessions-dark 900×540 无页面横向溢出
+PASS UI v05-sessions-narrow 390×540 无页面横向溢出
+PASS UI v05-settings-narrow 390×540 无页面横向溢出
+UI acceptance passed: settings save, both session switches, real handoff file, five views, light/dark/narrow

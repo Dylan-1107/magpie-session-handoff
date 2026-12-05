@@ -6,15 +6,14 @@
 // Usage: node tools/bridge-harness.mjs [servicePort] [harnessPort]
 
 import { createServer } from "node:http";
+import { DEFAULTS } from "../pressure.mjs";
 
 const servicePort = Number(process.argv[2] || 3493);
 const harnessPort = Number(process.argv[3] || 4399);
 const options = {
+  ...DEFAULTS,
   enabled: true,
   models: ["luna/gpt-6.2-astra"],
-  stepsWatch: 63, stepsSoft: 80, stepsUrgent: 92,
-  turnsWatch: 30, turnsSoft: 50, turnsUrgent: 70,
-  contextWatch: 0.4, contextSoft: 0.6, contextUrgent: 0.85,
   handoffDir: ".magpie/handoffs",
   language: "zh",
   port: servicePort,

@@ -1,57 +1,14 @@
-// Push one synthetic conversation over the watch line against the frame
-// state, so the page can be seen changing while it is open. It calls the
-// real hooks, not the gateway.
-//
-// Usage: node tools/simulate-traffic.mjs [steps]
-
+// 用真实 hook 和本机摘要替身演示 85 -> 6，不调用真实网关或付费模型。
 import { resolve } from "node:path";
-
-const steps = Math.max(61, Number(process.argv[2] || 96));
-const statePath = resolve(".fixture/state/state.json");
-
-const { onRequest, onResponse } = await import("../session-handoff.hooks.mjs");
-
-const options = {
-  enabled: true,
-  models: ["gpt-6.1-sol"],
-  stepsWatch: 60,
-  stepsSoft: 80,
-  stepsUrgent: 92,
-  turnsWatch: 30,
-  turnsSoft: 50,
-  turnsUrgent: 70,
-  contextWatch: 0.4,
-  contextSoft: 0.6,
-  contextUrgent: 0.85,
-  modelWindows: { "gpt-6.1-sol": 1050000 },
-  handoffDir: ".magpie/handoffs",
-  language: "zh",
-  statePath,
-};
-const ctx = { protocol: "chat", model: "xingchiapi/gpt-6.1-sol", agent: "codex", cwd: resolve(".fixture/work/orion"), options, state: {} };
-const tools = [{ type: "function", function: { name: "shell" } }];
-const history = [
-  { role: "system", content: "fixture agent" },
-  { role: "user", content: "实时验证：把请求数刷过留意档，观察页面是否跟着变" },
-];
-let injected = 0;
-for (let i = 1; i <= steps; i++) {
-  if (i > 1) {
-    history.push(
-      { role: "assistant", content: "", tool_calls: [{ id: String(i) }] },
-      { role: "tool", content: "ok" },
-    );
-  }
-  const body = { model: "xingchiapi/gpt-6.1-sol", tools, messages: history };
-  ctx.state = {};
-  const out = await onRequest(body, ctx);
-  if (out) {
-    injected++;
-    const last = [...(out.messages || [])].reverse().find((m) => m.role === "user");
-    const text = typeof last?.content === "string" ? last.content : JSON.stringify(last?.content ?? "");
-    const level = /level="([^"]+)"/.exec(text)?.[1] || "?";
-    if (i === 30 || i === 60 || i === 80 || i === 92 || i === steps) console.log(`step ${i}: injected ${level}`);
-  }
-  await onResponse({ choices: [{ finish_reason: "tool_calls", message: {} }], usage: { prompt_tokens: 12000 + i * 14000 } }, ctx);
-}
-console.log(`done: ${steps} requests, ${injected} injections, session in ${statePath}`);
+import { onRequest, adminSnapshot } from "../session-handoff.hooks.mjs";
+import { startMockGateway } from "./mock-servers.mjs";
+import { DEFAULTS } from "../pressure.mjs";
+const gateway = await startMockGateway(0);
+process.env.MSH_GATEWAY = `http://127.0.0.1:${gateway.port}`;
+try {
+  const messages = [{ role: "user", content: "实时演示：85 条回复压缩到 6 条" }];
+  for (let i = 0; i < 85; i++) messages.push({ role: "assistant", content: `合成进度 ${i + 1}` }, { role: "user", content: "继续" });
+  await onRequest({ model: "xingchiapi/gpt-6.1-sol", messages }, { protocol: "chat", session: "fixture-live", agent: "codex", cwd: resolve(".fixture/work/orion"), options: { ...DEFAULTS, statePath: resolve(".fixture/state/state.json") }, state: {} });
+  const row = adminSnapshot().find((st) => st.key === "s:fixture-live|main");
+  console.log(JSON.stringify({ replies: row.replies, rawReplies: row.rawReplies, compactions: row.compactions, status: row.status }, null, 2));
+} finally { gateway.close(); gateway.closeAllConnections(); }

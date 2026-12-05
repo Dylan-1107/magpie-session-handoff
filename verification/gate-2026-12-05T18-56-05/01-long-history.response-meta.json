@@ -1,0 +1,9 @@
+{
+  "status": 403,
+  "statusText": "Forbidden",
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "x-request-id": "6609bc05134fe28227ec246c5ac6fa67"
+  },
+  "finishedAt": "2026-12-05T18:56:07.018+08:00"
+}

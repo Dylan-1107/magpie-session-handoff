@@ -4,3 +4,5 @@ state.json
 .upstream/
 .fixture/
 .playwright/
+.codex-gate/
+verification/.runtime/

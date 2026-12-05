@@ -77,8 +77,8 @@
             <section class="card panel overview-note" id="overviewNote">
               <div class="note-ic"><svg><use href="#i-handoff"></use></svg></div>
               <div>
-                <h2>压力到「留意」就开始注入提醒</h2>
-                <p>请求数、轮数或上下文占用任一指标到档，插件会把一段 <code>&lt;session-pressure&gt;</code> 附到当前请求；到「立即交接」时要求模型在下一个检查点写交接文档。监测范围与阈值都在设置里。</p>
+                <h2>85 条回复时自动压缩，压不回再交接</h2>
+                <p>按每次请求携带的 assistant 历史计数，达到阈值先压缩，失败再交接。</p>
               </div>
             </section>
           </div>
@@ -95,8 +95,8 @@
                 <span class="thumb" aria-hidden="true"></span>
                 <button type="button" data-status="" class="on">全部</button>
                 <button type="button" data-status="active">监测中</button>
-                <button type="button" data-status="muted">已忽略</button>
-                <button type="button" data-status="handled">已接手</button>
+                <button type="button" data-status="never">永不交接</button>
+                <button type="button" data-status="handedoff">已交接</button>
               </div>
               <span class="count" id="sessCount"></span>
             </div>
@@ -105,7 +105,7 @@
             <div class="sentinel" id="sessSentinel"></div>
             <div class="empty-state" id="sessEmpty" hidden>
               <b>还没有监测中的会话</b>
-              <span>从本机任一客户端发起带工具的请求，插件开始计数后就会出现在这里。</span>
+              <span>四个受监测模型的会话发起请求后，就会出现在这里。</span>
             </div>
           </div>
         </section>
@@ -200,8 +200,8 @@
             </section>
 
             <section class="card set-card" id="setThresholds">
-              <header class="set-head"><div><h2>阈值</h2><p>三档按顺序递进；任一指标到档即按该档处理。</p></div></header>
-              <div class="th-table" id="thresholdTable"></div>
+              <header class="set-head"><div><h2>阈值</h2><p>只按 assistant 回复数触发。</p></div></header>
+              <div class="compact-form" id="thresholdTable"></div>
               <div class="set-note err" id="thresholdNote" hidden></div>
             </section>
 

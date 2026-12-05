@@ -17,22 +17,12 @@ import {
 import { homedir, hostname } from "node:os";
 import { basename, dirname, isAbsolute, join, resolve, sep } from "node:path";
 
-import { bareModel, LEVELS, rank } from "./pressure.mjs";
+import { bareModel, LEVELS, rank, DEFAULTS, resolveOptions, assess } from "./pressure.mjs";
 
 export const DEFAULT_HANDOFF_DIR = ".magpie/handoffs";
 
 export const UI_DEFAULTS = {
-  enabled: true,
-  models: ["gpt-6.1-sol", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.1-astra"],
-  stepsWatch: 60,
-  stepsSoft: 80,
-  stepsUrgent: 92,
-  turnsWatch: 30,
-  turnsSoft: 50,
-  turnsUrgent: 70,
-  contextWatch: 0.4,
-  contextSoft: 0.6,
-  contextUrgent: 0.85,
+  ...DEFAULTS,
   modelWindows: {},
   handoffDir: DEFAULT_HANDOFF_DIR,
   language: "zh",
@@ -165,15 +155,7 @@ export function normalizeOptions(raw = {}) {
   const out = {
     enabled: pickBool(o.enabled, true),
     models: Array.isArray(o.models) ? o.models.map(String).filter(Boolean) : [...UI_DEFAULTS.models],
-    stepsWatch: Math.floor(pickNumber(o.stepsWatch, 60, 1, 10000)),
-    stepsSoft: Math.floor(pickNumber(o.stepsSoft, 80, 1, 10000)),
-    stepsUrgent: Math.floor(pickNumber(o.stepsUrgent, 92, 1, 10000)),
-    turnsWatch: Math.floor(pickNumber(o.turnsWatch, 30, 1, 10000)),
-    turnsSoft: Math.floor(pickNumber(o.turnsSoft, 50, 1, 10000)),
-    turnsUrgent: Math.floor(pickNumber(o.turnsUrgent, 70, 1, 10000)),
-    contextWatch: pickNumber(o.contextWatch, 0.4, 0.01, 1),
-    contextSoft: pickNumber(o.contextSoft, 0.6, 0.01, 1),
-    contextUrgent: pickNumber(o.contextUrgent, 0.85, 0.01, 1),
+    ...resolveOptions(o),
     modelWindows: isObject(o.modelWindows) ? { ...o.modelWindows } : {},
     handoffDir: pickString(o.handoffDir, DEFAULT_HANDOFF_DIR).trim() || DEFAULT_HANDOFF_DIR,
     language: pickString(o.language, "zh") === "en" ? "en" : "zh",
@@ -187,14 +169,6 @@ export function normalizeOptions(raw = {}) {
     summaryPrefix: "summaries/",
     publishMinutes: Math.floor(pickNumber(o.publishMinutes, 0, 0, 24 * 60)),
   };
-  // The three thresholds are ladders: a later rung never sits under the
-  // one before it, whatever a hand-edited file says.
-  out.stepsSoft = Math.max(out.stepsWatch, out.stepsSoft);
-  out.stepsUrgent = Math.max(out.stepsSoft, out.stepsUrgent);
-  out.turnsSoft = Math.max(out.turnsWatch, out.turnsSoft);
-  out.turnsUrgent = Math.max(out.turnsSoft, out.turnsUrgent);
-  out.contextSoft = Math.max(out.contextWatch, out.contextSoft);
-  out.contextUrgent = Math.max(out.contextSoft, out.contextUrgent);
   return out;
 }
 
@@ -360,12 +334,9 @@ export function sessionViews({ rows, options, events = [], samples = [], catalog
         : windowSize > 0 && Number(row.lastInputTokens) > 0
           ? Number(row.lastInputTokens) / windowSize
           : 0;
-    const stepsLevel = grade(Number(row.steps || 0), o.stepsWatch, o.stepsSoft, o.stepsUrgent);
-    const turnsLevel = grade(Number(row.turns || 0), o.turnsWatch, o.turnsSoft, o.turnsUrgent);
-    const contextLevel = ratio > 0 ? grade(ratio, o.contextWatch, o.contextSoft, o.contextUrgent) : "low";
-    const level = worstLevel(stepsLevel, turnsLevel, contextLevel);
+    const level = assess(row, o).level;
     const evs = eventByKey.get(row.key) ?? [];
-    const injects = evs.filter((e) => e.kind === "inject" || e.kind === "force");
+    const injects = evs.filter((e) => e.kind === "compact" || e.kind === "handoff");
     const todayInjects = injects.filter((e) => Number(e.ts) >= today).length;
     const keySamples = sampleByKey.get(row.key) ?? [];
     if (keySamples.length === 0 && Array.isArray(row.samples)) {
@@ -376,9 +347,9 @@ export function sessionViews({ rows, options, events = [], samples = [], catalog
     const cwdDocs = docsByCwd.get(normalizePath(cwd)) ?? [];
     const lastEvent = evs.length ? Math.max(...evs.map((e) => Number(e.ts) || 0)) : 0;
     const updatedAt = Number(row.updatedAt || row.lastSeenAt || lastEvent || row.createdAt || 0);
-    const status = row.status === "muted" || row.status === "handled" ? row.status : "active";
+    const status = row.status === "handedoff" ? "handedoff" : "active";
     const title = String(row.title || "").trim() || "未命名会话";
-    const score = rank(level) * 1e12 + clamp(ratio, 0, 2) * 1e9 + Number(row.steps || 0) * 1e5;
+    const score = rank(level) * 1e12 + Number(row.replies || 0) * 1e5;
     return {
       key: row.key,
       base: row.base || "",
@@ -394,15 +365,21 @@ export function sessionViews({ rows, options, events = [], samples = [], catalog
       cwdDisplay: displayPath(cwd),
       turns: Number(row.turns || 0),
       steps: Number(row.steps || 0),
+      replies: Number(row.replies || 0),
+      rawReplies: Number(row.rawReplies || 0),
+      compactions: Number(row.compactions || 0),
+      neverHandoff: row.neverHandoff === true,
+      handoffPath: row.handoffPath || "",
+      lastError: row.lastError || "",
+      replyThreshold: o.replyThreshold,
       lastInputTokens: Number(row.lastInputTokens || 0),
       window: windowSize,
       ratio,
       pct: Math.round(ratio * 1000) / 10,
       level,
       levelRank: rank(level),
-      levels: { steps: stepsLevel, turns: turnsLevel, context: contextLevel },
+      levels: {},
       status,
-      force: row.force === true,
       lastInjectedRank: Number(row.lastInjectedRank || 0),
       createdAt: Number(row.createdAt || 0),
       updatedAt,
@@ -415,18 +392,6 @@ export function sessionViews({ rows, options, events = [], samples = [], catalog
   });
 }
 
-function grade(value, watch, soft, urgent) {
-  if (value >= urgent) return "urgent";
-  if (value >= soft) return "recommended";
-  if (value >= watch) return "watch";
-  return "low";
-}
-
-function worstLevel(...levels) {
-  let out = "low";
-  for (const level of levels) if (rank(level) > rank(out)) out = level;
-  return out;
-}
 
 export function sortSessions(list) {
   return [...list].sort(
@@ -440,7 +405,7 @@ export function sortSessions(list) {
 export function filterSessions(list, { q = "", status = "", level = "" } = {}) {
   const needle = String(q ?? "").trim().toLowerCase();
   return list.filter((s) => {
-    if (status && s.status !== status) return false;
+    if (status === "never" ? !s.neverHandoff : status && s.status !== status) return false;
     if (level && s.level !== level) return false;
     if (!needle) return true;
     return [s.title, s.client, s.modelName, s.model, s.cwd, s.key]
@@ -461,7 +426,7 @@ export function overviewView({ sessions, events = [], docs = [], options, machin
     clients.set(name, (clients.get(name) ?? 0) + 1);
   }
   const todayReminders = events.filter(
-    (e) => Number(e.ts) >= today && (e.kind === "inject" || e.kind === "force"),
+    (e) => Number(e.ts) >= today && (e.kind === "compact" || e.kind === "handoff"),
   ).length;
   const todayHandoffs = docs.filter((d) => Number(d.mtime) >= today).length;
   const top = sortSessions(active).slice(0, 6);
@@ -509,6 +474,7 @@ export function sessionDetail({ session, events = [], samples = [], docs = [] })
       steps: Number(s.steps ?? 0),
       turns: Number(s.turns ?? 0),
       ratio: Number(s.ratio ?? 0),
+      replies: Number(s.replies ?? 0),
       level: s.level || "low",
     }))
     .filter((s) => s.ts > 0)
@@ -647,6 +613,8 @@ export function buildLocalSummary({ sessions, docs, events, options, machine }) 
     level: s.level,
     ratio: Math.round(s.ratio * 1000) / 1000,
     steps: s.steps,
+    replies: s.replies,
+    compactions: s.compactions,
     folder: basename(s.cwd || ""),
     updatedAt: s.updatedAt,
   }));
@@ -660,7 +628,7 @@ export function buildLocalSummary({ sessions, docs, events, options, machine }) 
     totalSessions: sessions.length,
     levels,
     todayReminders: events.filter(
-      (e) => Number(e.ts) >= today && (e.kind === "inject" || e.kind === "force"),
+      (e) => Number(e.ts) >= today && (e.kind === "compact" || e.kind === "handoff"),
     ).length,
     todayHandoffs: docs.filter((d) => Number(d.mtime) >= today).length,
     top,

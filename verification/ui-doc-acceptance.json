@@ -1,0 +1,17 @@
+{
+  "pass": true,
+  "records": [
+    {
+      "at": "2026-12-05T19:55:29.473+08:00",
+      "name": "v05-doc-read-light",
+      "screenshot": "screenshots/v05-doc-read-light.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "light",
+      "view": "#docs",
+      "visibleOverflows": []
+    }
+  ]
+}

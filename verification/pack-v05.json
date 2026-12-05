@@ -1,0 +1,116 @@
+[
+  {
+    "id": "magpie-session-handoff@0.5.0",
+    "name": "magpie-session-handoff",
+    "version": "0.5.0",
+    "size": 73400,
+    "unpackedSize": 267419,
+    "shasum": "7b1ddc0453da01e5642ee8b0edcda5894d45f5a2",
+    "integrity": "sha512-g+QUFDwvMQmbi9NXDVJ73Hzz0SAQn24Xtjh3Evh8bVWfseUw+lK2REom3kDm/b7JmO2zBlyzmxu06m0Q5wHjQQ==",
+    "filename": "magpie-session-handoff-0.5.0.tgz",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 1088,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 7049,
+        "mode": 420
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "size": 652,
+        "mode": 420
+      },
+      {
+        "path": "handoff.mjs",
+        "size": 6914,
+        "mode": 420
+      },
+      {
+        "path": "history.mjs",
+        "size": 4929,
+        "mode": 420
+      },
+      {
+        "path": "main.mjs",
+        "size": 1302,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 2061,
+        "mode": 420
+      },
+      {
+        "path": "page/boot.js",
+        "size": 3756,
+        "mode": 420
+      },
+      {
+        "path": "page/bridge.js",
+        "size": 14730,
+        "mode": 420
+      },
+      {
+        "path": "page/icon.svg",
+        "size": 530,
+        "mode": 420
+      },
+      {
+        "path": "page/index.html",
+        "size": 2340,
+        "mode": 420
+      },
+      {
+        "path": "page/ui.css",
+        "size": 46239,
+        "mode": 420
+      },
+      {
+        "path": "page/ui.html",
+        "size": 15031,
+        "mode": 420
+      },
+      {
+        "path": "page/ui.js",
+        "size": 90501,
+        "mode": 420
+      },
+      {
+        "path": "pressure.mjs",
+        "size": 3175,
+        "mode": 420
+      },
+      {
+        "path": "server.mjs",
+        "size": 20209,
+        "mode": 420
+      },
+      {
+        "path": "session-handoff.hooks.mjs",
+        "size": 10192,
+        "mode": 420
+      },
+      {
+        "path": "store.mjs",
+        "size": 21496,
+        "mode": 420
+      },
+      {
+        "path": "summary.mjs",
+        "size": 7019,
+        "mode": 420
+      },
+      {
+        "path": "turn.mjs",
+        "size": 8206,
+        "mode": 420
+      }
+    ],
+    "entryCount": 20,
+    "bundled": []
+  }
+]

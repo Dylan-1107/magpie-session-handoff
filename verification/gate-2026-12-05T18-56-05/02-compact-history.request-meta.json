@@ -1,0 +1,10 @@
+{
+  "url": "http://127.0.0.1:3425/v1/chat/completions",
+  "method": "POST",
+  "headers": {
+    "content-type": "application/json",
+    "x-magpie-session": "handoff-v05-gate-99963af3-7c1e-4ca2-b8ef-4058c5958ad7"
+  },
+  "assistantReplies": 2,
+  "startedAt": "2026-12-05T18:56:07.029+08:00"
+}

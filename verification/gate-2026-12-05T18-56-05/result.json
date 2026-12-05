@@ -1,0 +1,41 @@
+{
+  "startedAt": "2026-12-05T18:56:05.610+08:00",
+  "finishedAt": "2026-12-05T18:56:07.865+08:00",
+  "gateway": "http://127.0.0.1:3425",
+  "model": "xingchiapi/gpt-6.1-sol",
+  "session": "handoff-v05-gate-99963af3-7c1e-4ca2-b8ef-4058c5958ad7",
+  "long": {
+    "name": "01-long-history",
+    "assistantReplies": 101,
+    "status": 403,
+    "statusText": "Forbidden",
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "6609bc05134fe28227ec246c5ac6fa67"
+    },
+    "finishedAt": "2026-12-05T18:56:07.018+08:00",
+    "errorCode": "client_not_allowed",
+    "errorMessage": "星驰: 本站仅支持编程客户端使用：Codex、Claude Code、OpenCode、ZCode、DeepSeek Harness、Hermes Agent、Minis、WorkBuddy、Cursor、pi/omp、Qoder、Kilo、Cline、Roo、Trae、GitHub Copilot、Grok CLI。脚本、SDK 直连和第三方聊天客户端暂不支持 (HTTP 403, client_not_allowed, request id 6609bc05134fe28227ec246c5ac6fa67)",
+    "assistantContent": null,
+    "requestSha256": "664dabcfb8e694b00b5e511b44ca320a3416ae1ef5e07110f3adad486334f7f2",
+    "responseSha256": "f7f7e0ff43575171dd55c5dc086f2245448dfd347064f64bcb81199723f98912"
+  },
+  "short": {
+    "name": "02-compact-history",
+    "assistantReplies": 2,
+    "status": 403,
+    "statusText": "Forbidden",
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "d911673abf27891e22afbe9b3598139e"
+    },
+    "finishedAt": "2026-12-05T18:56:07.863+08:00",
+    "errorCode": "client_not_allowed",
+    "errorMessage": "星驰: 本站仅支持编程客户端使用：Codex、Claude Code、OpenCode、ZCode、DeepSeek Harness、Hermes Agent、Minis、WorkBuddy、Cursor、pi/omp、Qoder、Kilo、Cline、Roo、Trae、GitHub Copilot、Grok CLI。脚本、SDK 直连和第三方聊天客户端暂不支持 (HTTP 403, client_not_allowed, request id d911673abf27891e22afbe9b3598139e)",
+    "assistantContent": null,
+    "requestSha256": "b731931d5856c14cbcf52e50ae5c89d47c82793199e12a1200e2c8a009e51cbe",
+    "responseSha256": "b33bd2d8df00179331cab34d68958f00594b0404f64097a0339c46e1fe4886c9"
+  },
+  "verdict": "STOP",
+  "conclusion": "门禁未通过，不能据此确认按呈上历史压缩可以续命；停止功能施工，保留两组原始证据等待裁决。"
+}

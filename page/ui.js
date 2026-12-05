@@ -18,40 +18,47 @@
       offline: "连接中断",
       refresh: "刷新",
       activeSessions: "活跃会话",
-      todayReminders: "今日提醒",
+      todayReminders: "今日压缩与交接",
       todayHandoffs: "今日交接",
       totalSessions: "会话总数",
       pressureTop: "压力最高",
-      pressureTopSub: "按等级、上下文占用与请求数排序",
+      pressureTopSub: "按 assistant 回复数排序",
       viewAll: "查看全部",
       recentHandoff: "最近一次交接",
       recentHandoffSub: "最新落盘的交接文档",
       allDocs: "全部文档",
-      noRecent: "还没有找到交接文档。模型在「立即交接」档写出文档后，这里会出现最新的一份。",
+      noRecent: "插件生成交接文档后，这里显示最新一份。",
       noSessions: "暂无活跃会话",
-      flowCap: "客户端 → 本机 Magpie → 会话压力",
-      noteTitle: "压力到「留意」就开始注入提醒",
-      noteBody: "请求数、轮数或上下文占用任一指标到档，插件会把一段 <code>&lt;session-pressure&gt;</code> 附到当前请求；到「立即交接」时要求模型在下一个检查点写交接文档。监测范围与阈值都在设置里。",
+      flowCap: "客户端 → 本机 Magpie → 回复状态",
+      noteTitle: "85 条回复时自动压缩，压不回再交接",
+      noteBody: "只数每次请求历史里的 assistant 回复。默认到 85 条自动压缩；重试仍失败，或累计压缩 3 次后再次达到阈值，由插件落盘交接。请求数、用户轮数和上下文只展示。",
       searchSessions: "搜索标题、客户端、模型或目录",
       all: "全部",
       active: "监测中",
-      muted: "已忽略",
-      handled: "已接手",
+      muted: "永不交接",
+      handled: "已交接",
       noMatch: "没有符合筛选的会话",
       noSessionsEmpty: "还没有监测中的会话",
-      noSessionsHint: "从本机任一客户端发起带工具的请求，插件开始计数后就会出现在这里。",
+      noSessionsHint: "四个受监测模型的会话发起请求后，就会出现在这里。",
       listEnd: "没有更多会话了",
       turn: "轮",
       steps: "请求",
       context: "上下文",
       now: "现在",
-      force: "立即提醒",
-      mute: "忽略",
-      handledAction: "标记已接手",
+      force: "立即交接",
+      mute: "永不交接",
+      handledAction: "标记已交接",
       resume: "恢复监测",
-      forceTag: "待提醒",
+      forceTag: "永不交接",
+      replies: "模型回复",
+      compactions: "累计压缩",
+      autoCompact: "自动压缩",
+      replyThreshold: "回复阈值",
+      maxCompactions: "单会话压缩上限",
+      compactModel: "摘要模型",
+      allowHandoff: "允许自动交接",
       detailPressure: "压力曲线",
-      detailPressureSub: "三条指标按各自「立即交接」阈值归一",
+      detailPressureSub: "只展示 assistant 回复数，虚线为压缩阈值",
       noCurve: "还没有采样点；下一次请求后会开始画曲线。",
       facts: "会话信息",
       client: "客户端",
@@ -61,9 +68,9 @@
       tokens: "已用上下文",
       created: "开始于",
       updated: "最后活动",
-      reminders: "提醒次数",
-      events: "提醒记录",
-      noEvents: "还没有注入记录。",
+      reminders: "压缩与交接次数",
+      events: "压缩与交接记录",
+      noEvents: "还没有压缩或交接记录。",
       handoffDoc: "交接文档",
       noDoc: "这个目录下还没有交接文档。",
       noDocs: "还没有交接文档",
@@ -77,7 +84,7 @@
       local: "本机",
       remote: "远程",
       machineSessions: "活跃会话",
-      machineReminders: "今日提醒",
+      machineReminders: "今日压缩与交接",
       machineHandoffs: "今日交接",
       topSession: "压力最高",
       stale: "数据较旧",
@@ -88,16 +95,16 @@
       docsBack: "返回列表",
       docNotFound: "文档读不到了",
       settingsModels: "监测范围",
-      settingsModelsSub: "从本机网关的 /v1/models 目录点选。整家供应商或逐个模型。",
+      settingsModelsSub: "只监测 gpt-6.1-sol、gpt-6.2-sol、gpt-6.2-astra、gpt-6.1-astra。",
       reloadCatalog: "重新读取目录",
       filterCatalog: "筛选供应商或模型",
       allModels: "全部",
       modelsN: "{n} 个模型",
       providerAll: "整家供应商",
-      settingsThresholds: "阈值",
-      settingsThresholdsSub: "三档按顺序递进；任一指标到档即按该档处理。",
+      settingsThresholds: "压缩与交接",
+      settingsThresholdsSub: "达到回复阈值后自动压缩；压缩失败或次数用尽才自动交接。",
       watch: "留意",
-      soft: "建议交接",
+      soft: "待压缩",
       urgent: "立即交接",
       metricSteps: "请求数",
       metricTurns: "轮数",
@@ -108,9 +115,9 @@
       general: "通用",
       generalSub: "总开关与页面语言。",
       enabled: "总开关",
-      enabledHint: "关闭后不计数、不注入，页面仍可查看已有状态。",
+      enabledHint: "关闭后停止自动监测，已有状态仍可查看。",
       language: "语言",
-      languageHint: "提醒块与页面文字的语言。",
+      languageHint: "页面文字的语言。",
       transfer: "汇总传输",
       transferSub: "三台机器通过同一个 S3 / R2 桶的 summaries/ 前缀交换摘要。凭据只保存在本机插件设置里，页面不会回显密钥。",
       endpoint: "Endpoint",
@@ -131,10 +138,10 @@
       saving: "保存中…",
       unsaved: "改动尚未保存",
       saveFailed: "保存失败",
-      invalidThreshold: "三档阈值必须依次递增：留意 < 建议交接 < 立即交接",
-      toastForce: "已请求下一次按「立即交接」注入",
-      toastMute: "已忽略这个会话，不再计数与注入",
-      toastHandled: "已标记为接手，不再计数与注入",
+      invalidThreshold: "回复阈值需为 2–99 的整数，压缩上限为 1–100，摘要模型不能为空。",
+      toastForce: "交接文档已落盘",
+      toastMute: "已开启永不交接，自动压缩照常",
+      toastHandled: "已交接",
       toastResume: "已恢复监测",
       toastPublished: "本机摘要已发布到 summaries/",
       toastTested: "连接正常，summaries/ 下已有 {n} 个对象",
@@ -151,13 +158,13 @@
       daysAgo: "{n} 天前",
       kindInject: "提醒注入",
       kindForce: "强制提醒",
-      kindMute: "忽略",
-      kindHandled: "已接手",
+      kindMute: "永不交接",
+      kindHandled: "已交接",
       kindResume: "恢复",
       kindConsumed: "已消费",
       levelLow: "正常",
       levelWatch: "留意",
-      levelRecommended: "建议交接",
+      levelRecommended: "待压缩",
       levelUrgent: "立即交接",
       settingsSaved: "设置已保存",
       standalone: "独立服务",
@@ -180,40 +187,47 @@
       offline: "Disconnected",
       refresh: "Refresh",
       activeSessions: "Active sessions",
-      todayReminders: "Reminders today",
+      todayReminders: "Compactions / handoffs today",
       todayHandoffs: "Handoffs today",
       totalSessions: "All sessions",
       pressureTop: "Highest pressure",
-      pressureTopSub: "By level, context and request count",
+      pressureTopSub: "By assistant replies in the presented history",
       viewAll: "View all",
       recentHandoff: "Latest handoff",
       recentHandoffSub: "The newest document on this computer",
       allDocs: "All documents",
-      noRecent: "No handoff document yet. The newest one appears here once a model writes it at urgent pressure.",
+      noRecent: "The newest document appears here after the plugin writes a handoff.",
       noSessions: "No active sessions",
       flowCap: "Clients → this Magpie → pressure",
-      noteTitle: "A reminder starts at Watch",
-      noteBody: "When any of requests, turns or context reaches its threshold, the plugin appends a <code>&lt;session-pressure&gt;</code> block to the current request; at urgent it asks the model to write a handoff document at the next checkpoint. Scope and thresholds live in Settings.",
+      noteTitle: "Compact at 85 replies; hand off when compaction cannot continue",
+      noteBody: "Only assistant replies in the presented history trigger actions. At 85 replies, compact automatically. After failed retries or the compaction limit, the plugin writes a handoff document.",
       searchSessions: "Search title, client, model or folder",
       all: "All",
       active: "Watching",
-      muted: "Muted",
-      handled: "Handled",
+      muted: "Never hand off",
+      handled: "Handed off",
       noMatch: "No session matches these filters",
       noSessionsEmpty: "No watched sessions yet",
-      noSessionsHint: "Start a request with tools from any client on this computer; it appears here once the plugin counts it.",
+      noSessionsHint: "Send a request using one of the four watched models to see it here.",
       listEnd: "No more sessions",
       turn: "turns",
       steps: "requests",
       context: "context",
       now: "now",
-      force: "Remind now",
-      mute: "Mute",
+      force: "Hand off now",
+      mute: "Never hand off",
       handledAction: "Mark handled",
       resume: "Resume watching",
-      forceTag: "pending",
+      forceTag: "Never hand off",
+      replies: "Assistant replies",
+      compactions: "Compactions",
+      autoCompact: "Auto compact",
+      replyThreshold: "Reply threshold",
+      maxCompactions: "Compaction limit",
+      compactModel: "Summary model",
+      allowHandoff: "Allow auto handoff",
       detailPressure: "Pressure curve",
-      detailPressureSub: "Each metric is scaled to its own urgent threshold",
+      detailPressureSub: "Assistant replies only; the dashed line is the compaction threshold",
       noCurve: "No samples yet. The curve starts after the next request.",
       facts: "Session",
       client: "Client",
@@ -225,7 +239,7 @@
       updated: "Last activity",
       reminders: "Reminders",
       events: "Reminder log",
-      noEvents: "No injections yet.",
+      noEvents: "No compactions or handoffs yet.",
       handoffDoc: "Handoff document",
       noDoc: "No handoff document in this folder yet.",
       noDocs: "No handoff documents yet",
@@ -239,7 +253,7 @@
       local: "This computer",
       remote: "Remote",
       machineSessions: "Active sessions",
-      machineReminders: "Reminders today",
+      machineReminders: "Compactions / handoffs today",
       machineHandoffs: "Handoffs today",
       topSession: "Highest pressure",
       stale: "Older data",
@@ -256,8 +270,8 @@
       allModels: "All",
       modelsN: "{n} models",
       providerAll: "Whole provider",
-      settingsThresholds: "Thresholds",
-      settingsThresholdsSub: "Three rungs in order; whichever metric reaches a rung uses that level.",
+      settingsThresholds: "Compaction and handoff",
+      settingsThresholdsSub: "Compact at the reply threshold. Hand off after failed retries or the compaction limit.",
       watch: "Watch",
       soft: "Handoff soon",
       urgent: "Handoff now",
@@ -270,7 +284,7 @@
       general: "General",
       generalSub: "Master switch and page language.",
       enabled: "Master switch",
-      enabledHint: "Off: no counting and no injection; existing state stays visible.",
+      enabledHint: "Off: stop automatic monitoring; existing state stays visible.",
       language: "Language",
       languageHint: "The language of the pressure block and the page.",
       transfer: "Summary transfer",
@@ -295,7 +309,7 @@
       saveFailed: "Save failed",
       invalidThreshold: "Thresholds must increase: Watch < Handoff soon < Handoff now",
       toastForce: "The next eligible request will carry an urgent reminder",
-      toastMute: "Muted: no more counting or reminders",
+      toastMute: "Automatic handoff disabled; compaction continues",
       toastHandled: "Handled: no more counting or reminders",
       toastResume: "Watching again",
       toastPublished: "This computer's summary is published under summaries/",
@@ -624,7 +638,7 @@
     return `${(n / 1024 / 1024).toFixed(1)} ${t("mb")}`;
   }
   const levelName = (lv) => t("level" + lv.charAt(0).toUpperCase() + lv.slice(1));
-  const statusName = (s) => (s === "muted" ? t("muted") : s === "handled" ? t("handled") : t("active"));
+  const statusName = (s) => (s === "handedoff" ? t("handled") : t("active"));
 
   function addClock(ts) {
     return new Date(Number(ts)).toLocaleTimeString(S.lang === "zh" ? "zh-CN" : "en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -985,45 +999,42 @@
     const who = el("div", "who");
     const title = el("div", "title");
     title.append(document.createTextNode(s.title));
-    if (s.force) title.append(el("span", "force-tag", t("forceTag")));
+    if (s.neverHandoff) title.append(el("span", "force-tag", t("forceTag")));
     if (s.status !== "active") title.append(el("span", "status-tag", statusName(s.status)));
     who.append(title);
     const sub = el("div", "sub");
     sub.append(document.createTextNode(s.client));
     sub.append(el("span", "sep", "·"), document.createTextNode(s.modelName || s.model || t("unknown")));
     if (s.cwdShort) sub.append(el("span", "sep", "·"), document.createTextNode(s.cwdShort));
-    sub.append(el("span", "sep", "·"), document.createTextNode(`${fmtN(s.turns)} ${t("turn")} / ${fmtN(s.steps)} ${t("steps")}`));
+    sub.append(el("span", "sep", "·"), document.createTextNode(`${fmtN(s.replies)} ${t("replies")} · ${fmtN(s.compactions)} ${t("compactions")} · ${fmtN(s.steps)} ${t("steps")}（只读）`));
     who.append(sub);
     const mctx = el("span", "mctx");
     const mbar = el("span", "mbar");
     const mfill = el("i", s.level);
-    mfill.style.width = `${Math.max(2, Math.min(100, s.pct))}%`;
+    mfill.style.width = `${Math.max(2, Math.min(100, s.replies / s.replyThreshold * 100))}%`;
     mbar.append(mfill);
-    mctx.append(mbar, el("b", null, fmtPct(s.pct)));
+    mctx.append(mbar, el("b", null, `${fmtN(s.replies)}/${s.replyThreshold}`));
     who.append(mctx);
     const ctx = el("div", "ctx");
     const bar = el("div", "ctxbar");
     const fill = el("i", s.level);
-    fill.style.width = `${Math.max(1.5, Math.min(100, s.pct))}%`;
+    fill.style.width = `${Math.max(1.5, Math.min(100, s.replies / s.replyThreshold * 100))}%`;
     bar.append(fill);
     const ctxnum = el("div", "ctxnum");
-    ctxnum.append(el("span", null, t("context")), el("b", null, fmtPct(s.pct)));
+    ctxnum.append(el("span", null, t("replies")), el("b", null, `${fmtN(s.replies)}/${s.replyThreshold}`));
     ctx.append(bar, ctxnum);
-    const pill = el("span", "lvpill " + s.level, levelName(s.level));
+    const pill = el("span", "lvpill " + s.level, s.status === "handedoff" ? t("handled") : levelName(s.level));
     const when = el("div", "when", relTime(s.updatedAt));
     const actions = el("div", "actions");
     if (s.status === "active") {
-      const force = btn("", "", t("force"));
-      force.dataset.act = "force";
-      force.append(icon("bell"));
-      if (s.force) force.classList.add("on");
-      const mute = btn("", "", t("mute"));
-      mute.dataset.act = "mute";
-      mute.append(icon("mute"));
-      const handled = btn("", "", t("handledAction"));
-      handled.dataset.act = "handled";
-      handled.append(icon("check"));
-      actions.append(force, mute, handled);
+      const handoff = btn("", "", t("force"));
+      handoff.dataset.act = "handoff";
+      handoff.append(icon("handoff"));
+      const never = btn(s.neverHandoff ? "on" : "", "", s.neverHandoff ? t("allowHandoff") : t("mute"));
+      never.dataset.act = s.neverHandoff ? "allow" : "never";
+      never.setAttribute("aria-pressed", String(s.neverHandoff));
+      never.append(icon("mute"));
+      actions.append(handoff, never);
     } else {
       const resume = btn("", "", t("resume"));
       resume.dataset.act = "resume";
@@ -1138,7 +1149,10 @@
     fact(t("model"), s.modelName || s.model || "—");
     fact(t("folder"), s.cwdDisplay || s.cwd || "—");
     fact(t("window"), s.window ? fmtCompact(s.window) + " tokens" : "—");
-    fact(t("tokens"), s.lastInputTokens ? `${fmtCompact(s.lastInputTokens)} (${fmtPct(s.pct)})` : "—");
+    fact(t("tokens"), s.lastInputTokens ? `${fmtCompact(s.lastInputTokens)} (${fmtPct(s.ratio)})` : "—");
+    fact(t("replies"), `${s.replies} / ${s.replyThreshold}`);
+    fact(t("compactions"), fmtN(s.compactions));
+    if (s.lastError) fact("最近错误", s.lastError);
     fact(t("turn"), fmtN(s.turns));
     fact(t("steps"), fmtN(s.steps));
     fact(t("reminders"), fmtN(s.reminders));
@@ -1151,7 +1165,13 @@
     if (!events.length) return el("div", "detail-muted", t("noEvents"));
     const box = el("div", "event-list");
     const names = {
-      inject: t("kindInject"),
+      compact: "自动压缩",
+      "compact-failed": "压缩失败",
+      handoff: "已交接",
+      never: "永不交接",
+      allow: "允许交接",
+      error: "处理失败",
+      "history-reset": "客户端历史已变更",
       force: t("kindForce"),
       mute: t("kindMute"),
       handled: t("kindHandled"),
@@ -1164,7 +1184,7 @@
       const row = el("div", "event");
       const when = el("span", "when", fmtDate(e.ts));
       const kind = el("span", "kind " + (e.kind || ""), names[e.kind] || e.kind || "—");
-      const what = el("span", "what", `${levelName(e.level || "low")} · ${fmtN(e.steps)} ${t("steps")} · ${fmtPct((e.ratio || 0) * 100)}`);
+      const what = el("span", "what", e.kind === "compact" ? `${e.before} → ${e.after} 条回复 · 累计 ${e.compactions} 次` : e.error || e.reason || `${fmtN(e.replies)} 条回复`);
       row.append(when, kind, what);
       box.append(row);
     }
@@ -1180,7 +1200,7 @@
       s.append(i, document.createTextNode(label));
       return s;
     };
-    box.append(item("var(--accent)", t("metricContext")), item("var(--c1)", t("metricSteps")), item("var(--amber)", t("metricTurns")));
+    box.append(item("var(--accent)", t("replies")));
     return box;
   }
 
@@ -1218,11 +1238,7 @@
       const t1 = Number(samples[samples.length - 1].ts);
       const span = Math.max(1, t1 - t0);
       const x = (ts) => pad.l + innerW * ((ts - t0) / span);
-      const series = [
-        { key: "ratio", cls: "ctx", denom: thresholds.contextUrgent, area: true },
-        { key: "steps", cls: "steps", denom: thresholds.stepsUrgent },
-        { key: "turns", cls: "turns", denom: thresholds.turnsUrgent },
-      ];
+      const series = [{ key: "replies", cls: "ctx", denom: thresholds.replyThreshold, area: true }];
       const points = {};
       for (const s of samples) {
         for (const ser of series) {
@@ -1271,7 +1287,7 @@
         }
       }
       const bx = geom.x(Number(best.ts));
-      const by = geom.y(Number(best.ratio) / Math.max(1, thresholds.contextUrgent));
+      const by = geom.y(Number(best.replies) / thresholds.replyThreshold);
       geom.hline.setAttribute("x1", bx);
       geom.hline.setAttribute("x2", bx);
       geom.hline.style.opacity = "1";
@@ -1279,7 +1295,7 @@
       geom.hdot.setAttribute("cy", by);
       geom.hdot.style.opacity = "1";
       tip.hidden = false;
-      tip.textContent = `${addClock(best.ts)} · ${levelName(best.level)} · ${t("context")} ${fmtPct((best.ratio || 0) * 100)} · ${fmtN(best.steps)} ${t("steps")} · ${fmtN(best.turns)} ${t("turn")}`;
+      tip.textContent = `${addClock(best.ts)} · ${fmtN(best.replies)} ${t("replies")}`;
       const left = (bx / geom.W) * rect.width;
       tip.style.left = Math.max(4, Math.min(rect.width - 150, left + 8)) + "px";
       tip.style.top = "4px";
@@ -1299,12 +1315,7 @@
 
   function currentThresholds(session) {
     const o = S.options || {};
-    const model = session?.model || "";
-    return {
-      stepsUrgent: Number(o.stepsUrgent) || 92,
-      turnsUrgent: Number(o.turnsUrgent) || 70,
-      contextUrgent: Number(o.contextUrgent) || 0.85,
-    };
+    return { replyThreshold: Number(o.replyThreshold || session?.replyThreshold || 85) };
   }
 
   async function act(key, action) {
@@ -1313,16 +1324,15 @@
       if (!res?.ok) throw new Error(res?.error || "action failed");
       const item = S.sessions.items.find((s) => s.key === key);
       if (item) {
-        if (action === "mute") item.status = "muted";
-        else if (action === "handled") item.status = "handled";
-        else if (action === "resume" || action === "unmute" || action === "unhandle") item.status = "active";
-        else if (action === "force") item.force = true;
+        item.status = res.status || item.status;
+        item.neverHandoff = res.neverHandoff ?? item.neverHandoff;
       }
       renderSessions();
       if (S.sessions.detailKey === key && S.sessions.detail) {
         S.sessions.detail.session.status = item?.status || S.sessions.detail.session.status;
       }
-      toast(action === "force" ? t("toastForce") : action === "mute" ? t("toastMute") : action === "handled" ? t("toastHandled") : t("toastResume"));
+      toast(action === "handoff" ? t("toastForce") : action === "never" ? "已开启永不交接，自动压缩照常" : action === "allow" ? "已允许自动交接" : t("toastResume"));
+      loadSessions(true);
       loadOverview();
     } catch (e) {
       toast(`${t("saveFailed")}: ${e?.message || e}`, true);
@@ -1680,6 +1690,8 @@
       if (!S.catalog || forceCatalog) {
         try {
           S.catalog = await api("api/catalog" + (forceCatalog ? "?force=1" : ""));
+          const allowed = new Set(["gpt-6.1-sol", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.1-astra"]);
+          S.catalog.providers = (S.catalog.providers || []).map(p => ({ ...p, models: p.models.filter(m => allowed.has(m.bare)) })).filter(p => p.models.length);
           S.catalogAt = Date.now();
           S.catalogError = S.catalog?.error ? String(S.catalog.error) : "";
           S.catalog.providers?.forEach((p) => {
@@ -1857,72 +1869,41 @@
     renderProviders();
   }
 
-  // 阈值矩阵：三行指标 × 三档，下拉选值；顺序合法性在改动和保存时校验。
-  const THRESHOLD_LEVELS = ["Watch", "Soft", "Urgent"];
-  const THRESHOLD_CHOICES = {
-    steps: [5, 10, 15, 20, 30, 40, 50, 60, 65, 70, 75, 80, 85, 90, 92, 95, 100, 120, 150, 200, 300],
-    turns: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 90, 100, 150],
-    context: [0.1, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95],
-  };
-
-  function fmtThreshold(key, value) {
-    return key === "context" ? `${Math.round(value * 100)}%` : fmtN(value);
-  }
-
+  // 单一回复阈值；请求、轮数、上下文不进入设置或动作判断。
   function renderThresholds() {
-    const box = $("#thresholdTable");
-    const d = S.settings.draft;
+    const box = $("#thresholdTable"), d = S.settings.draft;
     if (!box || !d) return;
-    const frag = document.createDocumentFragment();
-    const head = el("div", "th-row th-head");
-    head.append(el("span", "th-name", ""));
-    for (const lv of THRESHOLD_LEVELS) head.append(el("span", "th-col", t(lv.toLowerCase())));
-    frag.append(head);
-    for (const m of [
-      { key: "steps", name: t("thSteps") },
-      { key: "turns", name: t("thTurns") },
-      { key: "context", name: t("thContext") },
-    ]) {
-      const row = el("div", "th-row");
-      row.append(el("span", "th-name", m.name));
-      for (const lv of THRESHOLD_LEVELS) {
-        const field = m.key + lv;
-        const current = Number(d[field]);
-        const select = document.createElement("select");
-        select.className = "select";
-        select.setAttribute("aria-label", `${m.name} · ${t(lv.toLowerCase())}`);
-        const values = [...new Set([...THRESHOLD_CHOICES[m.key], current])].sort((a, b) => a - b);
-        for (const value of values) {
-          const option = document.createElement("option");
-          option.value = String(value);
-          option.textContent = fmtThreshold(m.key, value);
-          option.selected = value === current;
-          select.append(option);
-        }
-        select.addEventListener("change", () => {
-          d[field] = Number(select.value);
-          markDirty();
-          validateThresholds();
-        });
-        row.append(select);
-      }
-      frag.append(row);
+    box.replaceChildren();
+    for (const [key, type, min, max] of [["replyThreshold", "number", 2, 99], ["maxCompactions", "number", 1, 100], ["compactModel", "text"]]) {
+      const row = el("label", "form-row");
+      const field = document.createElement("input");
+      field.type = type;
+      field.id = key;
+      field.value = d[key] ?? (key === "replyThreshold" ? 85 : key === "maxCompactions" ? 3 : "");
+      if (min) { field.min = min; field.max = max; field.step = "1"; }
+      field.addEventListener("input", () => { d[key] = type === "number" ? Number(field.value) : field.value; markDirty(); validateThresholds(); });
+      row.append(el("span", null, t(key)), field);
+      box.append(row);
     }
-    box.replaceChildren(frag);
+    const row = el("div", "pref-row");
+    const label = el("div", "who");
+    label.append(el("b", null, t("autoCompact")), el("span", null, "关闭后停止自动压缩；立即交接和已达次数上限的交接仍可用。"));
+    const toggle = btn("lib-switch" + (d.autoCompact ? " on" : ""), "", t("autoCompact"));
+    toggle.id = "autoCompactSwitch";
+    toggle.setAttribute("role", "switch");
+    toggle.setAttribute("aria-label", t("autoCompact"));
+    toggle.setAttribute("aria-checked", String(Boolean(d.autoCompact)));
+    toggle.addEventListener("click", () => { d.autoCompact = !d.autoCompact; markDirty(); renderThresholds(); });
+    row.append(label, toggle);
+    box.append(row);
     validateThresholds();
   }
-
   function thresholdsValid(d) {
-    return ["steps", "turns", "context"].every(
-      (key) =>
-        Number(d[key + "Watch"]) < Number(d[key + "Soft"]) &&
-        Number(d[key + "Soft"]) < Number(d[key + "Urgent"]),
-    );
+    return Number.isInteger(Number(d.replyThreshold)) && d.replyThreshold >= 2 && d.replyThreshold <= 99 &&
+      Number.isInteger(Number(d.maxCompactions)) && d.maxCompactions >= 1 && d.maxCompactions <= 100 && Boolean(d.compactModel?.trim());
   }
-
   function validateThresholds() {
-    const note = $("#thresholdNote");
-    const d = S.settings.draft;
+    const note = $("#thresholdNote"), d = S.settings.draft;
     if (!note || !d) return true;
     const ok = thresholdsValid(d);
     note.hidden = ok;
@@ -1996,15 +1977,13 @@
       const payload = {
         enabled: Boolean(d.enabled),
         models,
-        stepsWatch: Number(d.stepsWatch),
-        stepsSoft: Number(d.stepsSoft),
-        stepsUrgent: Number(d.stepsUrgent),
-        turnsWatch: Number(d.turnsWatch),
-        turnsSoft: Number(d.turnsSoft),
-        turnsUrgent: Number(d.turnsUrgent),
-        contextWatch: Number(d.contextWatch),
-        contextSoft: Number(d.contextSoft),
-        contextUrgent: Number(d.contextUrgent),
+        replyThreshold: Number(d.replyThreshold),
+        autoCompact: Boolean(d.autoCompact),
+        maxCompactions: Number(d.maxCompactions),
+        compactModel: d.compactModel.trim(),
+        keepRecent: Number(d.keepRecent || 6),
+        compactTimeoutMs: Number(d.compactTimeoutMs || 12000),
+        gatewayTimeoutMs: 30000,
         modelWindows: windows,
         handoffDir: d.handoffDir,
         language: d.language,
@@ -2034,15 +2013,15 @@
       const saved = await api("api/options", { method: "POST", body: JSON.stringify(payload) });
       if (hasBridge && typeof window.magpie.options.set === "function") {
         const next = { ...(official || {}), ...payload };
+        for (const field of Object.keys(next)) if (/^(steps|turns|context)(Watch|Soft|Urgent)$/.test(field)) delete next[field];
         if (!payload.summarySecretKey) next.summarySecretKey = official?.summarySecretKey || "";
         await window.magpie.options.set(next);
       }
       S.options = { ...saved };
       S.settings.draft = { ...saved, summarySecretKeyInput: "" };
       S.settings.dirty = false;
-      renderForm();
-      renderSaveBar();
-      renderChips();
+      // 保存后草稿对象已更换，控件与闭包也必须一同重建。
+      renderSettings();
       if (!quiet) toast(t("settingsSaved"));
       return true;
     } catch (e) {
@@ -2154,7 +2133,7 @@
       if (actBtn) {
         e.stopPropagation();
         const row = actBtn.closest(".sess");
-        if (row) act(row.dataset.key, actBtn.dataset.act);
+        if (row) { actBtn.disabled = true; act(row.dataset.key, actBtn.dataset.act).finally(() => { actBtn.disabled = false; }); }
         return;
       }
       const head = e.target.closest(".sess-head");

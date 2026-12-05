@@ -1,0 +1,28 @@
+
+> magpie-session-handoff@0.5.0 test
+> node test.mjs
+
+PASS 01 chat 历史回复计数，含工具循环
+PASS 02 responses 历史回复计数，含工具循环
+PASS 03 anthropic 历史回复计数，含工具循环
+PASS 04 Responses 文本块、并行工具调用、reasoning 与工具输出不重复计数
+PASS 05 84 不动作、85 压缩；steps/turns/context 永不触发
+PASS 06 同一历史重试不累计回复；onResponse 不加数
+PASS 07 chat 85 条触发真实 hook 压缩，保留近期工具配对及系统要求
+PASS 08 responses 85 条触发真实 hook 压缩，保留近期工具配对及系统要求
+PASS 09 anthropic 85 条触发真实 hook 压缩，保留近期工具配对及系统要求
+PASS 10 同会话并发请求只压缩一次
+PASS 11 累计压缩三次后再次达到 85，自动六节交接落盘
+PASS 12 压缩调用重试两次失败后立即交接，无需会话模型写文档
+PASS 13 一次摘要失败后重试成功，压缩次数只加一
+PASS 14 空摘要重试失败会交接；宿主取消不提交压缩结果
+PASS 15 重启进程后摘要投影、压缩次数和永不交接开关仍生效
+PASS 16 永不交接：超过三次仍压缩，失败也不自动交接，手动仍可交接
+PASS 17 关闭自动压缩只停压缩，不新增交接触发条件；次数上限仍有效
+PASS 18 子线程按自身历史独立计数和压缩次数
+PASS 19 客户端自行压缩或编辑历史后不误套旧摘要
+PASS 20 只监测指定四个模型，缺失 cwd 不谎报已交接
+PASS 21 立即交接 HTTP 后端入口真实生成文件；永不交接入口有效
+PASS 22 UI 与落盘事件只由回复数分档，压缩前后与北京时间可追溯
+all tests passed (22 checks)
+证据目录：D:\muse\Orca\magpie-session-handoff\handoff-v05\verification\.runtime\test-GAVbpR

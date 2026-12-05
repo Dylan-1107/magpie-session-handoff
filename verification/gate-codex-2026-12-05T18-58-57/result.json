@@ -1,0 +1,43 @@
+{
+  "startedAt": "2026-12-05T18:58:57.987+08:00",
+  "finishedAt": "2026-12-05T19:00:43.287+08:00",
+  "session": "c2c338bf-b600-418d-b81a-506fde1c772f",
+  "model": "xingchiapi/gpt-6.1-sol",
+  "method": "真实 Codex CLI 0.174.0，隔离 CODEX_HOME，重放合成历史，透明本机记录器原样转发",
+  "long": {
+    "name": "01-long-history",
+    "forwarded": true,
+    "assistantReplies": 101,
+    "status": 200,
+    "finishedAt": "2026-12-05T18:59:08.580+08:00",
+    "headers": {
+      "content-type": "text/event-stream; charset=utf-8"
+    },
+    "errorCode": "session_turn_limit_exceeded",
+    "outputText": "",
+    "requestSha256": "a00821dc7685705a26eaf773b74c28ce832c0ded520716cec4cec26d392236c3",
+    "responseSha256": "53a6c1d81bb418006bdf2b45b8ef917ac9f68551edef6eeb3b4df8f80095163e",
+    "cliExit": 1,
+    "upstreamStatus": 400,
+    "completed": false
+  },
+  "short": {
+    "name": "02-compact-history",
+    "forwarded": true,
+    "assistantReplies": 2,
+    "status": 200,
+    "finishedAt": "2026-12-05T19:00:43.040+08:00",
+    "headers": {
+      "content-type": "text/event-stream; charset=utf-8"
+    },
+    "errorCode": null,
+    "outputText": "OK",
+    "requestSha256": "1b28d2785521c2d12e88dff7d62775f90ac317cde75a0ea731c1a3772f291152",
+    "responseSha256": "661c536f8751ce18598626047c3f6fee5ddca5bed199533988dc02766e5f2884",
+    "cliExit": 0,
+    "upstreamStatus": null,
+    "completed": true
+  },
+  "verdict": "PASS",
+  "conclusion": "101 条 assistant 历史被上限拒绝；同一会话换摘要加 2 条回复成功，门禁通过。"
+}

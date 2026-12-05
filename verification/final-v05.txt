@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-05T20:07:07.873+08:00",
+  "pass": true,
+  "version": "0.5.0",
+  "branch": "Dylan-1107/handoff-v05",
+  "base": "f33cda8",
+  "rawGateHashes": "PASS (4 SHA-256)",
+  "rawGateIndexHashes": "4 verified",
+  "sourceWhitespace": "PASS (working tree + index; byte-exact evidence excluded)",
+  "oldThresholdFields": "removed",
+  "watchedModels": 4,
+  "packageFiles": 20,
+  "scannedFiles": 134,
+  "r2Transport": "summary.mjs unchanged",
+  "secretPatternScan": "no matches"
+}

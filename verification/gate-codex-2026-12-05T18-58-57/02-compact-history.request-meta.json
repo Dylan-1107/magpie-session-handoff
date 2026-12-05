@@ -1,0 +1,12 @@
+{
+  "url": "http://127.0.0.1:3425/v1/responses",
+  "method": "POST",
+  "startedAt": "2026-12-05T18:59:08.799+08:00",
+  "assistantReplies": 2,
+  "model": "xingchiapi/gpt-6.1-sol",
+  "headers": {
+    "user-agent": "codex_exec/0.174.0 (Windows 10.0.26300; x86_64) dumb (codex_exec; 0.174.0)",
+    "x-magpie-session": "c2c338bf-b600-418d-b81a-506fde1c772f",
+    "originator": "codex_cli_rs"
+  }
+}

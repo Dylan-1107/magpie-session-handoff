@@ -1,7 +1,7 @@
 {
   "name": "magpie-session-handoff",
-  "version": "0.4.0",
-  "description": "Pressure-aware session handoff for the Magpie gateway: counts turns, steps and context per conversation, appends a <session-pressure> block so the model writes a handoff document before the session cap hits, and draws the five views of 会话交接 in Magpie.",
+  "version": "0.5.0",
+  "description": "按请求历史中的 assistant 回复数自动压缩续命，压缩失败或次数用尽时自动落盘六节交接文档。",
   "type": "module",
   "main": "main.mjs",
   "files": [
@@ -15,7 +15,9 @@
     "page",
     "README.md",
     "LICENSE",
-    "THIRD_PARTY_NOTICES.md"
+    "THIRD_PARTY_NOTICES.md",
+    "history.mjs",
+    "handoff.mjs"
   ],
   "scripts": {
     "test": "node test.mjs",
@@ -54,15 +56,6 @@
         "gpt-6.2-astra",
         "gpt-6.1-astra"
       ],
-      "stepsWatch": 60,
-      "stepsSoft": 80,
-      "stepsUrgent": 92,
-      "turnsWatch": 30,
-      "turnsSoft": 50,
-      "turnsUrgent": 70,
-      "contextWatch": 0.4,
-      "contextSoft": 0.6,
-      "contextUrgent": 0.85,
       "modelWindows": {
         "gpt-6.1-sol": 1050000,
         "gpt-6.2-sol": 1050000,
@@ -78,7 +71,14 @@
       "summaryBucket": "",
       "summaryAccessKey": "",
       "summarySecretKey": "",
-      "publishMinutes": 0
+      "publishMinutes": 0,
+      "replyThreshold": 85,
+      "autoCompact": true,
+      "maxCompactions": 3,
+      "keepRecent": 6,
+      "compactModel": "auto/deepseek-v4.1-flash-1017",
+      "compactTimeoutMs": 12000,
+      "gatewayTimeoutMs": 30000
     }
   }
 }

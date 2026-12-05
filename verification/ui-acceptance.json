@@ -1,0 +1,157 @@
+{
+  "at": "2026-12-05T19:50:00.359+08:00",
+  "page": "54351d6b-6ac2-4a55-b327-a7cf52ffd488",
+  "pass": true,
+  "settings": {
+    "replyThreshold": 85,
+    "maxCompactions": 3,
+    "autoCompact": true
+  },
+  "handoff": {
+    "key": "s:fixture-0012|main",
+    "status": "handedoff",
+    "evidence": "ui-click-handoff.md"
+  },
+  "records": [
+    {
+      "at": "2026-12-05T19:49:38.963+08:00",
+      "name": "v05-settings-light",
+      "screenshot": "screenshots/v05-settings-light.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "light",
+      "view": "#settings",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-05T19:49:41.098+08:00",
+      "name": "v05-overview-light",
+      "screenshot": "screenshots/v05-overview-light.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "light",
+      "view": "#overview",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-05T19:49:44.708+08:00",
+      "name": "v05-never-handoff-light",
+      "screenshot": "screenshots/v05-never-handoff-light.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "light",
+      "view": "#sessions",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-05T19:49:47.016+08:00",
+      "name": "v05-handedoff-light",
+      "screenshot": "screenshots/v05-handedoff-light.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "light",
+      "view": "#sessions",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-05T19:49:49.380+08:00",
+      "name": "v05-never-filter-light",
+      "screenshot": "screenshots/v05-never-filter-light.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "light",
+      "view": "#sessions",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-05T19:49:51.451+08:00",
+      "name": "v05-summary-light",
+      "screenshot": "screenshots/v05-summary-light.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "light",
+      "view": "#summary",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-05T19:49:52.948+08:00",
+      "name": "v05-docs-light",
+      "screenshot": "screenshots/v05-docs-light.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "light",
+      "view": "#docs",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-05T19:49:55.456+08:00",
+      "name": "v05-settings-dark",
+      "screenshot": "screenshots/v05-settings-dark.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "dark",
+      "view": "#settings",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-05T19:49:56.965+08:00",
+      "name": "v05-sessions-dark",
+      "screenshot": "screenshots/v05-sessions-dark.png",
+      "width": 900,
+      "height": 540,
+      "scrollWidth": 900,
+      "bodyWidth": 900,
+      "theme": "dark",
+      "view": "#sessions",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-05T19:49:58.205+08:00",
+      "name": "v05-sessions-narrow",
+      "screenshot": "screenshots/v05-sessions-narrow.png",
+      "width": 390,
+      "height": 540,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "theme": "dark",
+      "view": "#sessions",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-05T19:50:00.019+08:00",
+      "name": "v05-settings-narrow",
+      "screenshot": "screenshots/v05-settings-narrow.png",
+      "width": 390,
+      "height": 540,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "theme": "dark",
+      "view": "#settings",
+      "visibleOverflows": []
+    },
+    {
+      "at": "2026-12-05T19:50:00.359+08:00",
+      "kind": "console",
+      "result": {
+        "entries": [],
+        "truncated": false
+      }
+    }
+  ]
+}

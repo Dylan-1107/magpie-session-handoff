@@ -42,6 +42,7 @@ import {
   writeOptionsFile,
 } from "./store.mjs";
 import { publishSummaryObject, readSummaries, summaryConfig, testSummaryStorage } from "./summary.mjs";
+import { adminInit as initHooks, adminAction as actHooks } from "./session-handoff.hooks.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const PAGE_DIR = join(ROOT, "page");
@@ -244,53 +245,6 @@ export function createService(rawOptions = {}, admin = null, env = {}) {
     return buildLocalSummary({ sessions, docs, events, options, machine: machineName() });
   }
 
-  function fileAction(key, action) {
-    const rows = currentRows();
-    const row = rows.find((r) => r.key === key);
-    if (!row) return { ok: false, error: "unknown session" };
-    const now = Date.now();
-    switch (action) {
-      case "force":
-        if (row.status === "muted" || row.status === "handled") return { ok: false, error: "session is not active" };
-        row.force = true;
-        row.forceAt = now;
-        break;
-      case "mute":
-        row.status = "muted";
-        row.force = false;
-        row.mutedAt = now;
-        break;
-      case "handled":
-        row.status = "handled";
-        row.force = false;
-        row.handledAt = now;
-        break;
-      case "resume":
-      case "unmute":
-      case "unhandle":
-        row.status = "active";
-        row.resumedAt = now;
-        break;
-      default:
-        return { ok: false, error: "unknown action" };
-    }
-    row.updatedAt = now;
-    writeAtomic(statePathOf(options), JSON.stringify(rows));
-    try {
-      const line = JSON.stringify({
-        ts: now,
-        key,
-        level: row.level || "low",
-        steps: row.steps || 0,
-        turns: row.turns || 0,
-        ratio: row.ratio || 0,
-        kind: action,
-      });
-      appendFileSync(sidePath(options, "events.jsonl"), line + "\n");
-    } catch {}
-    return { ok: true, key, action, status: row.status || "active", force: row.force === true };
-  }
-
   const server = createServer(async (req, res) => {
     const started = Date.now();
     try {
@@ -460,10 +414,11 @@ export function createService(rawOptions = {}, admin = null, env = {}) {
           const body = await readBody(req);
           const key = String(body?.key || "");
           const action = String(body?.action || "");
-          if (!key || !["force", "mute", "handled", "resume", "unmute", "unhandle"].includes(action)) {
+          if (!key || !["handoff", "never", "allow", "resume"].includes(action)) {
             return json(res, 400, { error: "key and a known action are required" });
           }
-          const result = admin?.adminAction ? admin.adminAction(key, action, options) : fileAction(key, action);
+          if (!admin?.adminAction) initHooks(options);
+          const result = await (admin?.adminAction ? admin.adminAction(key, action, options) : actHooks(key, action, options));
           return json(res, result?.ok ? 200 : 400, result);
         }
         if (pathname === "/api/summary/publish") {

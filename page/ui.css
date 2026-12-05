@@ -699,3 +699,10 @@ code { font: 400 11.5px/1.5 var(--code); }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   .view { animation: none; }
 }
+
+/* v0.5 单一回复阈值表单，沿用当前控件和主题。 */
+.compact-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.compact-form .form-row:nth-child(3), .compact-form .pref-row { grid-column: 1 / -1; }
+.compact-form input { width: 100%; min-width: 0; }
+.actions button[aria-pressed="true"] { color: var(--accent); background: var(--pill); }
+@media (max-width: 520px) { .compact-form { grid-template-columns: minmax(0, 1fr); } }
