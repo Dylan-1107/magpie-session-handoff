@@ -33,7 +33,7 @@ magpie plugin add Dylan-1107/magpie-session-handoff
 
 验收 v0.6 分支时，用本地路径指向本工作树；正式 master 合并和版本 tag 由维护者验收后操作。需要同时支持异步 Bun gateway hooks、JS middleware 和最长 30 秒 `gatewayTimeoutMs` 的 Magpie；本次真实宿主使用 Magpie 0.1.5721。宿主内置 middleware 必须开启。
 
-v0.5 状态首次写入时自动迁移：根 state.json 只留版本，counters/ 下 SHA-256 文件仅保存计数与版本，records/ 保存原页面资料与摘要投影，sessions/ 保存交接所需的原始快照。原子写、跨进程文件锁与死进程陈旧锁回收保护计数；samples/events 分别保留最近 5000/2000 条，另有单条/文件大小上限。建议在设置页保存一次，确保宿主 options 的 `gatewayTimeoutMs=30000` 生效。
+v0.5 状态首次写入时自动迁移：根 state.json 只留版本，counters/ 下 SHA-256 文件仅保存计数与版本，records/ 保存原页面资料与摘要投影，sessions/ 保存交接所需的原始快照。原子写、跨进程文件锁与死进程陈旧锁回收保护计数；samples/events 分别保留最近 5000/2000 条，另有单条/文件大小上限。v0.6.1 起，已经启动的网关摘要脱离宿主钩子的取消信号，用独立超时完成并保存；当前钩子若先超时，下一次请求应用压缩后的历史。
 
 | 客户端与实测版本 | 协议 | 默认策略与结论 |
 |---|---|---|
@@ -60,8 +60,8 @@ ZCode 桌面版 4.1.2 未实测，不能套用 CLI 结论。当前宿主身份�
 | `maxCompactions` | `3` | 单会话成功压缩次数上限 |
 | `keepRecent` | `6` | 网关摘要通常保留的近期回复数；副阈值要求更小时逐步减少，工具链保持完整 |
 | `compactModel` | `auto/deepseek-v4.1-flash-1017` | 摘要模型，可改成本机已配置的便宜模型；摘要调用会用该模型额度 |
-| `compactTimeoutMs` | `12000` | 每次摘要最长 12 秒，固定最多尝试 2 次 |
-| `gatewayTimeoutMs` | `30000` | 宿主异步 hook 预算，给两次调用和落盘留余量 |
+| `compactTimeoutMs` | `60000` | 独立摘要每次最长 60 秒，固定最多尝试 2 次；尊重已有更短配置 |
+| `gatewayTimeoutMs` | `30000` | 宿主等待当前 hook 的预算；不再决定已启动摘要的生命周期 |
 | `handoffDir` | `.magpie/handoffs` | 必须位于该会话 cwd 内 |
 | `modelWindows` | 见 package.json | 只用于展示上下文占用 |
 | `statePath` | `~/.config/magpie/plugin-work/session-handoff/state.json` | 私有状态位置；旁边保存事件、采样和请求快照 |

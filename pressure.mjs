@@ -6,7 +6,7 @@ export const DEFAULTS = {
   enabled: true, models: WATCHED_MODELS,
   replyThreshold: 85, autoCompact: true, maxCompactions: 3, keepRecent: 6,
   compactModel: "auto/deepseek-v4.1-flash-1017", compactAttempts: 2,
-  compactTimeoutMs: 12000, gatewayTimeoutMs: 30000,
+  compactTimeoutMs: 60000, gatewayTimeoutMs: 30000,
   outputItemThreshold: null, compressionStrategy: "native-first",
   clientStrategies: { codex: "auto", claude: "auto", zcode: "auto", dsh: "auto" },
   nativeSignalAttempts: 2, nativeSignalTimeoutMs: 120000,
@@ -28,9 +28,9 @@ export function resolveOptions(raw = {}) {
   o.clientStrategies = Object.fromEntries(Object.keys(DEFAULTS.clientStrategies).map((id) => [id, raw.clientStrategies?.[id] === "gateway" ? "gateway" : "auto"]));
   o.nativeSignalAttempts = integer(raw.nativeSignalAttempts, 2, 1, 3);
   o.nativeSignalTimeoutMs = integer(raw.nativeSignalTimeoutMs, 120000, 1000, 3600000);
-  // 两次尝试最多 24 秒，为 30 秒宿主预算留下落盘与交接余量。
+  // 摘要独立于宿主钩子预算；最多两次各60秒，已有更短的显式配置仍生效。
   o.compactAttempts = 2;
-  o.compactTimeoutMs = integer(raw.compactTimeoutMs, 12000, 50, 12000);
+  o.compactTimeoutMs = integer(raw.compactTimeoutMs, 60000, 50, 60000);
   for (const key of ["handoffDir", "language", "statePath", "debugLog", "compactModel"])
     if (typeof raw[key] === "string" && (raw[key].trim() || ["statePath", "debugLog"].includes(key))) o[key] = raw[key].trim();
   if (raw.modelWindows && typeof raw.modelWindows === "object") o.modelWindows = { ...o.modelWindows, ...raw.modelWindows };

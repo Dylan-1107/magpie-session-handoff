@@ -1,0 +1,77 @@
+{
+  "task": "handoff-compactfix-1207",
+  "version": "0.6.1",
+  "at": "2026-12-07T21:10:14.272252+08:00",
+  "hostSourceSha256": "7ac09076bd5aba25ec63957680c0137ff47c0f7a5a15e145ad8c0fa0e9fd3d65",
+  "reproduction": {
+    "before": {
+      "hostElapsedMs": 1087,
+      "compactions": 0,
+      "status": "handedoff",
+      "eventKinds": [
+        "compact-failed",
+        "handoff"
+      ],
+      "error": "宿主已取消压缩请求"
+    },
+    "after": {
+      "hostElapsedMs": 1005,
+      "before": 85,
+      "after": 6,
+      "compactions": 1,
+      "status": "active",
+      "eventKinds": [
+        "compact"
+      ]
+    }
+  },
+  "realClaude": {
+    "method": "真实Claude CLI持久会话＋事故宿主原码隔离运行＋真实Magpie/真实摘要；85条历史中的84条为本地合成验收记录",
+    "pass": true,
+    "compactionsBefore": 0,
+    "compactionsAfter": 1,
+    "followup": {
+      "index": 3,
+      "phase": "03-followup",
+      "at": "2026-12-07T21:06:12.580+08:00",
+      "before": 86,
+      "inputBytes": 18183,
+      "hookElapsedMs": 182,
+      "hostKeptRequest": false,
+      "after": 7,
+      "outputBytes": 4285,
+      "status": 200,
+      "elapsedMs": 5114,
+      "responseSha256": "19906fc30f56924da5e04d0b1fe48f55ffff204712b9dd25cccc3eb7cb5dab10"
+    },
+    "markerRetained": true,
+    "cleanup": {
+      "isolatedClientAndTranscriptRemoved": true,
+      "proxyClosed": true,
+      "productionPluginConfigurationChanged": false
+    },
+    "productionSyntheticKeyAbsent": true
+  },
+  "regression": {
+    "existingGroups": 45,
+    "newAbortGroups": 5,
+    "serviceGroups": 4,
+    "commands": [
+      "npm test",
+      "npm run test:service"
+    ],
+    "allPassed": true
+  },
+  "boundary": "当前钩子超时的请求沿用原历史；摘要完成后下一请求应用投影。宿主原码在隔离VM中执行；没有部署修后插件。",
+  "earlierFailure": "live-02解除宿主取消后两次撞12秒超时；保留原失败，产品默认独立预算现为60秒×2。",
+  "evidenceRoot": "/home/hatch/workspace/fish/evidence-handoff-compactfix-1207",
+  "runtimeSourceHashes": {
+    "session-handoff.hooks.mjs": "451d89182e87248d6cf6cd569218af9d1e25e3e4e401290827ff05342badb39d",
+    "handoff.mjs": "64c5fff23d0a2f359d26948c4835f8e91f4fcc6ed43850d3d17920af7c67215d",
+    "history.mjs": "9061af1249bc0e5c5a651b1570eaeac88f63e253cfb2e5984b4a6582b816350e",
+    "state.mjs": "6ca506f5b94981aaefd67d5fc22b6bcded8c9e6ba23b89b75ea347e3746be52b",
+    "pressure.mjs": "c8775d53ceaeb6f02088731ea939632b9a86c487e9a515e6bb75d29f90e7d417",
+    "native.mjs": "0bade41de81224e11219d42e2452f43f22eb7e52957706a550997881b5872217",
+    "turn.mjs": "ac9ef312ef6cde4d27a5f4d05e933ac9273a88dfaf9320dbf866b338a0528088"
+  }
+}
