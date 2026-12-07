@@ -1,6 +1,6 @@
 {
   "name": "magpie-session-handoff",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "按客户端优先触发原生压缩，网关摘要兜底；回复与输出项独立计数，失败或次数用尽时自动落盘六节交接。",
   "type": "module",
   "main": "main.mjs",
@@ -23,7 +23,7 @@
     "handoff.mjs"
   ],
   "scripts": {
-    "test": "node test.mjs && node verification/test-native-v06.mjs && node verification/test-state-v06.mjs",
+    "test": "node test.mjs && node verification/test-native-v06.mjs && node verification/test-state-v06.mjs && node verification/test-compact-abort.mjs",
     "test:service": "node tools/smoke-service.mjs",
     "service": "node tools/serve.mjs",
     "fixture": "node tools/fixture.mjs"
@@ -91,7 +91,7 @@
       "maxCompactions": 3,
       "keepRecent": 6,
       "compactModel": "auto/deepseek-v4.1-flash-1017",
-      "compactTimeoutMs": 12000,
+      "compactTimeoutMs": 60000,
       "gatewayTimeoutMs": 30000
     }
   }

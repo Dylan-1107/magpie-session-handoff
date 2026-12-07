@@ -12,7 +12,8 @@ const COUNTER_FIELDS = [
   "steps", "turns", "signalAttempts", "lifetimeAttempts", "lifetimeOutputItems",
 ];
 const COUNTER_KEYS = new Set(["version", ...COUNTER_FIELDS]);
-const STALE_MS = 2000, WAIT_MS = 27_000;
+// 同会话需等两次独立摘要（各至多60秒）及落盘完成；不提前放弃串行计数。
+const STALE_MS = 2000, WAIT_MS = 127_000;
 const MAX_ENTRY_BYTES = 64 * 1024, MAX_LOG_BYTES = 8 * 1024 * 1024;
 const sha = (value) => createHash("sha256").update(String(value)).digest("hex");
 const object = (value) => value !== null && typeof value === "object" && !Array.isArray(value);

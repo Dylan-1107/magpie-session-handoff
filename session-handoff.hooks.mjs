@@ -53,9 +53,11 @@ function safePlan(body, protocol, o) {
 async function gatewayCompact(body, protocol, st, o, ctx) {
   const before = st.replies, outputBefore = st.outputs;
   try {
+    if (ctx.signal?.aborted) throw new Error("宿主已取消压缩请求");
     const plan = safePlan(body, protocol, o);
-    const summary = await requestSummary(plan.prefix, o, ctx.signal);
-    if (ctx.signal?.aborted) throw new Error("宿主已取消请求，未提交压缩结果");
+    // 宿主的信号只管本次钩子等待，超时后仍会观察这个 Promise。
+    // 已启动的摘要用自身超时跑完并持久化；当前请求来不及改写时，下次应用投影。
+    const summary = await requestSummary(plan.prefix, o);
     const raw = loadSnapshot(o, st.key)?.request || body;
     const projection = makeProjection(raw, protocol, plan, summary);
     const compacted = applyCompaction(raw, protocol, projection);
